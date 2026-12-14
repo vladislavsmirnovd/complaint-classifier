@@ -1,0 +1,168 @@
+"""Stage 4 — comparison of every model on the same test items.
+
+Reads report/predictions/<file>.csv for each model in config.evaluation.models and
+produces:
+  report/tables/comparison.csv / comparison.md   main table
+  report/tables/per_class_f1.csv                  per-class F1 for every model
+  report/tables/paired_bootstrap.csv              best model vs baseline
+  report/figures/f1_vs_cost.png                   macro-F1 against cost per 1,000
+  report/figures/confusion_<model>.png            confusion matrices
+
+Cost per 1,000 complaints = seconds needed for 1,000 complaints on the hardware the
+model ran on x assumed hourly price of comparable cloud hardware (config.pricing) / 3600.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.common import ROOT, load_config, load_labels, load_split, log_result, path  # noqa: E402
+from src.metrics import (INVALID, bootstrap_ci, confusion, paired_bootstrap,  # noqa: E402
+                         per_class_f1, summary)
+
+PRED_DIR = ROOT / "report" / "predictions"
+SHORT = {  # short label names for tables / plots
+    "Problem with a purchase shown on your statement": "Purchase dispute",
+    "Other features, terms, or problems": "Other features",
+    "Fees or interest": "Fees/interest",
+    "Getting a credit card": "Getting a card",
+    "Problem when making payments": "Payments",
+    "Problem with a company's investigation into an existing problem": "Investigation",
+    "Closing your account": "Closing account",
+    "Advertising and marketing, including promotional offers": "Advertising",
+    "Other": "Other",
+}
+
+
+def timing(file: str, preds: pd.DataFrame) -> dict:
+    """Seconds per 1,000 complaints (throughput) and single-item latency."""
+    tf = PRED_DIR / f"{file}_timing.json"
+    if tf.exists():  # models that measured batched throughput separately
+        t = json.loads(tf.read_text())
+        return {"s_per_1000": t["batch_s_per_1000"], "median_latency_s": t["single_median_s"],
+                "p95_latency_s": t["single_p95_s"], "device": t.get("device", "")}
+    lat = preds["latency_s"].dropna()  # sequential API-style calls: throughput = mean latency
+    return {"s_per_1000": float(lat.mean() * 1000), "median_latency_s": float(lat.median()),
+            "p95_latency_s": float(lat.quantile(0.95)), "device": "Apple M5 GPU (Ollama, 4-bit)"}
+
+
+def main() -> None:
+    cfg = load_config()
+    ev, pricing = cfg["evaluation"], cfg["pricing"]
+    labels = load_labels()
+    split = cfg["llm"]["eval_split"]
+    ref = load_split(split)[["complaint_id", "label"]]
+    tables, figs = path("tables_dir"), path("figures_dir")
+    figs.mkdir(parents=True, exist_ok=True)
+
+    rows, per_class, preds_by_model = [], {}, {}
+    for m in ev["models"]:
+        f = PRED_DIR / f"{m['file']}.csv"
+        if not f.exists():
+            print(f"[eval] MISSING predictions for {m['name']} ({f.name}) — skipped")
+            continue
+        p = pd.read_csv(f)
+        # identical test items for every model (Constitution §6)
+        p = ref.merge(p, on="complaint_id", how="left", validate="one_to_one")
+        assert (p["label"] == p["y_true"]).all(), f"label mismatch in {f.name}"
+        p["y_pred"] = p["y_pred"].fillna(INVALID)  # a missing answer is a wrong answer
+        y, yhat = p["label"].values, p["y_pred"].values
+        preds_by_model[m["name"]] = yhat
+
+        s = summary(y, yhat, labels)
+        lo, hi = bootstrap_ci(y, yhat, labels, ev["bootstrap_resamples"], ev["ci"], cfg["random_seed"])
+        t = timing(m["file"], p)
+        price = pricing[f"{m['hardware']}_per_hour_usd"]
+        cost = t["s_per_1000"] / 3600 * price
+        rows.append({"model": m["name"], "family": m["family"], "n": s["n"],
+                     "macro_f1": s["macro_f1"], "ci_low": lo, "ci_high": hi,
+                     "accuracy": s["accuracy"], "parse_failure_rate": s["invalid_rate"],
+                     "median_latency_s": t["median_latency_s"], "p95_latency_s": t["p95_latency_s"],
+                     "s_per_1000": t["s_per_1000"], "hardware_price_usd_h": price,
+                     "cost_per_1000_usd": cost, "measured_on": t["device"]})
+        per_class[m["name"]] = per_class_f1(y, yhat, labels)
+        log_result("eval", m["name"], split, {**s, "ci_low": lo, "ci_high": hi,
+                                               "cost_per_1000_usd": cost})
+
+        cm, cols = confusion(y, yhat, labels)
+        fig, ax = plt.subplots(figsize=(8, 6.5))
+        ax.imshow(cm / np.maximum(cm.sum(1, keepdims=True), 1), cmap="Blues", vmin=0, vmax=1)
+        for i in range(cm.shape[0]):
+            for j in range(cm.shape[1]):
+                if cm[i, j]:
+                    ax.text(j, i, cm[i, j], ha="center", va="center", fontsize=7)
+        ax.set_xticks(range(len(cols)), [SHORT.get(c, "invalid") for c in cols], rotation=45, ha="right")
+        ax.set_yticks(range(len(labels)), [SHORT[l] for l in labels])
+        ax.set_xlabel("predicted")
+        ax.set_ylabel("consumer label")
+        ax.set_title(f"{m['name']} — confusion matrix (test, row-normalised colour)")
+        fig.tight_layout()
+        fig.savefig(figs / f"confusion_{m['file']}.png", dpi=130)
+        plt.close(fig)
+
+    table = pd.DataFrame(rows).sort_values("macro_f1", ascending=False)
+    table.to_csv(tables / "comparison.csv", index=False)
+    pc = pd.DataFrame(per_class).rename(index=SHORT)
+    pc.to_csv(tables / "per_class_f1.csv")
+
+    # paired bootstrap: best model vs baseline
+    base = ev["baseline_model"]
+    best = table.iloc[0]["model"]
+    other = best if best != base else table.iloc[1]["model"]
+    pb = paired_bootstrap(ref["label"].values, preds_by_model[other], preds_by_model[base], labels,
+                          ev["bootstrap_resamples"], ev["ci"], cfg["random_seed"])
+    pb = {"model_a": other, "model_b": base, **pb}
+    pd.DataFrame([pb]).to_csv(tables / "paired_bootstrap.csv", index=False)
+
+    # markdown table
+    md = ["| Model | Macro-F1 [95% CI] | Accuracy | Parse failures | Median / p95 latency | Cost per 1,000 |",
+          "|---|---|---|---|---|---|"]
+    for r in table.itertuples():
+        lat = (f"{r.median_latency_s * 1000:.1f} ms / {r.p95_latency_s * 1000:.1f} ms"
+               if r.median_latency_s < 0.1 else f"{r.median_latency_s:.2f} s / {r.p95_latency_s:.2f} s")
+        md.append(f"| {r.model} | **{r.macro_f1:.3f}** [{r.ci_low:.3f}, {r.ci_high:.3f}] | {r.accuracy:.3f} | "
+                  f"{r.parse_failure_rate:.1%} | {lat} | ${r.cost_per_1000_usd:.4f} |")
+    md += ["", "Per-class F1:", "", pc.round(3).to_markdown()]
+    md += ["", f"Paired bootstrap ({ev['bootstrap_resamples']} resamples): macro-F1({pb['model_a']}) − "
+               f"macro-F1({pb['model_b']}) = {pb['diff']:+.3f} [{pb['ci_low']:+.3f}, {pb['ci_high']:+.3f}], "
+               f"one-sided p = {pb['p_value']:.3f}"]
+    (tables / "comparison.md").write_text("\n".join(md) + "\n")
+
+    # F1 vs cost chart
+    colors = {"classic": "#1f77b4", "prompted LLM": "#d62728", "fine-tuned LLM": "#2ca02c"}
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for r in table.itertuples():
+        ax.errorbar(r.cost_per_1000_usd, r.macro_f1, yerr=[[r.macro_f1 - r.ci_low], [r.ci_high - r.macro_f1]],
+                    fmt="o", color=colors[r.family], capsize=3, ms=8)
+        ax.annotate(r.model, (r.cost_per_1000_usd, r.macro_f1), textcoords="offset points",
+                    xytext=(7, 4), fontsize=9)
+    ax.set_xscale("log")
+    ax.set_xlabel("cost per 1,000 complaints, USD (log scale)")
+    ax.set_ylabel("macro-F1 on test (95% bootstrap CI)")
+    ax.set_title(f"Quality vs cost — {len(ref):,} test complaints (2025)")
+    for fam, c in colors.items():
+        ax.scatter([], [], color=c, label=fam)
+    ax.legend(loc="lower right")
+    ax.grid(alpha=0.3, which="both")
+    fig.tight_layout()
+    fig.savefig(figs / "f1_vs_cost.png", dpi=150)
+    plt.close(fig)
+
+    pd.set_option("display.width", 200)
+    print(table[["model", "macro_f1", "ci_low", "ci_high", "accuracy", "parse_failure_rate",
+                 "median_latency_s", "cost_per_1000_usd"]].round(4).to_string(index=False))
+    print(f"\n[eval] paired bootstrap {pb['model_a']} − {pb['model_b']}: {pb['diff']:+.4f} "
+          f"[{pb['ci_low']:+.4f}, {pb['ci_high']:+.4f}] p={pb['p_value']:.3f}")
+
+
+if __name__ == "__main__":
+    main()

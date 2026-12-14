@@ -44,7 +44,8 @@ def load_labels() -> list[str]:
 def load_split(name: str) -> pd.DataFrame:
     """Return complaints of a split (train/validation/test/test_subset/prompt_dev)."""
     ids = pd.read_csv(path("splits_dir") / f"{name}_ids.csv")["complaint_id"]
-    data = pd.read_parquet(path("processed"))
+    compact = path("splits_dir") / "split_texts.parquet"
+    data = pd.read_parquet(compact if compact.exists() else path("processed"))
     out = data.set_index("complaint_id").loc[ids].reset_index()
     return out
 

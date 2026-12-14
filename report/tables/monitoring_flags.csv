@@ -1,0 +1,420 @@
+month,issue,source,method,count,baseline,z_score,issue_short
+2019-04,Problem when making payments,CFPB labels,STL residual,130,74.0,4.34,Payments
+2019-06,Closing your account,CFPB labels,STL residual,87,57.7,4.23,Closing account
+2019-06,Getting a credit card,model (tfidf),trailing z-score,114,83.2,3.06,Getting a card
+2019-06,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,34,16.8,3.95,Investigation
+2019-06,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,16,3.8,4.92,Investigation
+2019-10,Problem when making payments,all complaints,trailing z-score,266,197.0,3.52,Payments
+2019-10,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,86,20.4,4.34,Investigation
+2019-10,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,86,11.8,13.31,Investigation
+2019-10,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,96,20.6,10.94,Investigation
+2019-10,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,88,13.4,5.36,Investigation
+2019-10,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,88,4.5,19.83,Investigation
+2019-11,"Other features, terms, or problems",all complaints,STL residual,281,216.1,4.72,Other features
+2019-12,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,120,30.2,5.93,Investigation
+2019-12,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,120,20.7,4.32,Investigation
+2019-12,Problem with a company's investigation into an existing problem,all complaints,STL residual,136,45.3,4.81,Investigation
+2019-12,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,136,32.1,3.91,Investigation
+2019-12,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,113,18.6,6.8,Investigation
+2019-12,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,113,14.7,3.79,Investigation
+2020-01,"Advertising and marketing, including promotional offers",CFPB labels,trailing z-score,102,76.7,3.32,Advertising
+2020-01,"Advertising and marketing, including promotional offers",all complaints,trailing z-score,162,124.3,3.06,Advertising
+2020-01,Problem with a purchase shown on your statement,CFPB labels,trailing z-score,306,244.7,4.3,Purchase dispute
+2020-01,Problem with a purchase shown on your statement,all complaints,trailing z-score,638,535.3,3.49,Purchase dispute
+2020-01,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,316,244.1,4.31,Purchase dispute
+2020-02,"Advertising and marketing, including promotional offers",CFPB labels,STL residual,100,67.3,4.9,Advertising
+2020-02,"Advertising and marketing, including promotional offers",all complaints,STL residual,148,110.9,3.62,Advertising
+2020-03,Fees or interest,CFPB labels,trailing z-score,178,124.0,4.35,Fees/interest
+2020-03,Fees or interest,model (tfidf),trailing z-score,171,127.8,5.3,Fees/interest
+2020-03,Other,all complaints,trailing z-score,285,218.5,3.29,Other
+2020-04,Fees or interest,CFPB labels,STL residual,225,142.1,5.57,Fees/interest
+2020-04,Fees or interest,CFPB labels,trailing z-score,225,127.2,4.97,Fees/interest
+2020-04,Fees or interest,all complaints,STL residual,389,281.7,6.04,Fees/interest
+2020-04,Fees or interest,all complaints,trailing z-score,389,248.2,4.79,Fees/interest
+2020-04,Fees or interest,model (tfidf),STL residual,236,139.2,8.41,Fees/interest
+2020-04,Fees or interest,model (tfidf),trailing z-score,236,131.1,7.02,Fees/interest
+2020-04,Other,CFPB labels,STL residual,167,115.0,4.41,Other
+2020-04,Other,CFPB labels,trailing z-score,167,97.8,7.23,Other
+2020-04,Other,all complaints,trailing z-score,344,222.0,4.47,Other
+2020-04,Other,model (tfidf),STL residual,179,112.1,5.85,Other
+2020-04,Other,model (tfidf),trailing z-score,179,98.6,10.31,Other
+2020-04,"Other features, terms, or problems",all complaints,STL residual,343,283.0,4.37,Other features
+2020-04,Problem with a purchase shown on your statement,CFPB labels,STL residual,406,310.4,4.86,Purchase dispute
+2020-04,Problem with a purchase shown on your statement,CFPB labels,trailing z-score,406,264.3,4.89,Purchase dispute
+2020-04,Problem with a purchase shown on your statement,all complaints,trailing z-score,734,569.0,3.98,Purchase dispute
+2020-04,Problem with a purchase shown on your statement,model (tfidf),STL residual,392,318.5,4.16,Purchase dispute
+2020-04,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,392,265.5,3.91,Purchase dispute
+2020-05,Closing your account,CFPB labels,STL residual,146,82.7,9.1,Closing account
+2020-05,Closing your account,CFPB labels,trailing z-score,146,80.8,4.67,Closing account
+2020-05,Closing your account,all complaints,STL residual,243,171.6,4.75,Closing account
+2020-05,Closing your account,all complaints,trailing z-score,243,163.5,5.58,Closing account
+2020-05,Closing your account,model (tfidf),STL residual,147,93.9,6.35,Closing account
+2020-05,Closing your account,model (tfidf),trailing z-score,147,85.0,3.86,Closing account
+2020-05,Fees or interest,CFPB labels,STL residual,226,122.5,6.96,Fees/interest
+2020-05,Fees or interest,all complaints,STL residual,354,260.4,5.29,Fees/interest
+2020-05,Fees or interest,model (tfidf),STL residual,220,122.9,8.44,Fees/interest
+2020-05,Other,CFPB labels,STL residual,156,108.1,4.06,Other
+2020-05,Other,model (tfidf),STL residual,175,102.9,6.32,Other
+2020-05,Problem with a purchase shown on your statement,CFPB labels,STL residual,473,293.9,9.02,Purchase dispute
+2020-05,Problem with a purchase shown on your statement,CFPB labels,trailing z-score,473,278.4,3.99,Purchase dispute
+2020-05,Problem with a purchase shown on your statement,all complaints,STL residual,805,636.7,4.79,Purchase dispute
+2020-05,Problem with a purchase shown on your statement,all complaints,trailing z-score,805,583.3,3.52,Purchase dispute
+2020-05,Problem with a purchase shown on your statement,model (tfidf),STL residual,465,293.6,9.6,Purchase dispute
+2020-05,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,465,278.1,3.92,Purchase dispute
+2020-06,Closing your account,CFPB labels,STL residual,123,65.4,8.29,Closing account
+2020-06,Closing your account,all complaints,STL residual,219,168.5,3.37,Closing account
+2020-06,Closing your account,model (tfidf),STL residual,128,75.6,6.27,Closing account
+2020-06,Fees or interest,all complaints,STL residual,323,231.2,5.19,Fees/interest
+2020-06,Fees or interest,model (tfidf),STL residual,179,127.2,4.49,Fees/interest
+2020-06,Other,CFPB labels,STL residual,183,106.8,6.47,Other
+2020-06,Other,model (tfidf),STL residual,187,106.1,7.11,Other
+2020-06,Problem with a purchase shown on your statement,CFPB labels,STL residual,432,283.5,7.49,Purchase dispute
+2020-06,Problem with a purchase shown on your statement,all complaints,STL residual,878,601.6,7.72,Purchase dispute
+2020-06,Problem with a purchase shown on your statement,all complaints,trailing z-score,878,605.5,3.1,Purchase dispute
+2020-06,Problem with a purchase shown on your statement,model (tfidf),STL residual,447,283.9,9.14,Purchase dispute
+2020-07,Closing your account,CFPB labels,STL residual,133,90.2,6.17,Closing account
+2020-07,Closing your account,all complaints,STL residual,245,172.5,4.82,Closing account
+2020-07,Closing your account,model (tfidf),STL residual,135,94.7,4.78,Closing account
+2020-07,Other,CFPB labels,STL residual,171,114.6,4.78,Other
+2020-07,Other,model (tfidf),STL residual,181,107.0,6.48,Other
+2020-07,Problem with a purchase shown on your statement,CFPB labels,STL residual,435,329.6,5.35,Purchase dispute
+2020-07,Problem with a purchase shown on your statement,all complaints,STL residual,817,672.6,4.14,Purchase dispute
+2020-07,Problem with a purchase shown on your statement,model (tfidf),STL residual,429,327.2,5.74,Purchase dispute
+2020-08,Other,model (tfidf),STL residual,198,125.7,6.33,Other
+2020-09,Other,model (tfidf),STL residual,156,108.0,4.16,Other
+2020-09,Problem with a purchase shown on your statement,all complaints,STL residual,760,646.1,3.31,Purchase dispute
+2020-12,Problem when making payments,all complaints,STL residual,270,190.2,3.99,Payments
+2021-01,Getting a credit card,all complaints,trailing z-score,292,211.7,3.18,Getting a card
+2021-02,Problem when making payments,all complaints,STL residual,296,208.2,4.39,Payments
+2021-07,"Advertising and marketing, including promotional offers",CFPB labels,trailing z-score,81,57.5,3.19,Advertising
+2021-09,Getting a credit card,CFPB labels,trailing z-score,200,105.6,4.61,Getting a card
+2021-09,Getting a credit card,model (tfidf),trailing z-score,210,115.9,4.5,Getting a card
+2021-10,Other,all complaints,trailing z-score,451,277.0,4.83,Other
+2021-10,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,61,3.8,3.8,Investigation
+2021-10,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,56,4.8,3.66,Investigation
+2021-11,"Advertising and marketing, including promotional offers",model (tfidf),trailing z-score,79,52.5,3.31,Advertising
+2021-12,"Other features, terms, or problems",model (tfidf),trailing z-score,172,136.6,3.59,Other features
+2022-01,"Other features, terms, or problems",all complaints,trailing z-score,316,253.6,3.68,Other features
+2022-01,Problem with a purchase shown on your statement,all complaints,trailing z-score,835,689.3,3.15,Purchase dispute
+2022-02,Getting a credit card,CFPB labels,STL residual,233,200.8,3.12,Getting a card
+2022-02,Getting a credit card,all complaints,STL residual,532,418.3,4.56,Getting a card
+2022-02,Getting a credit card,all complaints,trailing z-score,532,289.8,3.54,Getting a card
+2022-02,Problem with a company's investigation into an existing problem,all complaints,STL residual,139,64.0,3.97,Investigation
+2022-02,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,139,61.6,3.66,Investigation
+2022-03,"Advertising and marketing, including promotional offers",all complaints,STL residual,172,132.2,3.87,Advertising
+2022-03,"Advertising and marketing, including promotional offers",all complaints,trailing z-score,172,112.0,3.69,Advertising
+2022-03,"Advertising and marketing, including promotional offers",model (tfidf),trailing z-score,92,60.0,3.01,Advertising
+2022-03,Fees or interest,model (tfidf),trailing z-score,164,131.6,3.11,Fees/interest
+2022-03,"Other features, terms, or problems",CFPB labels,trailing z-score,209,153.1,3.56,Other features
+2022-04,Closing your account,all complaints,STL residual,254,192.8,4.07,Closing account
+2022-06,Getting a credit card,model (tfidf),STL residual,226,191.5,3.89,Getting a card
+2022-06,Problem when making payments,CFPB labels,STL residual,220,135.6,6.59,Payments
+2022-06,Problem when making payments,CFPB labels,trailing z-score,220,124.0,5.33,Payments
+2022-06,Problem when making payments,all complaints,STL residual,437,252.4,9.32,Payments
+2022-06,Problem when making payments,all complaints,trailing z-score,437,241.2,7.0,Payments
+2022-06,Problem when making payments,model (tfidf),STL residual,238,140.6,5.52,Payments
+2022-06,Problem when making payments,model (tfidf),trailing z-score,238,125.2,4.37,Payments
+2022-07,Problem when making payments,CFPB labels,STL residual,238,144.9,7.29,Payments
+2022-07,Problem when making payments,CFPB labels,trailing z-score,238,133.6,3.26,Payments
+2022-07,Problem when making payments,all complaints,STL residual,459,291.1,8.47,Payments
+2022-07,Problem when making payments,all complaints,trailing z-score,459,261.8,3.3,Payments
+2022-07,Problem when making payments,model (tfidf),STL residual,242,155.8,4.87,Payments
+2022-08,Fees or interest,CFPB labels,trailing z-score,206,130.5,4.69,Fees/interest
+2022-08,Fees or interest,all complaints,trailing z-score,353,230.7,4.82,Fees/interest
+2022-08,Fees or interest,model (tfidf),trailing z-score,217,135.8,5.14,Fees/interest
+2022-08,Getting a credit card,all complaints,STL residual,607,481.2,5.05,Getting a card
+2022-08,Getting a credit card,model (tfidf),STL residual,328,264.4,7.16,Getting a card
+2022-08,Getting a credit card,model (tfidf),trailing z-score,328,206.2,3.3,Getting a card
+2022-08,"Other features, terms, or problems",all complaints,trailing z-score,426,292.4,3.46,Other features
+2022-09,"Advertising and marketing, including promotional offers",CFPB labels,STL residual,135,98.7,5.45,Advertising
+2022-09,"Advertising and marketing, including promotional offers",CFPB labels,trailing z-score,135,81.2,4.7,Advertising
+2022-09,"Advertising and marketing, including promotional offers",all complaints,STL residual,213,146.6,6.42,Advertising
+2022-09,"Advertising and marketing, including promotional offers",all complaints,trailing z-score,213,130.9,3.99,Advertising
+2022-09,"Advertising and marketing, including promotional offers",model (tfidf),trailing z-score,115,73.9,3.37,Advertising
+2022-09,Getting a credit card,model (tfidf),STL residual,359,308.0,5.74,Getting a card
+2022-09,Getting a credit card,model (tfidf),trailing z-score,359,222.1,3.06,Getting a card
+2022-12,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,60,26.1,3.55,Investigation
+2022-12,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,55,18.2,3.32,Investigation
+2023-01,"Advertising and marketing, including promotional offers",CFPB labels,STL residual,140,115.4,3.68,Advertising
+2023-01,Closing your account,CFPB labels,STL residual,166,136.4,4.28,Closing account
+2023-01,Fees or interest,CFPB labels,trailing z-score,266,157.5,3.78,Fees/interest
+2023-01,Fees or interest,all complaints,trailing z-score,410,267.8,3.43,Fees/interest
+2023-01,Fees or interest,model (tfidf),trailing z-score,286,164.8,3.62,Fees/interest
+2023-01,Getting a credit card,CFPB labels,STL residual,351,295.7,5.4,Getting a card
+2023-01,Getting a credit card,CFPB labels,trailing z-score,351,243.4,3.16,Getting a card
+2023-01,Getting a credit card,model (tfidf),STL residual,359,312.2,5.27,Getting a card
+2023-01,"Other features, terms, or problems",CFPB labels,STL residual,306,253.5,5.18,Other features
+2023-01,"Other features, terms, or problems",CFPB labels,trailing z-score,306,203.2,3.49,Other features
+2023-01,"Other features, terms, or problems",all complaints,STL residual,499,433.4,4.77,Other features
+2023-01,"Other features, terms, or problems",all complaints,trailing z-score,499,345.2,3.32,Other features
+2023-01,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,133,28.7,7.61,Investigation
+2023-01,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,166,48.9,3.7,Investigation
+2023-01,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,123,21.1,6.64,Investigation
+2023-01,Problem with a purchase shown on your statement,all complaints,STL residual,1094,988.3,3.09,Purchase dispute
+2023-02,Problem when making payments,CFPB labels,STL residual,184,135.5,3.75,Payments
+2023-02,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,155,36.9,3.56,Investigation
+2023-02,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,135,29.3,3.18,Investigation
+2023-03,Other,CFPB labels,trailing z-score,249,167.4,3.84,Other
+2023-03,Other,all complaints,trailing z-score,474,344.8,5.06,Other
+2023-03,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,181,37.2,3.18,Investigation
+2023-04,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,302,154.8,9.69,Investigation
+2023-04,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,302,59.0,3.89,Investigation
+2023-04,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,323,77.0,3.43,Investigation
+2023-04,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,296,153.9,10.25,Investigation
+2023-04,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,296,50.7,4.04,Investigation
+2023-05,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,409,147.3,17.18,Investigation
+2023-05,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,409,81.8,3.52,Investigation
+2023-05,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,440,100.3,3.4,Investigation
+2023-05,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,387,167.7,15.84,Investigation
+2023-05,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,387,73.5,3.4,Investigation
+2023-06,Other,CFPB labels,STL residual,235,190.6,3.76,Other
+2023-06,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,699,149.9,35.99,Investigation
+2023-06,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,699,114.1,4.5,Investigation
+2023-06,Problem with a company's investigation into an existing problem,all complaints,STL residual,734,189.6,28.94,Investigation
+2023-06,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,734,134.2,4.38,Investigation
+2023-06,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,697,201.0,35.89,Investigation
+2023-06,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,697,104.5,4.67,Investigation
+2023-06,Problem with a purchase shown on your statement,CFPB labels,STL residual,623,506.1,5.92,Purchase dispute
+2023-06,Problem with a purchase shown on your statement,all complaints,STL residual,1040,894.5,4.17,Purchase dispute
+2023-06,Problem with a purchase shown on your statement,model (tfidf),STL residual,607,528.2,4.46,Purchase dispute
+2023-07,"Advertising and marketing, including promotional offers",CFPB labels,STL residual,154,123.2,4.62,Advertising
+2023-07,"Advertising and marketing, including promotional offers",all complaints,STL residual,218,182.1,3.5,Advertising
+2023-07,"Advertising and marketing, including promotional offers",model (tfidf),trailing z-score,145,100.1,3.3,Advertising
+2023-07,Closing your account,CFPB labels,trailing z-score,185,138.8,3.08,Closing account
+2023-07,"Other features, terms, or problems",all complaints,STL residual,515,437.7,5.61,Other features
+2023-07,"Other features, terms, or problems",model (tfidf),trailing z-score,305,227.1,3.55,Other features
+2023-07,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,917,179.2,48.34,Investigation
+2023-07,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,917,171.2,3.58,Investigation
+2023-07,Problem with a company's investigation into an existing problem,all complaints,STL residual,1030,248.7,41.55,Investigation
+2023-07,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,1030,193.7,3.88,Investigation
+2023-07,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,909,229.3,49.19,Investigation
+2023-07,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,909,162.2,3.58,Investigation
+2023-08,Other,model (tfidf),trailing z-score,259,191.1,3.43,Other
+2023-08,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,1209,295.8,59.82,Investigation
+2023-08,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,1209,245.9,3.29,Investigation
+2023-08,Problem with a company's investigation into an existing problem,all complaints,STL residual,1462,383.7,57.35,Investigation
+2023-08,Problem with a company's investigation into an existing problem,all complaints,trailing z-score,1462,276.1,3.74,Investigation
+2023-08,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,1194,275.9,66.46,Investigation
+2023-08,Problem with a company's investigation into an existing problem,model (tfidf),trailing z-score,1194,236.4,3.26,Investigation
+2023-09,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,1095,330.9,50.06,Investigation
+2023-09,Problem with a company's investigation into an existing problem,all complaints,STL residual,1272,486.6,41.77,Investigation
+2023-09,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,1057,320.7,53.29,Investigation
+2023-10,Getting a credit card,CFPB labels,STL residual,372,293.6,7.66,Getting a card
+2023-10,Getting a credit card,CFPB labels,trailing z-score,372,280.2,3.19,Getting a card
+2023-10,Getting a credit card,all complaints,STL residual,875,720.3,6.21,Getting a card
+2023-10,Getting a credit card,all complaints,trailing z-score,875,601.0,5.01,Getting a card
+2023-10,Getting a credit card,model (tfidf),trailing z-score,395,298.2,3.12,Getting a card
+2023-10,"Other features, terms, or problems",all complaints,STL residual,893,521.6,26.68,Other features
+2023-10,"Other features, terms, or problems",all complaints,trailing z-score,893,441.2,7.33,Other features
+2023-10,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,1035,205.0,54.37,Investigation
+2023-10,Problem with a company's investigation into an existing problem,all complaints,STL residual,1167,488.1,36.1,Investigation
+2023-10,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,992,307.4,49.55,Investigation
+2023-10,Problem with a purchase shown on your statement,CFPB labels,STL residual,699,575.5,6.25,Purchase dispute
+2023-10,Problem with a purchase shown on your statement,model (tfidf),STL residual,741,594.1,8.24,Purchase dispute
+2023-10,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,741,581.1,3.13,Purchase dispute
+2023-11,Getting a credit card,all complaints,STL residual,781,648.3,5.33,Getting a card
+2023-11,Other,CFPB labels,STL residual,484,350.9,11.34,Other
+2023-11,Other,CFPB labels,trailing z-score,484,210.7,9.29,Other
+2023-11,Other,all complaints,trailing z-score,717,409.8,5.53,Other
+2023-11,"Other features, terms, or problems",all complaints,STL residual,722,446.8,19.78,Other features
+2023-11,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,400,240.2,10.51,Investigation
+2023-11,Problem with a company's investigation into an existing problem,all complaints,STL residual,729,521.2,11.03,Investigation
+2023-11,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,533,395.0,9.95,Investigation
+2023-12,Closing your account,model (tfidf),STL residual,200,161.5,4.57,Closing account
+2023-12,Closing your account,model (tfidf),trailing z-score,200,156.1,3.01,Closing account
+2023-12,Other,CFPB labels,STL residual,403,278.2,10.63,Other
+2023-12,Other,model (tfidf),STL residual,295,255.1,3.43,Other
+2023-12,Problem with a company's investigation into an existing problem,all complaints,STL residual,581,457.4,6.55,Investigation
+2024-01,Other,CFPB labels,STL residual,551,312.6,20.33,Other
+2024-01,Other,CFPB labels,trailing z-score,551,253.6,3.15,Other
+2024-01,Other,all complaints,trailing z-score,818,463.8,3.19,Other
+2024-01,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,440,327.3,8.12,Investigation
+2024-02,Closing your account,CFPB labels,STL residual,212,149.5,8.99,Closing account
+2024-02,Other,CFPB labels,STL residual,485,238.6,21.01,Other
+2024-02,Problem when making payments,CFPB labels,STL residual,190,130.9,4.59,Payments
+2024-02,Problem with a company's investigation into an existing problem,all complaints,STL residual,596,519.0,4.08,Investigation
+2024-02,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,442,300.1,10.23,Investigation
+2024-02,Problem with a purchase shown on your statement,CFPB labels,STL residual,703,586.7,5.89,Purchase dispute
+2024-02,Problem with a purchase shown on your statement,model (tfidf),STL residual,732,629.2,5.79,Purchase dispute
+2024-03,"Advertising and marketing, including promotional offers",CFPB labels,STL residual,180,133.3,7.02,Advertising
+2024-03,"Advertising and marketing, including promotional offers",CFPB labels,trailing z-score,180,120.4,3.74,Advertising
+2024-03,"Advertising and marketing, including promotional offers",all complaints,STL residual,242,191.4,4.91,Advertising
+2024-03,"Advertising and marketing, including promotional offers",all complaints,trailing z-score,242,179.5,3.06,Advertising
+2024-03,Other,CFPB labels,STL residual,693,335.1,30.54,Other
+2024-03,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,548,254.2,19.28,Investigation
+2024-03,Problem with a company's investigation into an existing problem,all complaints,STL residual,787,582.2,10.87,Investigation
+2024-03,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,899,298.3,43.47,Investigation
+2024-04,"Advertising and marketing, including promotional offers",CFPB labels,STL residual,289,154.0,20.38,Advertising
+2024-04,"Advertising and marketing, including promotional offers",CFPB labels,trailing z-score,289,125.5,6.98,Advertising
+2024-04,"Advertising and marketing, including promotional offers",all complaints,STL residual,492,182.5,29.68,Advertising
+2024-04,"Advertising and marketing, including promotional offers",all complaints,trailing z-score,492,184.8,11.28,Advertising
+2024-04,Fees or interest,all complaints,STL residual,540,437.2,5.79,Fees/interest
+2024-04,Other,CFPB labels,STL residual,583,323.2,22.15,Other
+2024-04,Other,model (tfidf),STL residual,384,287.1,8.54,Other
+2024-04,"Other features, terms, or problems",all complaints,STL residual,591,516.2,5.43,Other features
+2024-04,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,833,216.6,40.39,Investigation
+2024-04,Problem with a company's investigation into an existing problem,all complaints,STL residual,1430,711.3,38.22,Investigation
+2024-04,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,1121,234.4,64.18,Investigation
+2024-05,"Advertising and marketing, including promotional offers",all complaints,STL residual,253,197.2,5.41,Advertising
+2024-05,Fees or interest,model (tfidf),STL residual,331,291.5,3.42,Fees/interest
+2024-05,Other,CFPB labels,STL residual,505,290.3,18.31,Other
+2024-05,Other,all complaints,STL residual,1241,956.6,9.35,Other
+2024-05,Other,model (tfidf),STL residual,340,254.6,7.51,Other
+2024-05,"Other features, terms, or problems",CFPB labels,STL residual,349,311.6,3.72,Other features
+2024-05,"Other features, terms, or problems",all complaints,STL residual,606,526.5,5.76,Other features
+2024-05,Problem when making payments,model (tfidf),STL residual,289,167.5,6.9,Payments
+2024-05,Problem when making payments,model (tfidf),trailing z-score,289,182.3,5.18,Payments
+2024-05,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,920,182.8,48.3,Investigation
+2024-05,Problem with a company's investigation into an existing problem,all complaints,STL residual,1517,777.7,39.32,Investigation
+2024-05,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,911,194.4,51.86,Investigation
+2024-06,Getting a credit card,CFPB labels,STL residual,349,315.5,3.25,Getting a card
+2024-06,Getting a credit card,model (tfidf),STL residual,414,309.4,11.77,Getting a card
+2024-06,Other,all complaints,STL residual,1407,990.6,13.68,Other
+2024-07,Other,all complaints,STL residual,1879,1172.3,23.21,Other
+2024-07,Other,all complaints,trailing z-score,1879,780.5,3.38,Other
+2024-08,Closing your account,model (tfidf),trailing z-score,227,178.6,3.09,Closing account
+2024-08,Getting a credit card,all complaints,STL residual,971,785.0,7.47,Getting a card
+2024-08,Other,all complaints,STL residual,2372,1263.6,36.4,Other
+2024-08,Other,all complaints,trailing z-score,2372,905.5,3.42,Other
+2024-09,Other,all complaints,STL residual,2345,1330.9,33.31,Other
+2024-09,Other,model (tfidf),STL residual,454,313.7,12.43,Other
+2024-09,Other,model (tfidf),trailing z-score,454,298.8,3.6,Other
+2024-10,Getting a credit card,CFPB labels,STL residual,384,331.4,5.12,Getting a card
+2024-10,Other,all complaints,STL residual,1890,1545.2,11.33,Other
+2024-10,Problem with a company's investigation into an existing problem,all complaints,STL residual,993,824.5,8.94,Investigation
+2024-12,Closing your account,all complaints,trailing z-score,422,346.5,3.11,Closing account
+2024-12,Getting a credit card,model (tfidf),STL residual,451,420.4,3.46,Getting a card
+2024-12,Problem when making payments,CFPB labels,STL residual,216,174.9,3.16,Payments
+2024-12,Problem with a company's investigation into an existing problem,all complaints,STL residual,981,705.3,14.65,Investigation
+2024-12,Problem with a purchase shown on your statement,CFPB labels,trailing z-score,790,673.2,3.27,Purchase dispute
+2024-12,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,828,705.8,3.75,Purchase dispute
+2025-01,"Advertising and marketing, including promotional offers",model (tfidf),trailing z-score,191,125.1,3.2,Advertising
+2025-01,Closing your account,CFPB labels,STL residual,330,239.0,13.07,Closing account
+2025-01,Closing your account,CFPB labels,trailing z-score,330,207.8,7.12,Closing account
+2025-01,Closing your account,all complaints,STL residual,542,460.9,5.39,Closing account
+2025-01,Closing your account,all complaints,trailing z-score,542,356.1,6.33,Closing account
+2025-01,Closing your account,model (tfidf),STL residual,291,226.9,7.7,Closing account
+2025-01,Closing your account,model (tfidf),trailing z-score,291,193.6,5.29,Closing account
+2025-01,Fees or interest,CFPB labels,STL residual,572,431.7,9.45,Fees/interest
+2025-01,Fees or interest,CFPB labels,trailing z-score,572,319.9,8.18,Fees/interest
+2025-01,Fees or interest,all complaints,STL residual,926,724.3,11.2,Fees/interest
+2025-01,Fees or interest,all complaints,trailing z-score,926,528.6,8.04,Fees/interest
+2025-01,Fees or interest,model (tfidf),STL residual,545,421.3,10.75,Fees/interest
+2025-01,Fees or interest,model (tfidf),trailing z-score,545,327.8,8.11,Fees/interest
+2025-01,Getting a credit card,CFPB labels,STL residual,472,408.0,6.25,Getting a card
+2025-01,Getting a credit card,all complaints,trailing z-score,1061,806.9,3.33,Getting a card
+2025-01,Getting a credit card,model (tfidf),STL residual,560,436.4,13.9,Getting a card
+2025-01,Getting a credit card,model (tfidf),trailing z-score,560,407.2,4.34,Getting a card
+2025-01,Other,model (tfidf),STL residual,452,355.1,8.54,Other
+2025-01,"Other features, terms, or problems",CFPB labels,STL residual,470,397.9,7.08,Other features
+2025-01,"Other features, terms, or problems",CFPB labels,trailing z-score,470,331.9,7.01,Other features
+2025-01,"Other features, terms, or problems",all complaints,STL residual,798,687.2,8.01,Other features
+2025-01,"Other features, terms, or problems",all complaints,trailing z-score,798,564.1,6.32,Other features
+2025-01,"Other features, terms, or problems",model (tfidf),STL residual,449,359.4,8.22,Other features
+2025-01,"Other features, terms, or problems",model (tfidf),trailing z-score,449,297.8,7.09,Other features
+2025-01,Problem when making payments,CFPB labels,STL residual,352,201.9,11.8,Payments
+2025-01,Problem when making payments,CFPB labels,trailing z-score,352,180.9,10.2,Payments
+2025-01,Problem when making payments,all complaints,STL residual,604,410.1,9.79,Payments
+2025-01,Problem when making payments,all complaints,trailing z-score,604,345.6,8.06,Payments
+2025-01,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,251,119.6,8.65,Investigation
+2025-01,Problem with a company's investigation into an existing problem,all complaints,STL residual,1589,757.4,44.23,Investigation
+2025-01,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,268,39.2,16.53,Investigation
+2025-01,Problem with a purchase shown on your statement,CFPB labels,trailing z-score,903,685.7,4.58,Purchase dispute
+2025-01,Problem with a purchase shown on your statement,all complaints,trailing z-score,1479,1216.2,4.13,Purchase dispute
+2025-01,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,977,720.6,5.87,Purchase dispute
+2025-02,"Advertising and marketing, including promotional offers",model (tfidf),STL residual,151,93.5,5.85,Advertising
+2025-02,Closing your account,CFPB labels,STL residual,246,170.6,10.84,Closing account
+2025-02,Fees or interest,CFPB labels,STL residual,411,285.6,8.44,Fees/interest
+2025-02,Fees or interest,model (tfidf),STL residual,373,277.6,8.29,Fees/interest
+2025-02,Getting a credit card,CFPB labels,STL residual,348,270.7,7.56,Getting a card
+2025-02,Other,model (tfidf),STL residual,339,232.8,9.38,Other
+2025-02,Problem with a company's investigation into an existing problem,CFPB labels,STL residual,253,102.0,9.93,Investigation
+2025-02,Problem with a company's investigation into an existing problem,all complaints,STL residual,1135,638.7,26.38,Investigation
+2025-02,Problem with a company's investigation into an existing problem,model (tfidf),STL residual,205,37.8,12.07,Investigation
+2025-03,Closing your account,CFPB labels,STL residual,261,222.5,5.56,Closing account
+2025-03,Closing your account,model (tfidf),STL residual,252,206.5,5.43,Closing account
+2025-03,Getting a credit card,CFPB labels,STL residual,386,353.5,3.15,Getting a card
+2025-03,Getting a credit card,model (tfidf),STL residual,474,387.8,9.71,Getting a card
+2025-03,Problem with a company's investigation into an existing problem,all complaints,STL residual,883,607.3,14.65,Investigation
+2025-04,Closing your account,CFPB labels,STL residual,291,249.2,6.04,Closing account
+2025-04,Closing your account,all complaints,STL residual,490,403.5,5.75,Closing account
+2025-04,Closing your account,model (tfidf),STL residual,286,229.8,6.73,Closing account
+2025-04,Getting a credit card,model (tfidf),STL residual,468,404.1,7.19,Getting a card
+2025-04,Other,all complaints,STL residual,1542,1311.7,7.57,Other
+2025-04,Problem with a company's investigation into an existing problem,all complaints,STL residual,833,705.2,6.78,Investigation
+2025-05,Closing your account,CFPB labels,STL residual,322,234.7,12.55,Closing account
+2025-05,Closing your account,all complaints,STL residual,542,441.8,6.65,Closing account
+2025-05,Closing your account,model (tfidf),STL residual,279,213.1,7.92,Closing account
+2025-05,Fees or interest,CFPB labels,STL residual,435,334.3,6.77,Fees/interest
+2025-05,Fees or interest,model (tfidf),STL residual,400,305.5,8.2,Fees/interest
+2025-05,Getting a credit card,model (tfidf),STL residual,479,364.1,12.93,Getting a card
+2025-05,Other,CFPB labels,STL residual,419,346.2,6.19,Other
+2025-05,Other,all complaints,STL residual,1830,1230.0,19.71,Other
+2025-05,Other,model (tfidf),STL residual,407,278.5,11.37,Other
+2025-05,"Other features, terms, or problems",CFPB labels,STL residual,412,354.0,5.71,Other features
+2025-05,"Other features, terms, or problems",model (tfidf),STL residual,396,330.8,6.01,Other features
+2025-05,Problem with a company's investigation into an existing problem,all complaints,STL residual,793,688.8,5.52,Investigation
+2025-06,"Advertising and marketing, including promotional offers",CFPB labels,STL residual,168,140.6,4.11,Advertising
+2025-06,"Advertising and marketing, including promotional offers",model (tfidf),STL residual,194,152.6,4.19,Advertising
+2025-06,Closing your account,CFPB labels,STL residual,333,223.7,15.69,Closing account
+2025-06,Closing your account,all complaints,STL residual,543,457.0,5.71,Closing account
+2025-06,Closing your account,model (tfidf),STL residual,277,203.2,8.88,Closing account
+2025-06,Fees or interest,CFPB labels,STL residual,435,328.2,7.19,Fees/interest
+2025-06,Fees or interest,model (tfidf),STL residual,406,306.2,8.67,Fees/interest
+2025-06,Getting a credit card,CFPB labels,STL residual,387,331.2,5.44,Getting a card
+2025-06,Getting a credit card,model (tfidf),STL residual,456,309.5,16.48,Getting a card
+2025-06,Other,CFPB labels,STL residual,455,332.1,10.47,Other
+2025-06,Other,all complaints,STL residual,1778,1174.8,19.82,Other
+2025-06,Other,model (tfidf),STL residual,411,263.4,13.09,Other
+2025-06,"Other features, terms, or problems",CFPB labels,STL residual,393,326.4,6.54,Other features
+2025-06,"Other features, terms, or problems",model (tfidf),STL residual,383,307.1,6.98,Other features
+2025-06,Problem with a company's investigation into an existing problem,all complaints,STL residual,734,529.8,10.84,Investigation
+2025-06,Problem with a purchase shown on your statement,CFPB labels,STL residual,953,773.4,9.04,Purchase dispute
+2025-06,Problem with a purchase shown on your statement,model (tfidf),STL residual,988,815.7,9.65,Purchase dispute
+2025-07,Closing your account,all complaints,STL residual,567,469.2,6.49,Closing account
+2025-07,Getting a credit card,model (tfidf),STL residual,518,415.5,11.53,Getting a card
+2025-07,Other,CFPB labels,STL residual,503,326.6,15.04,Other
+2025-07,Other,all complaints,STL residual,1954,1323.3,20.72,Other
+2025-07,Other,model (tfidf),STL residual,479,256.6,19.8,Other
+2025-07,"Other features, terms, or problems",all complaints,STL residual,758,691.6,4.83,Other features
+2025-07,Problem with a company's investigation into an existing problem,all complaints,STL residual,776,551.4,11.93,Investigation
+2025-07,Problem with a purchase shown on your statement,CFPB labels,STL residual,1077,910.3,8.4,Purchase dispute
+2025-07,Problem with a purchase shown on your statement,all complaints,trailing z-score,1802,1333.4,3.25,Purchase dispute
+2025-07,Problem with a purchase shown on your statement,model (tfidf),STL residual,1142,945.2,11.01,Purchase dispute
+2025-07,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,1142,810.8,3.08,Purchase dispute
+2025-08,Other,CFPB labels,STL residual,574,433.7,11.95,Other
+2025-08,Other,all complaints,STL residual,1864,1365.2,16.39,Other
+2025-08,Other,model (tfidf),STL residual,716,384.0,29.62,Other
+2025-08,Other,model (tfidf),trailing z-score,716,367.6,5.08,Other
+2025-08,Problem with a company's investigation into an existing problem,CFPB labels,trailing z-score,341,120.0,3.27,Investigation
+2025-08,Problem with a company's investigation into an existing problem,all complaints,STL residual,1092,522.6,30.28,Investigation
+2025-09,Getting a credit card,model (tfidf),STL residual,623,451.4,19.3,Getting a card
+2025-09,Getting a credit card,model (tfidf),trailing z-score,623,463.4,3.29,Getting a card
+2025-09,Other,CFPB labels,STL residual,810,404.6,34.59,Other
+2025-09,Other,CFPB labels,trailing z-score,810,393.5,4.77,Other
+2025-09,Other,all complaints,STL residual,1893,1383.0,16.76,Other
+2025-09,Other,model (tfidf),STL residual,927,354.3,51.21,Other
+2025-09,Other,model (tfidf),trailing z-score,927,398.8,4.37,Other
+2025-09,Problem with a company's investigation into an existing problem,all complaints,STL residual,1419,583.8,44.42,Investigation
+2025-10,Other,CFPB labels,STL residual,718,350.9,31.32,Other
+2025-10,Other,all complaints,STL residual,2337,1520.4,26.82,Other
+2025-10,Other,model (tfidf),STL residual,683,353.7,29.38,Other
+2025-11,Closing your account,CFPB labels,STL residual,324,234.4,12.87,Closing account
+2025-11,Closing your account,model (tfidf),STL residual,312,206.1,12.81,Closing account
+2025-11,Fees or interest,CFPB labels,STL residual,450,346.9,6.93,Fees/interest
+2025-11,Fees or interest,model (tfidf),STL residual,402,333.9,5.91,Fees/interest
+2025-11,"Other features, terms, or problems",CFPB labels,STL residual,452,365.5,8.47,Other features
+2025-12,Problem with a purchase shown on your statement,all complaints,trailing z-score,2452,1554.3,4.67,Purchase dispute
+2026-01,"Advertising and marketing, including promotional offers",all complaints,trailing z-score,399,258.8,3.46,Advertising
+2026-01,Other,all complaints,STL residual,1740,1581.3,5.22,Other
+2026-01,"Other features, terms, or problems",all complaints,trailing z-score,940,701.3,3.77,Other features
+2026-01,Problem with a purchase shown on your statement,CFPB labels,trailing z-score,1310,925.0,3.61,Purchase dispute
+2026-01,Problem with a purchase shown on your statement,all complaints,STL residual,2939,2272.0,18.32,Purchase dispute
+2026-01,Problem with a purchase shown on your statement,all complaints,trailing z-score,2939,1650.8,4.21,Purchase dispute
+2026-01,Problem with a purchase shown on your statement,model (tfidf),trailing z-score,1371,970.2,3.47,Purchase dispute
+2026-04,"Advertising and marketing, including promotional offers",model (tfidf),STL residual,223,153.3,7.1,Advertising
+2026-10,Closing your account,all complaints,trailing z-score,679,552.7,3.46,Closing account
+2026-10,"Other features, terms, or problems",all complaints,trailing z-score,1324,908.1,3.62,Other features
+2026-11,Closing your account,all complaints,trailing z-score,728,563.2,3.19,Closing account
+2026-11,Getting a credit card,all complaints,STL residual,1071,839.2,9.31,Getting a card
+2026-11,Other,all complaints,STL residual,1250,966.4,9.32,Other

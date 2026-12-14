@@ -99,6 +99,15 @@ lora:
   hub_repo: null          # e.g. "<hf-user>/qwen2.5-1.5b-cfpb-credit-card-lora"
 
 evaluation:
+  # every model in the comparison: predictions file in report/predictions/, hardware price key
+  models:
+    - {name: "TF-IDF + LogReg",        file: tfidf,                    hardware: cpu, family: classic}
+    - {name: "Qwen2.5-7B zero-shot",   file: qwen2.5-7b__zero_shot,    hardware: gpu, family: prompted LLM}
+    - {name: "Qwen2.5-7B few-shot",    file: qwen2.5-7b__few_shot,     hardware: gpu, family: prompted LLM}
+    - {name: "Llama-3.1-8B zero-shot", file: llama3.1-8b__zero_shot,   hardware: gpu, family: prompted LLM}
+    - {name: "Llama-3.1-8B few-shot",  file: llama3.1-8b__few_shot,    hardware: gpu, family: prompted LLM}
+    - {name: "Qwen2.5-1.5B LoRA",      file: lora,                     hardware: gpu, family: fine-tuned LLM}
+  baseline_model: "TF-IDF + LogReg"
   bootstrap_resamples: 1000
   ci: 0.95
   n_error_samples: 50
@@ -115,6 +124,15 @@ pricing:
     lora: gpu
 
 monitoring:
+  backend: tfidf              # model used for the "predicted" series (set to the best model)
+  start_month: "2018-01"
+  # Narratives: last month fully published before the 2026-08-14 stop
+  # (July 2026 only ~23% published vs ~40-48% normally).
+  end_month_narratives: "2026-06"
+  # Control series: ALL credit card complaints (with or without narrative, CFPB labels)
+  # from the live export; shows whether a spike is real volume or a publication artefact.
+  include_all_complaints: true
+  end_month_all: "2026-11"
   trailing_months: 12
   z_threshold: 3.0
   stl_period: 12

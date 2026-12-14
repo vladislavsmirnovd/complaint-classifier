@@ -175,6 +175,13 @@ def main() -> None:
         part.sort_values("complaint_id")[["complaint_id"]].to_csv(
             splits_dir / f"{name}_ids.csv", index=False)
 
+    # Compact, committed copy of the split texts (train/validation/test, a few MB):
+    # lets Colab, Docker and tests run from a fresh clone without the 1.4 GB archive.
+    cols = ["complaint_id", "date_received", "issue", "sub_issue", "label", "narrative"]
+    ids = pd.concat([train, val, test])["complaint_id"].unique()
+    (df[df.complaint_id.isin(ids)][cols].sort_values("complaint_id")
+       .to_parquet(splits_dir / "split_texts.parquet", index=False, compression="zstd"))
+
     # Monitoring = every filtered complaint (no file needed, it is the parquet itself).
     path("processed").parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path("processed"), index=False)

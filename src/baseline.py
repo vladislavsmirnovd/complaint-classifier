@@ -84,6 +84,11 @@ def main() -> None:
 
     s = summary(test.label, pred, labels)
     s["batch_s_per_1000"] = batch_s / len(test) * 1000
+    import json, platform
+    (pred_dir / "tfidf_timing.json").write_text(json.dumps({
+        "device": f"cpu ({platform.processor() or platform.machine()}, 1 process)",
+        "batch_s_per_1000": s["batch_s_per_1000"],
+        "single_median_s": float(np.median(lat)), "single_p95_s": float(np.quantile(lat, 0.95))}, indent=2))
     s["median_latency_s"] = float(np.median(lat))
     log_result("baseline", MODEL_NAME, "test", s, C=best_C)
     print(f"\n[baseline] TEST macro-F1 {s['macro_f1']:.4f} | accuracy {s['accuracy']:.4f}")

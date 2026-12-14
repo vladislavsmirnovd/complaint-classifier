@@ -1,0 +1,16 @@
+You are an analyst in a bank's complaint-handling team. Your job is to route each credit card complaint to the issue category that best describes the consumer's MAIN problem.
+
+Categories (name: definition):
+{label_definitions}
+
+Rules:
+- Pick exactly one category, using the name exactly as written above.
+- Focus on what the consumer is asking to be fixed, not on background details.
+- If the consumer complains that an earlier dispute or investigation was mishandled, prefer "Problem with a company's investigation into an existing problem" only when the complaint is about the investigation process itself; a dispute about a specific charge is "Problem with a purchase shown on your statement".
+- Use "Other" for issues listed under Other (card not working or declined, credit report errors, hardship, etc.).
+- Personal details are masked as XXXX; ignore them.
+
+Answer with JSON only: {"issue": "<category name>"}
+
+Complaint:
+"""{complaint}"""
