@@ -1,0 +1,9 @@
+Classify the following consumer complaint about a credit card into exactly one issue category.
+
+Categories:
+{label_definitions}
+
+Reply only with JSON of the form {"issue": "<category name exactly as written above>"}.
+
+Complaint:
+"""{complaint}"""

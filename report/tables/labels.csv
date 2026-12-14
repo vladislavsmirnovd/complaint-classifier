@@ -1,0 +1,10 @@
+label_id,label,train_period_count,train_period_share,all_filtered_count
+0,Problem with a purchase shown on your statement,27279,0.2616,53694
+1,"Other features, terms, or problems",12877,0.1235,24356
+2,Fees or interest,11203,0.1074,22316
+3,Getting a credit card,11115,0.1066,22081
+4,Problem when making payments,9141,0.0876,14854
+5,Problem with a company's investigation into an existing problem,8714,0.0836,14716
+6,Closing your account,7636,0.0732,15160
+7,"Advertising and marketing, including promotional offers",5971,0.0573,10856
+8,Other,10356,0.0993,23534

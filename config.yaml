@@ -1,0 +1,126 @@
+# Single source of truth for the project (Constitution §10).
+random_seed: 42
+
+paths:
+  narratives_dir: data/raw/narratives              # FOIA archive zips + extracted CSVs
+  current_zip: data/raw/complaints.csv.zip         # live export (no narratives since 2026-08-14)
+  current_csv: data/raw/complaints.csv
+  processed: data/processed/credit_card.parquet   # all filtered complaints
+  splits_dir: data/splits
+  models_dir: models
+  runs_dir: runs
+  prompts_dir: prompts
+  tables_dir: report/tables
+  figures_dir: report/figures
+  results_history: report/results_history.jsonl
+
+data:
+  # The CFPB stopped publishing complaint narratives on 2026-08-14. The live export
+  # (current_url) no longer has the "Consumer complaint narrative" column, so the
+  # narratives come from the official CFPB FOIA Reading Room archive (same schema as
+  # the old full export, complaints received 2011-12-01 .. 2026-08-14):
+  # https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/
+  current_url: https://files.consumerfinance.gov/ccdb/complaints.csv.zip
+  archive_base_url: https://files.consumerfinance.gov/f/documents/
+  archive_files:
+    - CCDB_Export_1_December_2011_through_April_2018.zip
+    - CCDB_Export_2_May_2018_through_April_2021.zip
+    - CCDB_Export_3_May_2021_through_October_2022.zip
+    - CCDB_Export_4_November_2022_through_August_2023.zip
+    - CCDB_Export_5_September_2023_through_March_2024.zip
+    - CCDB_Export_6_April_2024_through_July_2024.zip
+    - CCDB_Export_7_August_2024_through_October_2024.zip
+    - CCDB_Export_8_November_2024_through_December_2024.zip
+    - CCDB_Export_9_January_2025_through_February_2025.zip
+    - CCDB_Export_10_March_2025_through_April_2025.zip
+    - CCDB_Export_11_May_2025_through_June_2025.zip
+    - CCDB_Export_12_July_2025_through_August_2025.zip
+    - CCDB_Export_13_September_2025_through_October_2025.zip
+    - CCDB_Export_14_November_2025_through_December_2025.zip
+    - CCDB_Export_15_January_2026_through_February_2026.zip
+    - CCDB_Export_16_March_2026.zip
+    - CCDB_Export_17_April_2026.zip
+    - CCDB_Export_18_May_2026.zip
+    - CCDB_Export_19_June_2026.zip
+    - CCDB_Export_20_July_2026.zip
+    - CCDB_Export_21_August_2026.zip
+  # credit card definition (exact values observed in the data, see report/tables/product_values.csv)
+  products: ["Credit card", "Credit card or prepaid card"]
+  credit_card_sub_products: ["General-purpose credit card or charge card", "Store credit card"]
+  # Issue names renamed by the CFPB (Aug 2023, together with the product rename
+  # "Credit card or prepaid card" -> "Credit card"). Same sub-issues, so same category.
+  issue_aliases:
+    "Problem with a credit reporting company's investigation into an existing problem": "Problem with a company's investigation into an existing problem"
+  start_date: "2018-01-01"
+  min_narrative_chars: 50
+  n_top_issues: 8
+  other_label: Other
+
+splits:
+  train:      {start: "2018-01-01", end: "2023-12-31", size: 20000, sampling: stratified}
+  validation: {start: "2024-01-01", end: "2024-12-31", size: 3000,  sampling: natural}
+  test:       {start: "2025-01-01", end: "2025-12-31", size: 3000,  sampling: natural}
+  # Fixed subset of test used for EVERY model if LLMs are too slow on full test.
+  test_subset_size: 1000
+  # Validation items used to pick prompt wording (Stage 2.4).
+  prompt_dev_size: 300
+
+baseline:
+  ngram_range: [1, 2]
+  min_df: 3
+  sublinear_tf: true
+  class_weight: balanced
+  C_grid: [0.1, 0.3, 1.0, 3.0, 10.0, 30.0]
+  max_iter: 2000
+
+llm:
+  ollama_url: http://localhost:11434
+  models: ["qwen2.5:7b", "llama3.1:8b"]
+  temperature: 0
+  max_chars: 2000
+  num_ctx: 4096
+  timeout_s: 120
+  # Split every model is compared on: "test" (3,000) or "test_subset" (fixed 1,000).
+  eval_split: test
+
+lora:
+  base_model: Qwen/Qwen2.5-1.5B
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  max_length: 512
+  epochs: 2
+  learning_rate: 2.0e-4
+  effective_batch_size: 32
+  per_device_batch_size: 8
+  evals_per_epoch: 2
+  fp16: true
+  hub_repo: null          # e.g. "<hf-user>/qwen2.5-1.5b-cfpb-credit-card-lora"
+
+evaluation:
+  bootstrap_resamples: 1000
+  ci: 0.95
+  n_error_samples: 50
+
+# Cost assumptions: measured seconds x hourly price of comparable cloud hardware.
+# These are ASSUMPTIONS (on-demand list prices, us-east-1), documented in NOTES.md.
+pricing:
+  cpu_per_hour_usd: 0.17   # ~ 4 vCPU general-purpose instance (e.g. AWS c7i.xlarge)
+  gpu_per_hour_usd: 0.53   # ~ 1x NVIDIA T4 instance (e.g. AWS g4dn.xlarge)
+  # which price applies to each local model family
+  hardware_for:
+    tfidf: cpu
+    ollama: gpu
+    lora: gpu
+
+monitoring:
+  trailing_months: 12
+  z_threshold: 3.0
+  stl_period: 12
+  stl_resid_z: 3.0
+
+api:
+  max_text_chars: 5000
+  max_batch: 100
+  default_backend: tfidf

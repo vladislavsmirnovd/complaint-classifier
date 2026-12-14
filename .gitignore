@@ -1,0 +1,28 @@
+# secrets
+.env
+*.token
+
+# data (raw CSV is several GB; processed data is rebuilt by `make data`)
+data/raw/
+data/processed/
+
+# LLM call logs
+runs/*
+!runs/.gitkeep
+
+# models and checkpoints
+models/
+*.joblib
+*.safetensors
+*.bin
+checkpoints/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# os
+.DS_Store

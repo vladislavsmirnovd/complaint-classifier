@@ -1,0 +1,11 @@
+label,train,validation,test,test_subset,prompt_dev,pool_train
+Problem with a purchase shown on your statement,5232,718,783,264,75,27279
+"Other features, terms, or problems",2469,338,361,123,23,12877
+Fees or interest,2148,312,356,117,27,11203
+Getting a credit card,2132,363,355,124,31,11115
+Problem when making payments,1753,183,171,52,12,9141
+Problem with a company's investigation into an existing problem,1671,320,143,50,42,8714
+Closing your account,1464,222,272,92,26,7636
+"Advertising and marketing, including promotional offers",1145,147,134,51,12,5971
+Other,1986,397,425,127,52,10356
+TOTAL,20000,3000,3000,1000,300,104292
