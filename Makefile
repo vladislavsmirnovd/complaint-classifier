@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: help setup download data baseline llm lora-eval eval monitor api docker test all clean
+.PHONY: help setup download data baseline llm lora lora-status eval monitor api docker test all clean
 
 help:
 	@echo "setup     create .venv and install pinned dependencies"
@@ -9,6 +9,8 @@ help:
 	@echo "data      download (if needed) + filter, label and split -> data/"
 	@echo "baseline  TF-IDF + logistic regression -> models/tfidf.joblib"
 	@echo "llm       prompted LLMs through Ollama (needs 'ollama serve')"
+	@echo "lora      LoRA fine-tune of Qwen2.5-1.5B (GPU / Apple MPS), log -> runs/lora_train.log"
+	@echo "lora-status  progress bar, time left and validation scores of the LoRA run"
 	@echo "eval      comparison table, bootstrap CIs, error analysis, F1-vs-cost chart"
 	@echo "monitor   monthly spike monitoring report"
 	@echo "test      run pytest"
@@ -29,6 +31,13 @@ baseline:
 
 llm:
 	$(PY) src/llm_classify.py
+
+lora:
+	PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.8 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.6 PYTHONUNBUFFERED=1 \
+		$(PY) src/train_lora.py --micro-batch 4 2>&1 | tee runs/lora_train.log
+
+lora-status:
+	@python3 tools/lora_status.py
 
 eval:
 	$(PY) src/evaluate.py
