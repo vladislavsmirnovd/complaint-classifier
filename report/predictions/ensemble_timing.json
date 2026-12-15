@@ -1,0 +1,7 @@
+{
+  "device": "mps",
+  "batch_s_per_1000": 125.20636362504835,
+  "single_median_s": 0.11722287512384355,
+  "single_p95_s": 0.23454023246886208,
+  "note": "LoRA + TF-IDF run side by side; timings added"
+}

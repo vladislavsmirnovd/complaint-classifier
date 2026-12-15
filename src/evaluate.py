@@ -26,7 +26,7 @@ import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.common import ROOT, load_config, load_labels, load_split, log_result, path  # noqa: E402
-from src.metrics import (INVALID, bootstrap_ci, confusion, paired_bootstrap,  # noqa: E402
+from src.metrics import (INVALID, bootstrap_ci, confusion, macro_f1, paired_bootstrap,  # noqa: E402
                          per_class_f1, summary)
 
 PRED_DIR = ROOT / "report" / "predictions"
@@ -114,14 +114,30 @@ def main() -> None:
     pc = pd.DataFrame(per_class).rename(index=SHORT)
     pc.to_csv(tables / "per_class_f1.csv")
 
-    # paired bootstrap: best model vs baseline
+    # paired bootstrap: every model vs the baseline, and the best vs the runner-up
     base = ev["baseline_model"]
-    best = table.iloc[0]["model"]
-    other = best if best != base else table.iloc[1]["model"]
-    pb = paired_bootstrap(ref["label"].values, preds_by_model[other], preds_by_model[base], labels,
-                          ev["bootstrap_resamples"], ev["ci"], cfg["random_seed"])
-    pb = {"model_a": other, "model_b": base, **pb}
-    pd.DataFrame([pb]).to_csv(tables / "paired_bootstrap.csv", index=False)
+    y_ref = ref["label"].values
+    pairs = [(m, base) for m in table.model if m != base]
+    if len(table) > 2 and table.iloc[1]["model"] != base:
+        pairs.insert(0, (table.iloc[0]["model"], table.iloc[1]["model"]))
+    pbs = []
+    for a_, b_ in pairs:
+        r = paired_bootstrap(y_ref, preds_by_model[a_], preds_by_model[b_], labels,
+                             ev["bootstrap_resamples"], ev["ci"], cfg["random_seed"])
+        pbs.append({"model_a": a_, "model_b": b_, **r})
+    pb_table = pd.DataFrame(pbs)
+    pb_table.to_csv(tables / "paired_bootstrap.csv", index=False)
+
+    # secondary view: the two catch-all labels and Investigation merged into Other (7 classes).
+    # Not the main metric — it shows how much of the error sits between overlapping categories.
+    merge = {"Other features, terms, or problems": "Other",
+             "Problem with a company's investigation into an existing problem": "Other"}
+    y7 = pd.Series(y_ref).replace(merge).values
+    labels7 = sorted(set(y7))
+    view7 = pd.DataFrame([{"model": mn, "macro_f1_7": macro_f1(y7, pd.Series(pr).replace(merge).values, labels7),
+                           "accuracy_7": float((pd.Series(pr).replace(merge).values == y7).mean())}
+                          for mn, pr in preds_by_model.items()]).sort_values("macro_f1_7", ascending=False)
+    view7.to_csv(tables / "comparison_7class.csv", index=False)
 
     # markdown table
     md = ["| Model | Macro-F1 [95% CI] | Accuracy | Parse failures | Median / p95 latency | Cost per 1,000 |",
@@ -132,13 +148,15 @@ def main() -> None:
         md.append(f"| {r.model} | **{r.macro_f1:.3f}** [{r.ci_low:.3f}, {r.ci_high:.3f}] | {r.accuracy:.3f} | "
                   f"{r.parse_failure_rate:.1%} | {lat} | ${r.cost_per_1000_usd:.2g} |")
     md += ["", "Per-class F1:", "", pc.round(3).to_markdown()]
-    md += ["", f"Paired bootstrap ({ev['bootstrap_resamples']} resamples): macro-F1({pb['model_a']}) − "
-               f"macro-F1({pb['model_b']}) = {pb['diff']:+.3f} [{pb['ci_low']:+.3f}, {pb['ci_high']:+.3f}], "
-               f"one-sided p = {pb['p_value']:.3f}"]
+    md += ["", f"Paired bootstrap ({ev['bootstrap_resamples']} resamples), difference in macro-F1:", ""]
+    md += [f"- {r.model_a} − {r.model_b}: {r.diff:+.3f} [{r.ci_low:+.3f}, {r.ci_high:+.3f}], one-sided p = {r.p_value:.3f}"
+           for r in pb_table.itertuples()]
+    md += ["", "Secondary view — Other features and Investigation merged into Other (7 classes):", "",
+           view7.round(3).to_markdown(index=False)]
     (tables / "comparison.md").write_text("\n".join(md) + "\n")
 
     # F1 vs cost chart
-    colors = {"classic": "#1f77b4", "prompted LLM": "#d62728", "fine-tuned LLM": "#2ca02c"}
+    colors = {"classic": "#1f77b4", "prompted LLM": "#d62728", "fine-tuned LLM": "#2ca02c", "ensemble": "#9467bd"}
     fig, ax = plt.subplots(figsize=(8, 5))
     for r in table.itertuples():
         ax.errorbar(r.cost_per_1000_usd, r.macro_f1, yerr=[[r.macro_f1 - r.ci_low], [r.ci_high - r.macro_f1]],
@@ -153,9 +171,13 @@ def main() -> None:
         ax.annotate(r.model, (r.cost_per_1000_usd, r.macro_f1),
                     xytext=(r.cost_per_1000_usd / 40, top - k * gap), fontsize=9, va="center", ha="right",
                     arrowprops=dict(arrowstyle="-", color="#999999", lw=0.7))
-    for r in table[table.family != "prompted LLM"].itertuples():
+    rest = table[table.family != "prompted LLM"]
+    for r in rest.itertuples():
+        # points at (almost) the same cost: higher one labelled above, lower one below
+        twins = rest[(abs(np.log(rest.cost_per_1000_usd / r.cost_per_1000_usd)) < 0.05) & (rest.model != r.model)]
+        dy = 4 if twins.empty else (8 if r.macro_f1 >= twins.macro_f1.max() else -14)
         ax.annotate(r.model, (r.cost_per_1000_usd, r.macro_f1), textcoords="offset points",
-                    xytext=(8, 4), fontsize=9)
+                    xytext=(8, dy), fontsize=9)
     ax.set_xscale("log")
     lo, hi = table.cost_per_1000_usd.min(), table.cost_per_1000_usd.max()
     ax.set_xlim(lo / 3, hi * 3)
@@ -173,8 +195,10 @@ def main() -> None:
     pd.set_option("display.width", 200)
     print(table[["model", "macro_f1", "ci_low", "ci_high", "accuracy", "parse_failure_rate",
                  "median_latency_s", "cost_per_1000_usd"]].round(4).to_string(index=False))
-    print(f"\n[eval] paired bootstrap {pb['model_a']} − {pb['model_b']}: {pb['diff']:+.4f} "
-          f"[{pb['ci_low']:+.4f}, {pb['ci_high']:+.4f}] p={pb['p_value']:.3f}")
+    print("\n[eval] paired bootstrap (macro-F1 difference):")
+    print(pb_table.round(4).to_string(index=False))
+    print("\n[eval] secondary view, 7 classes:")
+    print(view7.round(4).to_string(index=False))
 
 
 if __name__ == "__main__":

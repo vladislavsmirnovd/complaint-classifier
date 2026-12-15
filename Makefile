@@ -40,8 +40,10 @@ lora-status:
 	@python3 tools/lora_status.py
 
 eval:
+	$(PY) src/ensemble.py
 	$(PY) src/evaluate.py
 	$(PY) src/error_analysis.py
+	$(PY) src/gold_eval.py
 
 monitor:
 	$(PY) src/monitor.py

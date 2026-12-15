@@ -4,6 +4,24 @@ All notable changes to this project. Format: newest first; one entry per working
 session or stage. Categories: **Added**, **Changed**, **Fixed**, **Removed**,
 **Decision** (a methodological choice and its reason).
 
+## [1.1.0] — 2026-12-15 — Beyond the spec: ensemble, gold set, operational metrics
+
+### Added
+- `src/ensemble.py`: LoRA + TF-IDF log-probability blend with per-class biases tuned for macro-F1 on
+  validation; LoRA class probabilities cached in `report/predictions/lora_probs_*.csv`.
+- `src/gold_eval.py`, `prompts/gold_guidelines.md`, `report/tables/gold_*`: blind relabelling of 300 test
+  complaints and evaluation of consumer labels and all models against it.
+- Operational metrics (top-k accuracy, accuracy vs coverage) and a secondary 7-class view.
+- Paired bootstrap of every model vs the baseline and of the best vs the runner-up.
+- `src/train_encoder.py` (ModernBERT full fine-tune) — pilot only.
+- NOTES Stage 7; README headline rewritten around the ensemble, gold set and operational use.
+
+### Decision
+- **Headline stays the 9-class macro-F1 against consumer labels**; merged-class and top-k numbers are
+  reported as secondary views, so the main metric is not made easier.
+- **Encoder fine-tune not pursued**: the 4k-item pilot (0.543 on 1k validation) was weaker than TF-IDF
+  on the same data and a full run would take 3–7 h on the laptop for an uncertain gain.
+
 ## [1.0.0] — 2026-12-15 — LoRA results, error analysis, monitoring alerts, README
 
 ### Added

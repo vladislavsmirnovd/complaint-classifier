@@ -1,0 +1,14 @@
+{
+  "w_lora": 0.65,
+  "bias": {
+    "Problem with a purchase shown on your statement": -0.6,
+    "Other features, terms, or problems": -0.2,
+    "Fees or interest": -1.0,
+    "Getting a credit card": -0.4,
+    "Problem when making payments": -1.1,
+    "Problem with a company's investigation into an existing problem": 0.2,
+    "Closing your account": -0.1,
+    "Advertising and marketing, including promotional offers": -0.1,
+    "Other": 0.0
+  }
+}

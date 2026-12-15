@@ -1,34 +1,63 @@
 # LLMs vs a classic model on bank complaints
 
-The task was to sort 3,000 US credit card complaints from 2025 into 9 CFPB issue types. On it, a **LoRA fine-tune of Qwen2.5-1.5B** scored best.
+The task: sort US credit card complaints from 2025 into 9 CFPB issue types. All models were compared on the same 3,000 test complaints, scored against the issue the consumer picked when filing.
 
-- **Quality.** It reached **macro-F1 0.589** [95% CI 0.570–0.608]. The TF-IDF + logistic regression baseline scored 0.576. The difference is +0.013 and **not statistically significant** (paired bootstrap p = 0.084). On ordinary, non-templated complaints LoRA is ahead by +0.034, p = 0.001. That is an exploratory result, see [NOTES](NOTES.md#a-pattern-found-while-reading-templated-dispute-letters).
-- **Against prompted LLMs.** Zero-shot prompted LLMs scored far lower: Llama-3.1-8B 0.463, Qwen2.5-7B 0.432. Few-shot examples did not close the gap (0.466 at best).
-- **Cost per 1,000 complaints.**
-  - LoRA: **$0.018**.
-  - Prompted 8B models: **~9× more**, $0.16–0.20.
-  - TF-IDF: **~5,000× less**, $0.000004.
-- **Conclusion.** For this task a linear model on word counts gets within about one point of the best fine-tuned LLM. It costs almost nothing and answers in a third of a millisecond.
+The best model is a **LoRA-fine-tuned Qwen2.5-1.5B blended with TF-IDF + logistic regression**.
+
+**Quality.** It reached **macro-F1 0.595** [95% CI 0.576–0.613].
+
+| Compared with | Their macro-F1 | Difference |
+|---|---|---|
+| TF-IDF baseline alone | 0.576 | **+0.019** [+0.004, +0.035], p = 0.004 |
+| Best zero-shot prompted LLM (Llama-3.1-8B) | 0.463 | +0.13 |
+| Qwen2.5-7B zero-shot | 0.432 | +0.16 |
+
+Few-shot examples did not close the gap for the prompted LLMs (0.466 at best).
+
+**Cost per 1,000 complaints.**
+- Ensemble: **$0.018**.
+- Prompted 7–8B models: **~9× more**, $0.16–0.20.
+- TF-IDF alone: **~5,000× less**, $0.000004. It stays within two points of the best model.
+
+**Why the scores look low.** The consumer labels themselves are noisy. I relabelled 300 test complaints blind, without seeing any label or prediction, following [written rules](prompts/gold_guidelines.md).
+- The consumer's own label agrees with that careful reading on only **63%** of complaints.
+- TF-IDF agrees on **70%**, significantly more than the consumers (+7 pts [+1, +13]). The ensemble agrees on 68%.
+- On the 62% of complaints with a single clearly right answer, the ensemble agrees on **79%**. Counting the second defensible label on ambiguous complaints, the figure is **84%**.
+
+**How a bank would use it.**
+- **Automation.** The ensemble's 30% most confident predictions are **90% accurate**, so they can be processed automatically.
+- **Suggestions for operators.** For everything else, the right issue is among its top-3 suggestions **92%** of the time.
 
 ![Macro-F1 vs cost per 1,000 complaints](report/figures/f1_vs_cost.png)
 
-| Model | Macro-F1 [95% CI] | Accuracy | Median / p95 latency | Cost per 1,000 |
-|---|---|---|---|---|
-| **Qwen2.5-1.5B LoRA** | **0.589** [0.570, 0.608] | 0.663 | 0.12 s / 0.23 s | $0.018 |
-| TF-IDF + LogReg | 0.576 [0.556, 0.594] | 0.637 | 0.3 ms / 0.4 ms | $0.000004 |
-| Llama-3.1-8B few-shot | 0.466 [0.446, 0.484] | 0.493 | 1.18 s / 1.96 s | $0.18 |
-| Llama-3.1-8B zero-shot | 0.463 [0.443, 0.481] | 0.536 | 1.09 s / 1.79 s | $0.16 |
-| Qwen2.5-7B few-shot | 0.448 [0.428, 0.468] | 0.493 | 1.12 s / 1.85 s | $0.17 |
-| Qwen2.5-7B zero-shot | 0.432 [0.412, 0.448] | 0.494 | 1.31 s / 2.40 s | $0.20 |
+| Model | Macro-F1 [95% CI] | Accuracy | Accuracy vs gold (300) | Median / p95 latency | Cost per 1,000 |
+|---|---|---|---|---|---|
+| **LoRA + TF-IDF ensemble** | **0.595** [0.576, 0.613] | 0.660 | 0.683 | 0.12 s / 0.23 s | $0.018 |
+| Qwen2.5-1.5B LoRA | 0.589 [0.570, 0.608] | 0.663 | 0.637 | 0.12 s / 0.23 s | $0.018 |
+| TF-IDF + LogReg | 0.576 [0.556, 0.594] | 0.637 | **0.697** | 0.3 ms / 0.4 ms | $0.000004 |
+| Llama-3.1-8B few-shot | 0.466 [0.446, 0.484] | 0.493 | 0.530 | 1.18 s / 1.96 s | $0.18 |
+| Llama-3.1-8B zero-shot | 0.463 [0.443, 0.481] | 0.536 | 0.617 | 1.09 s / 1.79 s | $0.16 |
+| Qwen2.5-7B few-shot | 0.448 [0.428, 0.468] | 0.493 | 0.553 | 1.12 s / 1.85 s | $0.17 |
+| Qwen2.5-7B zero-shot | 0.432 [0.412, 0.448] | 0.494 | 0.573 | 1.31 s / 2.40 s | $0.20 |
+| *Consumer's own label* | — | — | *0.627* | — | — |
 
-All six models were scored on the same 3,000 test complaints, all from 2025. None of the 12,000 LLM answers failed to parse.
-
-- **Latency.** LLM latency was measured on an Apple M5 GPU. TF-IDF latency was measured on CPU.
+- **Columns.** "Macro-F1" and "Accuracy" are measured against consumer labels on 3,000 complaints. "Accuracy vs gold" is measured against the blind relabelling of 300 of them (95% CIs about ±5 pts; [`gold_eval.csv`](report/tables/gold_eval.csv)).
+- **Ensemble.** The LoRA and TF-IDF probabilities are blended in log space, with per-class biases tuned for macro-F1. The weight and biases were chosen on validation only.
+- **Parse failures.** None of the 12,000 LLM answers failed to parse.
+- **Hardware.** Latency was measured on an Apple M5 GPU, and on CPU for TF-IDF.
 - **Cost.** Measured seconds × an assumed cloud price: a T4 GPU at $0.53/h, a CPU instance at $0.17/h.
-- **More detail.** Per-class F1 and confusion matrices are in [`report/tables/comparison.md`](report/tables/comparison.md) and [`report/figures/`](report/figures).
+- **More detail.** Per-class F1, all paired tests and confusion matrices are in [`report/tables/comparison.md`](report/tables/comparison.md) and [`report/figures/`](report/figures).
 
 ## What else is in here
-- **How noisy the labels are.** I read 50 errors of the best model by hand. Of these, **20% are wrong consumer labels** and **28% are ambiguous complaints**. That puts the accuracy ceiling against these labels at about **84%** for *any* model.
+- **Where the errors come from.** I read 50 errors of the LoRA model from its two most confused label pairs: 20% are wrong consumer labels and 28% are ambiguous complaints. In the 300-complaint relabelling, 38% of complaints are ambiguous. A large part of the remaining "error" is overlap between categories, not model failure.
+- **What did not help.** None of these beat the baseline on validation:
+  - training only on recent data;
+  - giving TF-IDF 5× more data;
+  - character n-grams;
+  - an SVM;
+  - a small ModernBERT encoder pilot.
+
+  Details are in [NOTES](NOTES.md#stage-7--pushing-the-score-what-helped-and-what-did-not).
 - **A drift that only a date split reveals.** Near-identical credit-report dispute letters make up 0.4% of training data and 6% of 2024–25 complaints. Consumers filed them mostly under "Investigation" in 2024 and mostly under "Other" in 2025.
 - **Spike monitoring.**
   - Coverage: monthly counts per issue, 2018-01 → 2026-06.
@@ -66,7 +95,7 @@ make setup      # .venv with pinned dependencies (Python 3.11)
 make data       # download the archive, filter, label, split
 make baseline   # TF-IDF + logistic regression, C tuned on validation
 make llm        # qwen2.5:7b and llama3.1:8b through Ollama (run `ollama serve` and pull both models first)
-make eval       # comparison table, bootstrap CIs, error analysis, chart
+make eval       # ensemble, comparison table, bootstrap CIs, error analysis, gold-set evaluation, chart
 make monitor    # monthly spike monitoring
 make test       # pytest (24 tests)
 ```
@@ -125,8 +154,9 @@ Backends:
 ```
 config.yaml   Makefile   Dockerfile   CONSTITUTION.md   NOTES.md   RESULTS_HISTORY.md   CHANGELOG.md
 data/         download.py, splits/ (complaint IDs; raw/ and processed/ are git-ignored)
-prompts/      zero_shot.txt, few_shot.txt, few_shot_examples.csv, label_definitions.md, dev/ (wordings tried)
-src/          prep, baseline, llm_classify, train_lora, evaluate, error_analysis, monitor, api/
+prompts/      zero_shot.txt, few_shot.txt, few_shot_examples.csv, label_definitions.md, gold_guidelines.md, dev/
+src/          prep, baseline, llm_classify, train_lora, train_encoder (pilot), ensemble,
+              evaluate, error_analysis, gold_eval, monitor, api/
 tests/        API, parsing and metrics tests
 tools/        lora_status.py
 notebooks/    train_lora_colab.ipynb

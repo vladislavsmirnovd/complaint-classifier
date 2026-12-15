@@ -510,6 +510,115 @@ series check: a spike that is not in "all complaints" is a likely artefact.
 
 ---
 
+## Stage 7 — Pushing the score: what helped and what did not
+
+The 9-class task as specified tops out around macro-F1 0.60 for every model. Beyond
+the spec, I tried to push the score. All choices were made on validation, and test
+was used once at the end.
+
+### Tried on validation (TF-IDF unless stated)
+| Idea | Validation macro-F1 | Verdict |
+|---|---|---|
+| Current baseline (2018–2023, 20k stratified) | 0.602 | — |
+| Train on recent data only (2023; 2022–23; 2021–23) | 0.579 / 0.587 / 0.586 | worse: 2023 is dominated by the dispute-letter wave |
+| All 104k training complaints | 0.601 | no gain (the learning curve is flat) |
+| Word + character n-grams | 0.593 | no gain |
+| Linear SVM | 0.604 | within noise |
+| ModernBERT-base, full fine-tune, 4k complaints, 1 epoch (pilot) | 0.543 (1k val) | weaker than TF-IDF on the same data; a full run would take 3–7 h on the laptop |
+| **LoRA + TF-IDF blend + per-class bias** | **0.637** (cross-fitted on two halves) | **kept** |
+
+When very different models all stop at the same place, the limit is in the data, not
+in the models.
+
+### The ensemble
+1. **Blend.** Both models give 9 probabilities. They are blended as
+   `w · log p_LoRA + (1 − w) · log p_TF-IDF`, with w = 0.65 chosen on validation.
+   The models make partly different mistakes, so averaging cancels some of them.
+2. **Per-class bias.** A model trained with cross-entropy maximises accuracy, while
+   macro-F1 rewards recall on small classes too. Adding a constant to each class
+   score, found by coordinate ascent on validation, shifts that trade-off.
+3. **Honest validation estimate.** The weight and biases were tuned on one half of
+   validation and scored on the other, then the halves were swapped. That gives
+   +0.023 over LoRA alone.
+
+**Test result.** Macro-F1 **0.595** against 0.589 for LoRA alone: +0.006, p = 0.20,
+not significant. Against TF-IDF it is **+0.019 [+0.004, +0.035], p = 0.004**,
+significant. The gain shrank from validation to test because the biases are tuned to
+the 2024 class mix: Investigation fell from 10% of complaints in 2024 to 5% in 2025.
+This is the same temporal drift again.
+
+### What the scores mean against a careful reading: a 300-complaint gold set
+**Method.**
+- 300 random test complaints (seed 42) were relabelled **blind**. The annotator saw
+  only the text: no consumer label, no sub-issue, no model prediction.
+- The rules are in `prompts/gold_guidelines.md`. One example: "this item on my report
+  is wrong" is Other, while "I disputed it and they did not fix it" is Investigation.
+- Each complaint got a gold label, a clarity flag (clear or ambiguous) and, for
+  ambiguous complaints, the second defensible label.
+- Code: `src/gold_eval.py`. Labels: `report/tables/gold_labels.csv`.
+
+**Results.**
+
+| System | Agreement with gold [95% CI] | On clear items (185) | Counting the 2nd label on ambiguous items |
+|---|---|---|---|
+| Consumer's own label | 0.627 [0.571, 0.679] | 0.746 | 0.743 |
+| TF-IDF + LogReg | **0.697** [0.642, 0.746] | 0.784 | 0.820 |
+| LoRA + TF-IDF ensemble | 0.683 [0.629, 0.733] | **0.789** | **0.837** |
+| Qwen2.5-1.5B LoRA | 0.637 [0.581, 0.689] | 0.762 | 0.820 |
+| Llama-3.1-8B zero-shot | 0.617 [0.561, 0.670] | 0.751 | 0.703 |
+| Qwen2.5-7B zero-shot | 0.573 [0.517, 0.628] | 0.670 | 0.643 |
+
+**What this shows.**
+1. **38% of complaints are genuinely ambiguous** (115 of 300). For these, two labels
+   are defensible.
+2. **The consumer's own label matches a careful reading only 63% of the time.** The
+   official labels used for every score in this project are about as noisy as the
+   models.
+3. **The models agree with the careful reading more than the consumers do.** TF-IDF
+   beats the consumer label by **+7.0 pts [+0.7, +13.3]**, paired bootstrap. A model
+   trained on thousands of noisy labels learns the *majority* convention, and that
+   convention is closer to the text than a single consumer's click.
+4. **The fine-tuned LoRA fits the consumer labels better than TF-IDF** (0.663 vs 0.637
+   accuracy) **but not the gold labels** (0.637 vs 0.697). Part of what LoRA learned
+   is the consumers' idiosyncrasies. This is a useful warning about what a bigger
+   model buys on noisy labels.
+5. **Prompted LLMs look much less bad against gold.** Llama-3.1-8B zero-shot scores
+   0.617 against gold versus 0.507 against consumer labels on the same items. A
+   large part of their gap was disagreement with consumer habits, not misreading.
+
+**Caveats.**
+- There was one annotator. The rules make the choices reproducible, but a second
+  annotator and an agreement statistic (Cohen's κ) would make this stronger.
+- 300 items give intervals of about ±5 pts.
+- The annotator wrote the rules after reading many complaints in this project, so
+  the gold set reflects one consistent reading, not an independent ground truth.
+
+### Operational view (test, ensemble)
+| Use | Result |
+|---|---|
+| Right issue is the top suggestion | 66.0% |
+| Right issue is in the top 2 | 85.6% |
+| Right issue is in the top 3 | **92.2%** |
+| Accuracy on the 30% most confident complaints | **90.4%** |
+| Accuracy on the 50% most confident complaints | 82.4% |
+| Accuracy on the 70% most confident complaints | 77.0% |
+
+A realistic deployment combines the two halves of this table:
+- auto-route the most confident ~30% of complaints (about 90% correct, measured
+  against noisy consumer labels);
+- show an operator the top-3 suggestions for the rest.
+
+The full set is in `report/tables/operational_metrics.csv`.
+
+### Secondary view: merging overlapping categories
+With Other features and Investigation merged into Other (7 classes), the ensemble
+reaches macro-F1 **0.688** and accuracy **0.743**; TF-IDF reaches 0.661 and 0.706
+(`report/tables/comparison_7class.csv`). This shows how much error sits between the
+catch-all labels. It is not the headline metric: dropping categories makes the
+number prettier but answers an easier question.
+
+---
+
 ## Deviations from the spec (and why)
 | Spec | What was done | Why |
 |---|---|---|
@@ -521,6 +630,7 @@ series check: a spike that is not in "all complaints" is a likely artefact.
 | Monitoring "to latest" | narratives to 2026-06, control series to 2026-11 | narrative publication share collapses in the last months before the stop |
 | Error analysis: 2 most confused pairs | done, plus a reproducible check of templated letters across all models | the reading revealed a systematic pattern worth measuring |
 | Hosted API model (optional) | not run | no API key provided |
+| (beyond spec) | LoRA + TF-IDF ensemble, gold relabelling of 300 test complaints, operational metrics | to get the most out of the data and to measure the label ceiling directly |
 
 ---
 
@@ -544,10 +654,14 @@ series check: a spike that is not in "all complaints" is a likely artefact.
    validation), and the remaining errors are largely label noise. LLMs win with few
    labels, policy-defined categories, reasoning over the text, or richer outputs —
    and LoRA wins clearly on ordinary complaints (+0.034 macro-F1, exploratory).
-5. **Label noise and the ceiling.** Stage 4: of 50 read errors, 20% are wrong consumer
-   labels and 28% ambiguous; extrapolated, ~16% of test complaints cannot be
-   "fixed" by any model → accuracy ceiling ~84% against these labels. Plus
-   templated letters whose label convention changed between 2024 and 2025.
+5. **Label noise and the ceiling.** Stage 7, gold set: the consumer's own label
+   matches a careful blind reading on only 63% of 300 test complaints, and 38% of
+   complaints are genuinely ambiguous. Models already agree with the careful reading
+   more than consumers do (TF-IDF 70%, +7 pts, significant). Against consumer labels,
+   accuracy much above ~70–75% is out of reach for any model; the remaining gains
+   come from better labels or a better task definition (top-k, abstention), not
+   bigger models. (The 50-error reading in Stage 4 points the same way: 20% wrong
+   labels, 28% ambiguous.)
 6. **Cost.** Seconds per 1,000 × cloud hourly price: TF-IDF $0.000004, LoRA $0.018,
    prompted LLMs $0.16–0.20. At 100k complaints a month all are cheap in money;
    the differences that matter are throughput (seconds vs 3.5 vs 30+ GPU-hours) and

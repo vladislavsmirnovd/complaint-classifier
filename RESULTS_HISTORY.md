@@ -35,3 +35,11 @@ frozen model. The machine-readable version, written by the scripts, is
 | 2026-12-15 | error-analysis | LoRA, 50 errors from 2 pairs | test | | | model error 52%, ambiguous 28%, wrong label 20%; ceiling ~84% acc |
 | 2026-12-15 | exploratory | LoRA − TF-IDF on non-templated complaints | test (2,826) | +0.034 [+0.014, +0.053] | 0.688 vs 0.649 | post-hoc subgroup, p = 0.001 |
 | 2026-12-15 | monitoring | tfidf predictions, 2018-01 → 2026-06 | 199,745 complaints | | 0.704 agreement | 138 raw flags -> 27 confirmed alerts (2.9% of points) |
+| 2026-12-15 | exploration | tfidf trained on 2023 / 2022-23 / 2021-23 / all 2018-23 | validation (3,000) | 0.5785 / 0.5867 / 0.5862 / 0.6007 | 0.619 / 0.625 / 0.626 / 0.637 | recency does not help |
+| 2026-12-15 | exploration | tfidf word+char n-grams; LinearSVC C=0.3 (2022-23 data) | validation (3,000) | 0.5929 / 0.6039 | 0.630 / 0.650 | no gain |
+| 2026-12-15 | exploration | ModernBERT-base full fine-tune, 4k items, 1 epoch (pilot) | validation (1,000) | 0.5429 | 0.596 | not pursued |
+| 2026-12-15 | ensemble-dev | LoRA+TF-IDF blend + per-class bias, cross-fitted halves | validation (2×1,500) | 0.6365 | | +0.023 over LoRA alone |
+| 2026-12-15 | ensemble | blend w=0.65 + bias (tuned on full validation) | test (3,000) | 0.5952 [0.5757, 0.6128] | 0.6603 | vs TF-IDF +0.019 p=0.004; vs LoRA +0.006 p=0.20 |
+| 2026-12-15 | operational | ensemble top-1/2/3 accuracy; acc at 30% / 50% coverage | test (3,000) | | 0.660 / 0.856 / 0.922; 0.904 / 0.824 | |
+| 2026-12-15 | gold | consumer label / TF-IDF / ensemble / LoRA vs blind gold | test gold (300) | 0.567 / 0.650 / 0.632 / 0.594 | 0.627 / 0.697 / 0.683 / 0.637 | 38% of items ambiguous; TF-IDF − consumer +0.070 [+0.007, +0.133] |
+| 2026-12-15 | secondary | 7 classes (Other features + Investigation merged into Other), ensemble / TF-IDF | test (3,000) | 0.6878 / 0.6611 | 0.743 / 0.706 | secondary view only |

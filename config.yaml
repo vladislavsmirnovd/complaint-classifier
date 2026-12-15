@@ -107,6 +107,7 @@ evaluation:
     - {name: "Llama-3.1-8B zero-shot", file: llama3.1-8b__zero_shot,   hardware: gpu, family: prompted LLM}
     - {name: "Llama-3.1-8B few-shot",  file: llama3.1-8b__few_shot,    hardware: gpu, family: prompted LLM}
     - {name: "Qwen2.5-1.5B LoRA",      file: lora,                     hardware: gpu, family: fine-tuned LLM}
+    - {name: "LoRA + TF-IDF ensemble", file: ensemble,                 hardware: gpu, family: ensemble}
   baseline_model: "TF-IDF + LogReg"
   bootstrap_resamples: 1000
   ci: 0.95
