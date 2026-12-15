@@ -82,3 +82,24 @@ def test_invalid_input(client, payload):
 
 def test_max_length_accepted(client):
     assert client.post("/classify", json={"text": "x" * MAX_CHARS}).status_code == 200
+
+
+def test_ambiguity_fields(client):
+    body = client.post("/classify", json={"text": "late fee charged on my statement"}).json()
+    assert body["issues"][0] == body["issue"]
+    assert len(body["issues"]) == (2 if body["ambiguous"] else 1)
+    assert 0 <= body["second_to_first_ratio"] <= 1
+
+
+def test_two_issues_rule():
+    from src.api.predictor import two_issues
+    assert two_issues({"A": 0.5, "B": 0.4, "C": 0.1}, 0.3) == (["A", "B"], True, 0.8)
+    issues, amb, ratio = two_issues({"A": 0.9, "B": 0.05, "C": 0.05}, 0.3)
+    assert issues == ["A"] and not amb and ratio < 0.3
+
+
+def test_page_and_info(client):
+    assert "Credit card complaint classifier" in client.get("/").text
+    assert client.get("/examples/demo.csv").text.startswith("text,label,label2")
+    info = client.get("/info").json()
+    assert info["backend"] == "tfidf" and 0 < info["ambiguity_tau"] < 1

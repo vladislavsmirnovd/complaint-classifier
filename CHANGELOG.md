@@ -4,6 +4,37 @@ All notable changes to this project. Format: newest first; one entry per working
 session or stage. Categories: **Added**, **Changed**, **Fixed**, **Removed**,
 **Decision** (a methodological choice and its reason).
 
+## [1.2.0] — 2026-12-15 — One category or two: ambiguity flag, LLM comparison, web page
+
+### Added
+- `report/tables/gold2_ids.csv`, `gold2_labels.csv`: 600 more complaints (300 validation, 300 test)
+  relabelled blind, with a clear / ambiguous flag and a second category for ambiguous ones.
+  The first 300 gold labels were completed with the same fields.
+- `src/ambiguity_data.py`: the 1,006-complaint ambiguity set (900 relabelled + 106 natural
+  double-filings) in `data/splits/ambiguity_set.parquet` / `report/tables/ambiguity_set.csv`,
+  and the 120-row web demo set `src/api/static/demo.csv`.
+- `src/ambiguity_llm.py`, `prompts/ambiguity.txt` (v1), `prompts/ambiguity_v2.txt`: Llama-3.1-8B
+  through Ollama with a JSON schema; v2 asks for "one" / "two" first, and p("two") is read
+  from token logprobs. Every call is logged to `runs/ambiguity__*.jsonl`.
+- `src/ambiguity_eval.py`: thresholds on TF-IDF / LoRA / ensemble probabilities, the LLM
+  (hard answer and p("two") + threshold) and a stacked logistic regression; bootstrap CIs and
+  paired tests vs the ensemble threshold (`ambiguity_eval.csv`, `ambiguity_paired.csv`,
+  `ambiguity_params.json`). Added to `make eval`; new target `make ambiguity`.
+- API 1.1.0: `issues`, `ambiguous`, `second_to_first_ratio` in every answer; `ensemble` backend;
+  `GET /info`; `GET /` web page (`src/api/static/index.html`) for one complaint or a CSV file,
+  with scores when labels are given; `GET /examples/demo.csv`. `make api-ensemble`.
+- 3 API tests (27 in total). NOTES Stage 8; README section and screenshot.
+
+### Decision
+- **API uses the ensemble threshold (τ = 0.27), not the stacked system.** Stacking with the LLM
+  gains +0.026 ambiguity macro-F1 on test, not significant (p = 0.21), and costs a ~2 s LLM call.
+- **Prompt v1 dropped** after validation: it flagged 90% of complaints. v2's hard answer flags
+  only 3–5%, so its p("two") is thresholded instead. All of this was decided on validation.
+- **Exception to Constitution §11 (seed 42).** The 600-complaint sample was drawn with seed 7, so
+  it is a different draw from the Stage 7 gold sample. It is kept because the labels are tied to
+  these IDs. The sampling code is in `src/ambiguity_data.py` and checks that it reproduces
+  `gold2_ids.csv` exactly. Impact: none on the results; the sample is still random.
+
 ## [1.1.0] — 2026-12-15 — Beyond the spec: ensemble, gold set, operational metrics
 
 ### Added

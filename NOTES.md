@@ -617,6 +617,130 @@ reaches macro-F1 **0.688** and accuracy **0.743**; TF-IDF reaches 0.661 and 0.70
 catch-all labels. It is not the headline metric: dropping categories makes the
 number prettier but answers an easier question.
 
+## Stage 8 — One category or two: flagging ambiguous complaints
+
+### Why
+The gold relabelling (Stage 7) showed that about 38% of complaints honestly fit two
+categories. Forcing one label on them causes much of the "error". A more useful
+service says:
+- "this complaint is clearly about X", or
+- "this one is ambiguous: X or Y".
+
+The second answer can go to an operator or to both teams.
+
+### The data (`src/ambiguity_data.py`)
+| Part | Complaints | Ambiguous | Used for |
+|---|---|---|---|
+| Second relabelled set, validation half | 300 | 114 | tuning thresholds, prompt development, training the stacker |
+| First gold set (Stage 7, test) | 300 | 115 | final scores |
+| Second relabelled set, test half | 300 | 131 | final scores |
+| Natural double-filings (test period) | 106 | 106 | recall check only |
+
+- **The 600 new complaints** were labelled blind with the Stage 7 rules. Each
+  ambiguous one got its second acceptable category. The most common pairs are:
+  - Getting a credit card ↔ Other (a new account opened by fraud and now on the
+    credit report);
+  - Other ↔ Investigation (a credit-report item, with or without an earlier
+    dispute);
+  - Fees ↔ Payments (a late fee caused by a payment problem).
+- **Natural double-filings** are word-for-word identical texts that consumers filed
+  under two or more different categories. They show real human disagreement
+  without any annotator. They are:
+  - restricted to complaints whose copies never appear in training or validation;
+  - de-duplicated by their first 50 characters, because many are the same
+    template letter;
+  - only 106 of them, so they serve as a recall check rather than the main test.
+
+### The methods
+1. **Threshold on a classifier's probabilities.**
+   - Every classifier gives 9 probabilities. Let p1 be the best one and p2 the second.
+   - If p2 / p1 ≥ τ, the complaint is flagged ambiguous and both categories are
+     returned.
+   - τ is chosen on the 300 validation complaints to maximise the macro-F1 of the
+     clear / ambiguous decision.
+   - The ratio is used, rather than p2 alone, because it means "how close the
+     runner-up is to the winner": 0.9 means almost a tie.
+2. **Ask the LLM.**
+   - **Prompt v1** ([`prompts/ambiguity.txt`](prompts/ambiguity.txt)) asked for a
+     primary category and an optional secondary one. On validation, Llama gave a
+     secondary category for **90%** of complaints: precision 0.40, macro-F1 0.40.
+     A secondary category always looks somewhat relevant to the model, so it
+     almost always adds one.
+   - **Prompt v2** ([`prompts/ambiguity_v2.txt`](prompts/ambiguity_v2.txt)) first
+     asks for a decision, `"one"` or `"two"`, and says that background details do
+     not make a complaint "two". It also says "when unsure, answer one". Now Llama
+     said "two" only **3–5%** of the time.
+   - **The lesson.** The hard yes/no answer of an LLM swings from one extreme to the
+     other with small wording changes. It is badly calibrated: its confidence does
+     not match how often it is right.
+3. **Use the LLM's probability instead of its answer.**
+   - Ollama can return the log-probability of each generated token. At the
+     position where the model writes "one" or "two", we read both probabilities
+     and compute p("two") = P(two) / (P(one) + P(two)).
+   - This gives a continuous score, like a classifier's probability, and it is
+     thresholded the same way (τ = 0.18, chosen on validation).
+   - This idea was chosen on validation, after v2 turned out to under-flag. The
+     test set was not looked at.
+4. **Stacking.** A small logistic regression, trained on the 300 validation
+   complaints, combines:
+   - the ensemble's top probability and its p2 / p1;
+   - the entropy of the 9 probabilities;
+   - TF-IDF's and LoRA's own ratios;
+   - whether TF-IDF and LoRA disagree on the top category;
+   - the text length;
+   - Llama's p("two") and whether Llama's category agrees with the ensemble's.
+
+   The categories always come from the ensemble's top two.
+
+### Results (600 test complaints, 41% ambiguous)
+| System | Ambiguity macro-F1 [95% CI] | vs ensemble threshold |
+|---|---|---|
+| One label only | 0.371 | — |
+| TF-IDF + threshold | 0.600 [0.561, 0.638] | −0.060, p = 0.004 |
+| LoRA + threshold | 0.652 [0.612, 0.688] | −0.007, p = 0.71 |
+| **Ensemble + threshold** | **0.659** [0.620, 0.698] | — |
+| Llama, its own answer (v2) | 0.443 [0.409, 0.480] | −0.217, p < 0.001 |
+| Llama, p("two") + threshold | 0.592 [0.549, 0.632] | −0.067, p = 0.016 |
+| Stacked: ensemble + Llama p("two") | **0.685** [0.650, 0.720] | +0.026 [−0.014, +0.067], p = 0.21 |
+
+**How to read it.**
+- **Detection is possible but imperfect.** About 60% of the flags are right, and
+  about 60–70% of ambiguous complaints are caught. Part of the limit is the
+  annotation itself: "is a second label defensible?" is a judgement call, and a
+  second annotator would disagree on some items.
+- **The practical win is in the answer set.** With the flag, the gold category is
+  among the returned categories 82% of the time, against 68.5% with one label. The
+  cost is 1.4 categories per complaint on average.
+- **The LLM sees something different.** Its p("two") barely correlates with the
+  ensemble's ratio (r = 0.04). It even has a little information of its own
+  (AUC 0.64 vs 0.71), which is why stacking helps. But the gain is not significant
+  on 600 complaints, and it costs a ~2 s LLM call per complaint. So the API uses the
+  plain ensemble threshold.
+- **Natural double-filings.**
+  - LoRA's threshold flags 75% of them, the ensemble's 50%, and Llama only 8%.
+  - The consumers' categories on these complaints are themselves noisy, so primary
+    accuracy there is low for every system (22–40%).
+  - Half of these pairs (51 of 106) are Other ↔ Investigation: credit-report
+    disputes. Llama reads such a letter as clearly about one thing.
+
+### The web page
+`make api` (TF-IDF) or `make api-ensemble`, then open http://localhost:8000. It is one
+static file (`src/api/static/index.html`, plain JavaScript, no external libraries):
+- **One complaint.** Paste a text, get the verdict, the categories and all 9
+  probabilities. "Random labelled example" also shows the relabelled answer and
+  whether the model got it.
+- **A file.** Upload a CSV with `text` (and optionally `label`, `label2`). The page
+  sends it to `/classify/batch` 100 rows at a time and computes:
+  - accuracy;
+  - "contains an acceptable label";
+  - precision, recall and macro-F1 of the flag.
+
+  The predictions can be downloaded. The built-in demo is 120 relabelled test
+  complaints.
+- On that demo, the ensemble backend gets the top category right 65% of the time,
+  and its answer contains an acceptable label 93% of the time (ambiguity macro-F1
+  0.66).
+
 ---
 
 ## Deviations from the spec (and why)
@@ -631,6 +755,7 @@ number prettier but answers an easier question.
 | Error analysis: 2 most confused pairs | done, plus a reproducible check of templated letters across all models | the reading revealed a systematic pattern worth measuring |
 | Hosted API model (optional) | not run | no API key provided |
 | (beyond spec) | LoRA + TF-IDF ensemble, gold relabelling of 300 test complaints, operational metrics | to get the most out of the data and to measure the label ceiling directly |
+| (beyond spec) | clear / ambiguous flag with a second category, 600 more relabelled complaints, LLM comparison, web page | about 40% of complaints fit two categories; a service should say so |
 
 ---
 

@@ -43,3 +43,10 @@ frozen model. The machine-readable version, written by the scripts, is
 | 2026-12-15 | operational | ensemble top-1/2/3 accuracy; acc at 30% / 50% coverage | test (3,000) | | 0.660 / 0.856 / 0.922; 0.904 / 0.824 | |
 | 2026-12-15 | gold | consumer label / TF-IDF / ensemble / LoRA vs blind gold | test gold (300) | 0.567 / 0.650 / 0.632 / 0.594 | 0.627 / 0.697 / 0.683 / 0.637 | 38% of items ambiguous; TF-IDF − consumer +0.070 [+0.007, +0.133] |
 | 2026-12-15 | secondary | 7 classes (Other features + Investigation merged into Other), ensemble / TF-IDF | test (3,000) | 0.6878 / 0.6611 | 0.743 / 0.706 | secondary view only |
+| 2026-12-15 | ambiguity-dev | Llama-3.1-8B prompt v1 (primary + optional secondary) | ambiguity validation (300) | amb. macro-F1 0.397 | primary 0.657 | flags 90%; dropped |
+| 2026-12-15 | ambiguity-dev | Llama-3.1-8B prompt v2 hard answer, first 100 items | ambiguity validation (100) | amb. macro-F1 0.511 | primary 0.600 | flags 5%; switched to p(two) |
+| 2026-12-15 | ambiguity-dev | ensemble threshold / stacked + LLM p(two) | ambiguity validation (300) | amb. macro-F1 0.700 / 0.780 | primary 0.683 | tuned here (in-sample) |
+| 2026-12-15 | ambiguity | TF-IDF / LoRA / ensemble + threshold (τ 0.32 / 0.12 / 0.27) | ambiguity test (600) | amb. macro-F1 0.600 / 0.652 / 0.659 | primary 0.683 / 0.653 / 0.685 | answer contains gold 0.788 / 0.827 / 0.817 |
+| 2026-12-15 | ambiguity | Llama-3.1-8B v2 hard answer / p(two) + threshold (τ 0.18) | ambiguity test (600) | amb. macro-F1 0.443 / 0.592 | primary 0.663 | p(two) vs ensemble −0.067 p=0.016 |
+| 2026-12-15 | ambiguity | stacked: ensemble + Llama p(two) | ambiguity test (600) | amb. macro-F1 0.685 [0.650, 0.720] | primary 0.685 | vs ensemble threshold +0.026 [−0.014, +0.067] p=0.21 |
+| 2026-12-15 | ambiguity | recall on natural double-filings: TF-IDF / LoRA / ensemble / Llama p(two) / stacked | natural (106) | | | 0.51 / 0.75 / 0.50 / 0.08 / 0.39 |

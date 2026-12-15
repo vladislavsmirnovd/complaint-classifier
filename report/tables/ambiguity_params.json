@@ -1,0 +1,10 @@
+{
+  "rule": "ambiguous when p(second) / p(first) >= tau",
+  "tau": {
+    "TF-IDF": 0.32,
+    "LoRA": 0.12,
+    "Ensemble": 0.27,
+    "LLM p(two)": 0.18,
+    "stacked_cut": 0.51
+  }
+}

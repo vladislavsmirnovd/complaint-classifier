@@ -1,0 +1,1007 @@
+complaint_id,source,split,gold,alt,clarity,note,consumer_label,ambiguous
+15307963,gold,test,Getting a credit card,,clear,attempted account opening in consumer's name,Getting a credit card,False
+13868280,gold,test,Problem when making payments,,clear,payment made but treated as unpaid,Fees or interest,False
+15337507,gold,test,Getting a credit card,,clear,application denied without explanation,Getting a credit card,False
+11782440,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized charges after card reported lost,Problem with a purchase shown on your statement,False
+16973961,gold,test,Closing your account,Problem with a purchase shown on your statement,ambiguous,accounts closed plus contradictory fraud-dispute handling (P),Closing your account,True
+13659044,gold,test,Fees or interest,,clear,APR raised without notice,Fees or interest,False
+14332504,gold,test,Fees or interest,Problem when making payments,ambiguous,late fee and interest not credited after a payment problem (PAY),Fees or interest,True
+16000653,gold,test,Other,,clear,collection account on credit report,Other,False
+12105094,gold,test,Getting a credit card,,clear,store card opened without consent,Getting a credit card,False
+17149141,gold,test,Other,,clear,templated: inaccurate late payment entries,Other,False
+16258394,gold,test,Problem with a purchase shown on your statement,,clear,purchase dispute unresolved and credit held,Problem with a purchase shown on your statement,False
+11427899,gold,test,Other,Getting a credit card,ambiguous,identity-theft block of report items (G),Getting a credit card,True
+12535529,gold,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest charged after promo period (A),Fees or interest,True
+15211559,gold,test,Problem with a purchase shown on your statement,,clear,fraudulent charge claim rejected,Problem with a purchase shown on your statement,False
+17898107,gold,test,"Other features, terms, or problems",Fees or interest,ambiguous,SCRA benefit request denied (F),"Other features, terms, or problems",True
+13138817,gold,test,Closing your account,Other,ambiguous,closed account still reported open and late (O),Closing your account,True
+13562186,gold,test,Fees or interest,,clear,annual fee charged without agreement,Fees or interest,False
+12202221,gold,test,Problem when making payments,Other,ambiguous,company will not accept payment on charged-off account (O),Problem with a company's investigation into an existing problem,True
+17848217,gold,test,Problem with a purchase shown on your statement,,clear,merchant dispute over incomplete order,Problem with a purchase shown on your statement,False
+17072944,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized renewal charge dispute unresolved,Problem with a purchase shown on your statement,False
+11414680,gold,test,"Advertising and marketing, including promotional offers",Fees or interest,ambiguous,statement hides amount needed to keep promo terms (F),Problem when making payments,True
+11870196,gold,test,Problem with a purchase shown on your statement,,clear,PayPal purchase dispute denied,Problem with a purchase shown on your statement,False
+13181820,gold,test,Closing your account,"Other features, terms, or problems",ambiguous,credit balance refund refused on closed account (OF),"Other features, terms, or problems",True
+15928020,gold,test,Problem with a purchase shown on your statement,,clear,disputed hotel charge reposted,Problem with a purchase shown on your statement,False
+14208209,gold,test,Other,,clear,late payment reported despite SCRA hardship,"Other features, terms, or problems",False
+18222894,gold,test,Problem with a purchase shown on your statement,,clear,duplicate charge not refunded,Problem with a purchase shown on your statement,False
+17215423,gold,test,Problem when making payments,,clear,autopay stopped by company leading to late payment,Other,False
+13949625,gold,test,Other,,clear,wants charge-off removed from report,Getting a credit card,False
+11878188,gold,test,Getting a credit card,,clear,retail card opened without consent,Other,False
+13975326,gold,test,Getting a credit card,,clear,application flagged as fraud,Getting a credit card,False
+13397024,gold,test,Problem with a purchase shown on your statement,,clear,dispute over medical services financed on CareCredit denied,"Advertising and marketing, including promotional offers",False
+14947907,gold,test,Problem with a purchase shown on your statement,,clear,recurring unauthorized charges reinstated,Problem with a purchase shown on your statement,False
+12799457,gold,test,"Advertising and marketing, including promotional offers",,clear,promotional APR and bonus offers denied,"Advertising and marketing, including promotional offers",False
+18062886,gold,test,Other,,clear,debt collector account on report,Problem with a purchase shown on your statement,False
+11871017,gold,test,"Other features, terms, or problems",,clear,credit-to-checking transfer not received,"Other features, terms, or problems",False
+12904984,gold,test,Problem with a purchase shown on your statement,,clear,purchase dispute settled for less than promised,Problem with a purchase shown on your statement,False
+16067909,gold,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,welcome bonus miles not credited (OF),"Advertising and marketing, including promotional offers",True
+11912992,gold,test,Other,,clear,templated FCRA letter about reporting,Other,False
+11881863,gold,test,Getting a credit card,Other,ambiguous,fraudulent account opened in name not removed (O),Other,True
+14109897,gold,test,Other,,clear,judgments for paid debt,Problem when making payments,False
+11686423,gold,test,Problem with a purchase shown on your statement,,clear,fraud claim denied,Problem with a purchase shown on your statement,False
+11450309,gold,test,Other,Problem with a purchase shown on your statement,ambiguous,charges on cancelled card led to late on report; main concern credit (P),"Other features, terms, or problems",True
+12057745,gold,test,Closing your account,Problem when making payments,ambiguous,card put on hold after a payment flagged suspicious (PAY),Other,True
+12756494,gold,test,Closing your account,,clear,account cancelled without notice,Other,False
+14765256,gold,test,Other,,clear,charge-off reporting inaccurate,Other,False
+14656394,gold,test,"Other features, terms, or problems",Other,ambiguous,cannot access account and no customer support (O),Getting a credit card,True
+16737993,gold,test,Other,Getting a credit card,ambiguous,fraudulent account on credit report (G),Getting a credit card,True
+11361147,gold,test,Fees or interest,Problem when making payments,ambiguous,late fee because statement not received (PAY),Fees or interest,True
+17123764,gold,test,"Other features, terms, or problems",,clear,card benefit (lounge membership) cancelled,"Other features, terms, or problems",False
+14786481,gold,test,Problem with a purchase shown on your statement,Other,ambiguous,vague charge and over-limit errors (O),Problem with a purchase shown on your statement,True
+13603362,gold,test,"Advertising and marketing, including promotional offers",,clear,promised bonus offer not honoured,"Other features, terms, or problems",False
+15998680,gold,test,Problem with a purchase shown on your statement,,clear,merchant dispute over returned goods denied,Problem with a purchase shown on your statement,False
+11707718,gold,test,Getting a credit card,,clear,card opened instead of requested balance transfer,Getting a credit card,False
+16702671,gold,test,Getting a credit card,,clear,account opened without consent,Getting a credit card,False
+11596664,gold,test,Closing your account,,clear,security deposit not returned after closing,"Other features, terms, or problems",False
+18233736,gold,test,Problem with a company's investigation into an existing problem,Other,ambiguous,already disputed collection status still reported (O),Other,True
+14208015,gold,test,Other,,clear,debt collector froze bank account,"Other features, terms, or problems",False
+12870788,gold,test,Closing your account,,clear,closed for inactivity without notice,"Other features, terms, or problems",False
+17376195,gold,test,Closing your account,,clear,cannot close joint account,Closing your account,False
+13379718,gold,test,Fees or interest,,clear,interest charged after payoff,Fees or interest,False
+12745482,gold,test,Getting a credit card,"Other features, terms, or problems",ambiguous,secured card not upgraded and application denied (OF),Getting a credit card,True
+12463600,gold,test,Other,,clear,inaccurate late payments on report,Problem with a company's investigation into an existing problem,False
+13042617,gold,test,Other,Closing your account,ambiguous,card repeatedly locked; trouble using card (C),Other,True
+11810897,gold,test,Closing your account,Fees or interest,ambiguous,account not closed on request then fees (F),Closing your account,True
+11425620,gold,test,Closing your account,,clear,accounts closed without notice,Closing your account,False
+13874741,gold,test,Problem with a purchase shown on your statement,Fees or interest,ambiguous,recurring charge not stopped then late fees (F),Fees or interest,True
+14038604,gold,test,Problem with a purchase shown on your statement,,clear,merchant dispute lost after failed return,Problem with a purchase shown on your statement,False
+14527876,gold,test,"Advertising and marketing, including promotional offers",Getting a credit card,ambiguous,misinformed about sign-up bonus eligibility; card opened (G),Getting a credit card,True
+14759182,gold,test,Other,,clear,late mark and inquiries on report,Problem with a purchase shown on your statement,False
+12279527,gold,test,Problem when making payments,,clear,payments returned and not credited,Problem when making payments,False
+14999578,gold,test,Problem with a purchase shown on your statement,,clear,disputes about unfinished dental services mishandled,Problem with a purchase shown on your statement,False
+17353085,gold,test,Problem with a purchase shown on your statement,,clear,billing dispute on timeshare deposit closed,Problem with a purchase shown on your statement,False
+17868417,gold,test,Problem with a purchase shown on your statement,"Other features, terms, or problems",ambiguous,purchase protection for lost return refused (OF),Problem with a purchase shown on your statement,True
+15563223,gold,test,Problem with a purchase shown on your statement,,clear,dispute about defective financed tires,"Other features, terms, or problems",False
+11520024,gold,test,Fees or interest,"Other features, terms, or problems",ambiguous,membership fees not refunded under military benefits (OF),Fees or interest,True
+12695142,gold,test,Problem when making payments,,clear,cannot link a payment account,Problem when making payments,False
+16463777,gold,test,"Other features, terms, or problems",,clear,balance transfer not completed,Problem with a purchase shown on your statement,False
+17834535,gold,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest charged on promo purchase (A),Fees or interest,True
+16311026,gold,test,Problem when making payments,,clear,autopay removed without notice,Problem with a purchase shown on your statement,False
+16919775,gold,test,Closing your account,Other,ambiguous,cards restricted after payoff (O),Other,True
+15382848,gold,test,Other,Problem when making payments,ambiguous,settlement plan cancelled after one missed payment (PAY),Fees or interest,True
+15356994,gold,test,Getting a credit card,,clear,application denied,Getting a credit card,False
+12935712,gold,test,Other,Getting a credit card,ambiguous,unknown account on credit report (G),Problem with a purchase shown on your statement,True
+15338459,gold,test,Other,,clear,credit line decreased,"Other features, terms, or problems",False
+15748683,gold,test,Other,Problem when making payments,ambiguous,late payment reported due to billing error (PAY),Problem with a company's investigation into an existing problem,True
+11587484,gold,test,Problem with a purchase shown on your statement,,clear,duplicate charges dispute reversed,Problem with a purchase shown on your statement,False
+17011533,gold,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,interest charged after promo period (A),"Advertising and marketing, including promotional offers",True
+14158309,gold,test,Problem with a purchase shown on your statement,,clear,duplicate rental charge dispute,Problem with a purchase shown on your statement,False
+16897636,gold,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,advertised sign-up bonus not honoured (OF),"Advertising and marketing, including promotional offers",True
+18162640,gold,test,"Advertising and marketing, including promotional offers",,clear,card-linked shopping offer not paid,"Advertising and marketing, including promotional offers",False
+11911586,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized charges on stolen card,Problem with a purchase shown on your statement,False
+14024243,gold,test,Closing your account,,clear,account closed without appeal,Closing your account,False
+16688932,gold,test,Other,,clear,templated: false late payment remarks,Other,False
+14037654,gold,test,Other,Getting a credit card,ambiguous,credit limit moved to a new card without consent (G),Other,True
+15209233,gold,test,Fees or interest,Closing your account,ambiguous,late fee on closed account not refunded (C),Problem with a purchase shown on your statement,True
+12119649,gold,test,Problem with a purchase shown on your statement,,clear,merchant refund vs reversed temporary credit,Problem with a purchase shown on your statement,False
+17280089,gold,test,Other,Getting a credit card,ambiguous,low initial credit limit (G),Other,True
+16350649,gold,test,Other,,clear,templated: inaccurate late payment entries,Other,False
+11632857,gold,test,Fees or interest,,clear,overdraft fees,Problem with a company's investigation into an existing problem,False
+15115203,gold,test,Closing your account,,clear,account closed without request,"Other features, terms, or problems",False
+16114696,gold,test,"Other features, terms, or problems",Problem with a purchase shown on your statement,ambiguous,installment financing feature not applied (P),"Advertising and marketing, including promotional offers",True
+11418007,gold,test,Fees or interest,,clear,APR raised after one late payment,Fees or interest,False
+12669122,gold,test,Problem with a purchase shown on your statement,,clear,chargeback denied repeatedly,Problem with a purchase shown on your statement,False
+14799490,gold,test,Other,,clear,unauthorized hard inquiry,Getting a credit card,False
+13958574,gold,test,Problem with a purchase shown on your statement,,clear,disputed scam payment,Problem with a purchase shown on your statement,False
+13081953,gold,test,Other,Getting a credit card,ambiguous,fraudulent accounts on credit report (G),Getting a credit card,True
+15680204,gold,test,Other,,clear,templated: inaccurate late payment remarks,Other,False
+11926964,gold,test,Other,,clear,templated billing-error claims about reporting,Problem with a purchase shown on your statement,False
+11502088,gold,test,Other,Getting a credit card,ambiguous,fraudulent accounts on credit report (G),Getting a credit card,True
+14898157,gold,test,Other,Problem with a company's investigation into an existing problem,ambiguous,reported late despite hardship deferral; earlier disputes (INV),Problem with a company's investigation into an existing problem,True
+18396734,gold,test,Other,,clear,unauthorized hard inquiry,"Other features, terms, or problems",False
+12251822,gold,test,Getting a credit card,,clear,cards opened without application,Getting a credit card,False
+18258894,gold,test,Problem with a purchase shown on your statement,,clear,food delivery dispute closed,Problem with a purchase shown on your statement,False
+15840903,gold,test,Closing your account,,clear,accounts closed,Closing your account,False
+12231424,gold,test,Other,,clear,fraudulent hard inquiries,Getting a credit card,False
+16023594,gold,test,Other,Getting a credit card,ambiguous,late reporting on account never accessed (G),Problem when making payments,True
+11335145,gold,test,Problem with a purchase shown on your statement,,clear,refund for damaged goods not issued,Problem with a purchase shown on your statement,False
+11899140,gold,test,Problem with a purchase shown on your statement,,clear,cannot respond to purchase dispute requests,Problem with a purchase shown on your statement,False
+14047034,gold,test,"Other features, terms, or problems",,clear,promised points not received,"Other features, terms, or problems",False
+15619897,gold,test,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,charges on authorized-user card never received (G),Problem with a purchase shown on your statement,True
+18364325,gold,test,Problem with a purchase shown on your statement,,clear,fraud claim on charge left open,Problem with a purchase shown on your statement,False
+14135691,gold,test,Getting a credit card,,clear,application denied,Getting a credit card,False
+12837192,gold,test,Getting a credit card,,clear,application denied,Getting a credit card,False
+15229835,gold,test,Problem when making payments,,clear,autopay not processed then late fee,Fees or interest,False
+13882004,gold,test,Problem with a company's investigation into an existing problem,,clear,dispute with issuer upheld late mark without details,Problem with a company's investigation into an existing problem,False
+16114646,gold,test,Other,,clear,goodwill removal of late payment,Problem when making payments,False
+15724274,gold,test,Other,,clear,templated: incorrect late payment remarks,Other,False
+13111212,gold,test,"Advertising and marketing, including promotional offers",Getting a credit card,ambiguous,promotion misrepresented; card opened (G),"Advertising and marketing, including promotional offers",True
+12851652,gold,test,Closing your account,,clear,account closed,Closing your account,False
+13213173,gold,test,Closing your account,,clear,account closed,Closing your account,False
+16596121,gold,test,Other,,clear,templated: inaccurate late payment entries,Other,False
+14247977,gold,test,Problem when making payments,Fees or interest,ambiguous,payment allocation across promo balances (F),Fees or interest,True
+15328917,gold,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,retention offer points not posted (OF),"Other features, terms, or problems",True
+15296589,gold,test,Other,,clear,templated: inaccurate late payment entries,Other,False
+13214634,gold,test,Closing your account,,clear,card cancelled and rewards lost,Closing your account,False
+12149613,gold,test,Problem with a purchase shown on your statement,,clear,chargeback for unauthorized purchases denied,Problem with a purchase shown on your statement,False
+11688846,gold,test,Problem with a purchase shown on your statement,,clear,merchant dispute closed,Problem with a purchase shown on your statement,False
+15210171,gold,test,Problem with a purchase shown on your statement,Other,ambiguous,fraud charges and card replacements (O),Problem with a purchase shown on your statement,True
+13534497,gold,test,Getting a credit card,Other,ambiguous,application denied based on disputed report items (O),Getting a credit card,True
+16505553,gold,test,"Other features, terms, or problems",,clear,trip insurance benefit claim,"Other features, terms, or problems",False
+17018575,gold,test,Closing your account,,clear,account closed for excessive disputes,Closing your account,False
+14037427,gold,test,Getting a credit card,,clear,application denied,Getting a credit card,False
+16440290,gold,test,Other,,clear,inaccurate late payment entry,Problem with a company's investigation into an existing problem,False
+17900602,gold,test,Fees or interest,"Other features, terms, or problems",ambiguous,deferred interest on same-as-cash loan (OF),"Other features, terms, or problems",True
+16203060,gold,test,Other,,clear,credit line reduced,Other,False
+12173199,gold,test,Other,"Other features, terms, or problems",ambiguous,excessive collection calls (OF),Other,True
+16102335,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized charges unresolved,Problem with a purchase shown on your statement,False
+16586375,gold,test,Problem with a purchase shown on your statement,,clear,defective-item dispute denied,Problem with a purchase shown on your statement,False
+15768154,gold,test,Other,Closing your account,ambiguous,account flagged and access lost (C),Closing your account,True
+11821214,gold,test,Getting a credit card,,clear,application denied,Getting a credit card,False
+15381860,gold,test,Fees or interest,Problem with a purchase shown on your statement,ambiguous,charge reversed and recharged causing overdraft fees (P),Problem with a purchase shown on your statement,True
+18303518,gold,test,Problem with a purchase shown on your statement,,clear,damaged merchandise dispute closed,Problem with a purchase shown on your statement,False
+13318413,gold,test,"Other features, terms, or problems",Other,ambiguous,no 1099 after charge-off (O),"Other features, terms, or problems",True
+16103656,gold,test,Closing your account,,clear,cannot cancel card,Closing your account,False
+11992790,gold,test,Problem with a purchase shown on your statement,,clear,unrecognized duplicate charge dispute denied,Problem with a purchase shown on your statement,False
+15455437,gold,test,Problem with a purchase shown on your statement,,clear,dispute repeatedly reversed without notice,Problem with a purchase shown on your statement,False
+11654777,gold,test,Problem with a purchase shown on your statement,Other,ambiguous,money taken after wallet stolen (O),"Other features, terms, or problems",True
+17862389,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized transaction,Problem with a purchase shown on your statement,False
+14833435,gold,test,Problem when making payments,Fees or interest,ambiguous,payments returned and late fees not waived (F),Fees or interest,True
+17875656,gold,test,Getting a credit card,,clear,multiple cards opened in consumer's name,Getting a credit card,False
+15041002,gold,test,Problem with a purchase shown on your statement,,clear,dispute over misdelivered order denied,Problem with a purchase shown on your statement,False
+15416259,gold,test,Problem when making payments,,clear,mailed payment not posted,Problem when making payments,False
+11778137,gold,test,"Other features, terms, or problems",Getting a credit card,ambiguous,card terms and limit changed without approval (G),"Advertising and marketing, including promotional offers",True
+12346027,gold,test,Fees or interest,,clear,APR increased without notice,Fees or interest,False
+15193907,gold,test,Problem with a purchase shown on your statement,,clear,fraud dispute denied,Problem with a purchase shown on your statement,False
+14220157,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized auto-renewal dispute,Problem with a purchase shown on your statement,False
+11455461,gold,test,Fees or interest,Problem when making payments,ambiguous,fees and interest before first statement (PAY),Fees or interest,True
+17250711,gold,test,Closing your account,Other,ambiguous,card blocked after third-party payment (O),Problem when making payments,True
+16328228,gold,test,"Other features, terms, or problems",,clear,balance transfer never received,Problem with a purchase shown on your statement,False
+12297961,gold,test,"Other features, terms, or problems",,clear,purchase protection benefit claim,"Other features, terms, or problems",False
+18143464,gold,test,Other,,clear,reporting validation letter,Other,False
+17792056,gold,test,Problem with a purchase shown on your statement,,clear,non-delivery dispute mishandled,Problem with a purchase shown on your statement,False
+14565034,gold,test,Other,,clear,goodwill removal of late mark denied,Problem with a company's investigation into an existing problem,False
+12845285,gold,test,Closing your account,,clear,account closed,Problem with a purchase shown on your statement,False
+17870981,gold,test,Problem when making payments,Other,ambiguous,in-store payment missing and repeated calls (O),"Other features, terms, or problems",True
+13919337,gold,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,promotional financing not applied; interest and fees (A),"Advertising and marketing, including promotional offers",True
+16235820,gold,test,Other,Problem when making payments,ambiguous,late payment reported due to company error (PAY),Problem with a company's investigation into an existing problem,True
+15286520,gold,test,Problem with a purchase shown on your statement,,clear,goods not as described dispute closed,Problem with a purchase shown on your statement,False
+12306552,gold,test,Other,Getting a credit card,ambiguous,fraudulent account on credit report (G),Getting a credit card,True
+15181816,gold,test,Other,,clear,charge-off amount being collected,"Advertising and marketing, including promotional offers",False
+12190770,gold,test,Other,Getting a credit card,ambiguous,fraudulent accounts on credit report (G),Getting a credit card,True
+17373442,gold,test,Other,Getting a credit card,ambiguous,identity-theft block of report items (G),Getting a credit card,True
+15379460,gold,test,Problem with a purchase shown on your statement,,clear,disputed hotel charge for another guest,Problem with a purchase shown on your statement,False
+18086380,gold,test,"Other features, terms, or problems",,clear,card benefits claim account deleted,"Other features, terms, or problems",False
+11555332,gold,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,card issued without acceptance during booking (P),Getting a credit card,True
+11640345,gold,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,undisclosed promotional financing fee (A),Fees or interest,True
+11684145,gold,test,Other,Closing your account,ambiguous,closed store account still reporting missed payments (C),Closing your account,True
+16375411,gold,test,Problem with a purchase shown on your statement,,clear,fraudulent charge dispute denied,Problem with a purchase shown on your statement,False
+14361137,gold,test,Other,"Advertising and marketing, including promotional offers",ambiguous,credit line increase denied after linking bank (A),"Advertising and marketing, including promotional offers",True
+14993606,gold,test,Other,,clear,hardship help not provided,Other,False
+12789368,gold,test,Other,,clear,inaccurate information on credit report,Other,False
+13455022,gold,test,Fees or interest,Other,ambiguous,military interest relief denied (O),Fees or interest,True
+15681597,gold,test,Other,,clear,templated: incorrect late payment entries,Other,False
+12208602,gold,test,Other,,clear,date of first delinquency reported wrong,Other,False
+13445294,gold,test,Problem with a purchase shown on your statement,Problem when making payments,ambiguous,fraud resolution broke payment plans (PAY),Problem with a purchase shown on your statement,True
+17210502,gold,test,Other,,clear,templated: incorrect late payment records,Other,False
+12017770,gold,test,Other,Problem with a purchase shown on your statement,ambiguous,fraud charges now in collections; remove from report (P),Other,True
+17007882,gold,test,Problem when making payments,,clear,payments not credited,"Other features, terms, or problems",False
+13049192,gold,test,Problem when making payments,Problem with a purchase shown on your statement,ambiguous,cannot pay through app; late fees; fraud (P),Problem with a purchase shown on your statement,True
+11795197,gold,test,Problem with a purchase shown on your statement,,clear,hotel stay dispute,Problem with a purchase shown on your statement,False
+13941066,gold,test,Fees or interest,,clear,interest charged despite payments,Fees or interest,False
+15725145,gold,test,Closing your account,Problem when making payments,ambiguous,account closed after returned payments (PAY),Fees or interest,True
+11718413,gold,test,Fees or interest,Closing your account,ambiguous,interest after payoff; account closed (C),Problem with a company's investigation into an existing problem,True
+17473453,gold,test,Closing your account,,clear,account deactivated and rewards held,"Other features, terms, or problems",False
+15645852,gold,test,Closing your account,,clear,accounts closed without notice,Closing your account,False
+14218339,gold,test,Getting a credit card,Other,ambiguous,account opened in business's name (O),Getting a credit card,True
+16081980,gold,test,Other,,clear,late payments reported during COVID accommodation,Problem when making payments,False
+16083471,gold,test,"Other features, terms, or problems",,clear,miles transfer failing,"Other features, terms, or problems",False
+12370331,gold,test,Problem when making payments,,clear,payments not allocated as instructed,Problem when making payments,False
+16169419,gold,test,Problem when making payments,Fees or interest,ambiguous,payments not reducing balance; hidden fees (F),Fees or interest,True
+15950953,gold,test,Other,,clear,credit line reduced below minimum payment,Other,False
+15050016,gold,test,Closing your account,Other,ambiguous,charging privileges still suspended (O),Other,True
+14027149,gold,test,Other,,clear,dispute letter about inaccurate report item,Other,False
+16014266,gold,test,Other,Problem when making payments,ambiguous,late payment reported due to company error (PAY),Problem with a company's investigation into an existing problem,True
+12945399,gold,test,Problem with a purchase shown on your statement,,clear,merchant refund not credited,Problem with a purchase shown on your statement,False
+11477550,gold,test,Closing your account,Other,ambiguous,account blocked pending verification (O),Problem when making payments,True
+11396902,gold,test,Other,,clear,credit limit reduced,"Other features, terms, or problems",False
+12118092,gold,test,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,merchant charged card without permission (G),Getting a credit card,True
+15314713,gold,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,misleading rewards redemption advertising (OF),"Other features, terms, or problems",True
+16177064,gold,test,Problem with a purchase shown on your statement,,clear,charge for item never received,Problem with a purchase shown on your statement,False
+14145742,gold,test,"Other features, terms, or problems",,clear,points transfer failing,"Other features, terms, or problems",False
+14710664,gold,test,Other,Closing your account,ambiguous,charge on closed account reported 30 days late (C),Problem with a company's investigation into an existing problem,True
+12906804,gold,test,Other,,clear,unrecognized account on report,Closing your account,False
+18607080,gold,test,Other,Getting a credit card,ambiguous,broad identity theft story (G),Getting a credit card,True
+14336699,gold,test,Other,,clear,unauthorized inquiries,Getting a credit card,False
+12181239,gold,test,Other,,clear,unauthorized inquiry,Other,False
+11577836,gold,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,sign-up bonus not received (OF),"Advertising and marketing, including promotional offers",True
+16214082,gold,test,Getting a credit card,Other,ambiguous,card opened by identity thief; report not corrected (O),Other,True
+13432613,gold,test,Other,Getting a credit card,ambiguous,fraudulent accounts on credit report (G),Getting a credit card,True
+11498259,gold,test,Other,,clear,unauthorized inquiry,Other,False
+14400610,gold,test,Closing your account,,clear,account closed by mistake,Closing your account,False
+15357058,gold,test,Problem when making payments,"Other features, terms, or problems",ambiguous,payments not applied to transfer balances (OF),"Other features, terms, or problems",True
+17145378,gold,test,Getting a credit card,,clear,fraudulent account opened in consumer's name,Getting a credit card,False
+11794965,gold,test,Other,,clear,transaction declined,Other,False
+12452646,gold,test,Other,Fees or interest,ambiguous,hardship abroad; account access blocked; fees (F),Other,True
+13470926,gold,test,Other,,clear,debt validation and collection contact,Other,False
+12376121,gold,test,Fees or interest,,clear,credit limit increase fees,Fees or interest,False
+15141218,gold,test,Getting a credit card,,clear,card opened without consent,Getting a credit card,False
+17050894,gold,test,Problem with a purchase shown on your statement,,clear,duplicate charge dispute,Problem with a purchase shown on your statement,False
+13070796,gold,test,Other,,clear,pay-to-delete settlement not honoured on report,Closing your account,False
+16888474,gold,test,Other,,clear,templated: incorrect late payment entries,Other,False
+12994738,gold,test,Closing your account,,clear,account closed without notice,Closing your account,False
+15816453,gold,test,Getting a credit card,Closing your account,ambiguous,card never received after applying; wants it closed (C),Getting a credit card,True
+15459145,gold,test,Other,Problem when making payments,ambiguous,late payment reported due to company error (PAY),Problem with a company's investigation into an existing problem,True
+11580235,gold,test,Fees or interest,Closing your account,ambiguous,promotional credit clawed back after closing (C),Fees or interest,True
+12160935,gold,test,Other,,clear,credit limit decreased,Problem with a purchase shown on your statement,False
+13826486,gold,test,Problem with a purchase shown on your statement,,clear,purchase dispute denied without notice,Problem with a purchase shown on your statement,False
+12221147,gold,test,"Other features, terms, or problems",Closing your account,ambiguous,cannot change business card officer; told to close (C),"Other features, terms, or problems",True
+13111263,gold,test,Closing your account,,clear,credit balance refund not sent after closing,"Other features, terms, or problems",False
+17122259,gold,test,Problem when making payments,Other,ambiguous,available credit withheld after payment (O),Problem when making payments,True
+13589899,gold,test,"Other features, terms, or problems",,clear,add-on payment protection product charged,Problem with a purchase shown on your statement,False
+14111755,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized rental charge dispute reversed,Problem with a purchase shown on your statement,False
+11635513,gold,test,Getting a credit card,Other,ambiguous,card activated that consumer never had (O),Getting a credit card,True
+13606729,gold,test,Problem with a company's investigation into an existing problem,Other,ambiguous,disputes with issuer did not remove late payments (O),Problem with a company's investigation into an existing problem,True
+17762232,gold,test,"Advertising and marketing, including promotional offers",,clear,advertised companion fare offer not honoured,"Advertising and marketing, including promotional offers",False
+18061286,gold,test,Problem with a purchase shown on your statement,,clear,scam charges treated as authorized,Problem with a purchase shown on your statement,False
+15679334,gold,test,Other,Problem when making payments,ambiguous,late payment reported due to company error (PAY),Problem with a company's investigation into an existing problem,True
+17406368,gold,test,Getting a credit card,,clear,credit line opened without consent,Closing your account,False
+15966404,gold,test,Problem with a company's investigation into an existing problem,,clear,furnisher failed to reinvestigate dispute,Other,False
+16084395,gold,test,Problem when making payments,"Other features, terms, or problems",ambiguous,payment amount not reduced after paydown (OF),"Other features, terms, or problems",True
+14684284,gold,test,Closing your account,Other,ambiguous,account closed and login disabled (O),Closing your account,True
+14954772,gold,test,Other,,clear,charge-off reported incorrectly,Other,False
+11639307,gold,test,Other,,clear,collection account not mine,Problem when making payments,False
+13574330,gold,test,Closing your account,,clear,cannot close account,Fees or interest,False
+12437978,gold,test,Problem with a company's investigation into an existing problem,Other,ambiguous,bureau failed to reinvestigate disputed items (O),Problem with a company's investigation into an existing problem,True
+16149345,gold,test,Getting a credit card,Other,ambiguous,account opened after declining offer (O),Problem with a company's investigation into an existing problem,True
+17022826,gold,test,Getting a credit card,,clear,unrequested card opened,Getting a credit card,False
+17361013,gold,test,Problem when making payments,Fees or interest,ambiguous,extra payments go to interest (F),Problem when making payments,True
+17917006,gold,test,"Other features, terms, or problems",,clear,baggage delay insurance claim,"Other features, terms, or problems",False
+12209082,gold,test,Problem with a company's investigation into an existing problem,Other,ambiguous,years of disputes not resolved (O),Getting a credit card,True
+15683794,gold,test,Problem with a purchase shown on your statement,,clear,won disputes never credited,Problem with a purchase shown on your statement,False
+13513766,gold,test,Problem when making payments,Other,ambiguous,payment arrangement and payoff letter refused (O),Problem when making payments,True
+16301100,gold,test,"Other features, terms, or problems",,clear,cannot update legal name securely,"Other features, terms, or problems",False
+12298842,gold,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,promised deferred-interest waiver not applied (A),Fees or interest,True
+13624253,gold,test,Other,Problem with a company's investigation into an existing problem,ambiguous,late marks from fraud not corrected on report (INV),Problem with a purchase shown on your statement,True
+13633576,gold,test,Problem with a purchase shown on your statement,,clear,unrecognized charge not removed,Problem with a purchase shown on your statement,False
+18294055,gold,test,Problem with a purchase shown on your statement,,clear,fraud claim partly denied,Problem with a purchase shown on your statement,False
+13695883,gold,test,Problem with a purchase shown on your statement,,clear,purchase dispute status contradictory,Fees or interest,False
+13236254,gold,test,Fees or interest,Problem when making payments,ambiguous,late fee amount and payment access (PAY),Fees or interest,True
+11621544,gold,test,Other,Problem when making payments,ambiguous,reported balance wrong (PAY),Other,True
+14665514,gold,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest from wrong promo code (A),Fees or interest,True
+13284395,gold,test,Other,,clear,credit limits cut,Other,False
+12201107,gold,test,Fees or interest,Other,ambiguous,late fees during hardship (O),Fees or interest,True
+13047075,gold,test,Getting a credit card,,clear,application denial dispute,Getting a credit card,False
+13373488,gold,test,Closing your account,Other,ambiguous,account restricted after verification (O),Other,True
+15528923,gold,test,Other,,clear,late payments reported during COVID accommodation,Other,False
+11393821,gold,test,"Other features, terms, or problems",Problem when making payments,ambiguous,statement for paid-off flex loan refused (PAY),"Other features, terms, or problems",True
+18215687,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized charges dispute not handled,Problem with a purchase shown on your statement,False
+12132325,gold,test,Closing your account,,clear,all accounts closed,Closing your account,False
+12256936,gold,test,Problem with a purchase shown on your statement,,clear,subscription renewal dispute lost,Problem with a purchase shown on your statement,False
+17875123,gold,test,Problem with a purchase shown on your statement,,clear,unauthorized subscription charge,Problem with a purchase shown on your statement,False
+17847943,gold,test,Problem when making payments,,clear,duplicate payments after cancelled scheduled payments,Problem when making payments,False
+14293417,gold,test,Problem when making payments,Other,ambiguous,returned payment after credit extended (O),Problem with a purchase shown on your statement,True
+14768319,gold,test,Fees or interest,"Other features, terms, or problems",ambiguous,military interest benefit under state law (OF),Fees or interest,True
+15579070,gold,test,Other,Problem when making payments,ambiguous,late payment reported due to company error (PAY),Problem with a company's investigation into an existing problem,True
+16953092,gold,test,Other,"Other features, terms, or problems",ambiguous,locked out of online account (OF),Problem when making payments,True
+12919584,gold,test,"Other features, terms, or problems",,clear,customer service and card linking problems,"Other features, terms, or problems",False
+17284821,gold,test,Problem with a company's investigation into an existing problem,Other,ambiguous,too vague: investigation not completed in time (O),"Other features, terms, or problems",True
+17036751,gold,test,Fees or interest,Other,ambiguous,interest refund request during hardship (O),Fees or interest,True
+12081813,gold,test,Closing your account,,clear,accounts closed over payment sources,Closing your account,False
+8367628,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized transaction dispute closed,Problem with a purchase shown on your statement,False
+11004784,gold2,dev,"Other features, terms, or problems",Other,ambiguous,cannot change card PIN,"Other features, terms, or problems",True
+14782830,gold2,test,Getting a credit card,,clear,application in consumer's name,Getting a credit card,False
+12213851,gold2,test,Getting a credit card,,clear,account opened in consumer's name,Getting a credit card,False
+14577682,gold2,test,Fees or interest,,clear,late fee when due date fell on a weekend,Fees or interest,False
+17273176,gold2,test,Other,Getting a credit card,ambiguous,fraudulent accounts on credit report,Getting a credit card,True
+11740431,gold2,test,Problem with a purchase shown on your statement,,clear,transaction dispute entered wrongly and denied,Problem with a purchase shown on your statement,False
+13851611,gold2,test,Fees or interest,,clear,returned payment fees,Fees or interest,False
+10131311,gold2,dev,Getting a credit card,"Advertising and marketing, including promotional offers",ambiguous,new card opened by confusing financing checkout,"Advertising and marketing, including promotional offers",True
+15998724,gold2,test,Problem when making payments,Fees or interest,ambiguous,minimum payment not adjusted; late fees,Fees or interest,True
+8872014,gold2,dev,Other,,clear,templated: late payments reported,Problem with a company's investigation into an existing problem,False
+12747824,gold2,test,Closing your account,Getting a credit card,ambiguous,cannot close card; also fraudulent card,Closing your account,True
+15742484,gold2,test,Other,"Other features, terms, or problems",ambiguous,locked out of online account,"Other features, terms, or problems",True
+9531204,gold2,dev,Problem when making payments,Fees or interest,ambiguous,autopay stopped by company; late fees,Problem when making payments,True
+10330362,gold2,dev,Problem when making payments,Other,ambiguous,payment posted but credit not released,Problem when making payments,True
+9453561,gold2,dev,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest after promo,"Advertising and marketing, including promotional offers",True
+16098311,gold2,test,Problem with a purchase shown on your statement,Fees or interest,ambiguous,fraud charge never removed; interest charged,Problem with a purchase shown on your statement,True
+12996352,gold2,test,Problem with a purchase shown on your statement,Other,ambiguous,refund check sent to fraudster debited,Problem with a purchase shown on your statement,True
+12196671,gold2,test,Fees or interest,,clear,interest charged after payoff,Fees or interest,False
+18026032,gold2,test,Fees or interest,,clear,late fee on a late fee,Fees or interest,False
+8978311,gold2,dev,Other,,clear,unknown accounts listed,Getting a credit card,False
+13333252,gold2,test,Fees or interest,Other,ambiguous,high interest plus reporting plus harassment,"Other features, terms, or problems",True
+16387613,gold2,test,Getting a credit card,,clear,credit denied,Getting a credit card,False
+14595488,gold2,test,Other,Getting a credit card,ambiguous,identity-theft accounts on report,Getting a credit card,True
+9886403,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent charges mishandled,Problem with a purchase shown on your statement,False
+17886486,gold2,test,Other,,clear,credit limit reduced,Other,False
+16877043,gold2,test,Fees or interest,Other,ambiguous,high interest; hardship program refused,Other,True
+17952609,gold2,test,Problem when making payments,Fees or interest,ambiguous,payments allocated to the wrong promo,Fees or interest,True
+14854766,gold2,test,"Other features, terms, or problems",,clear,name change not processed,Getting a credit card,False
+15344426,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized merchant charge,Problem with a purchase shown on your statement,False
+18278530,gold2,test,Fees or interest,Problem when making payments,ambiguous,bill not received; interest not waived,Fees or interest,True
+8247629,gold2,dev,"Other features, terms, or problems",,clear,rental car insurance benefit claim,"Other features, terms, or problems",False
+12943565,gold2,test,Other,Getting a credit card,ambiguous,fraudulent accounts on credit report,Getting a credit card,True
+14841514,gold2,test,Problem when making payments,,clear,payment check not credited,"Other features, terms, or problems",False
+8216281,gold2,dev,"Other features, terms, or problems",Other,ambiguous,card agreement disclosure; card refused,Closing your account,True
+16265612,gold2,test,Other,Getting a credit card,ambiguous,fraudulent account on report,Getting a credit card,True
+16855845,gold2,test,Getting a credit card,Problem with a company's investigation into an existing problem,ambiguous,card opened by fraud; reports ignored,Closing your account,True
+10603150,gold2,dev,"Other features, terms, or problems",,clear,cannot redeem miles,"Other features, terms, or problems",False
+11620366,gold2,test,Other,,clear,collection harassment of service member,Getting a credit card,False
+8487423,gold2,dev,Other,,clear,card blocked at purchases,Other,False
+8158067,gold2,dev,Fees or interest,,clear,cash advance interest on purchases,Fees or interest,False
+15026487,gold2,test,Getting a credit card,Closing your account,ambiguous,fraudulent account keeps reopening,Closing your account,True
+13019216,gold2,test,Problem with a purchase shown on your statement,,clear,fraud unresolved,Problem with a purchase shown on your statement,False
+8181557,gold2,dev,Problem with a purchase shown on your statement,,clear,airline purchase dispute,Problem with a purchase shown on your statement,False
+15222425,gold2,test,Problem with a purchase shown on your statement,,clear,fraud claim denied,Problem with a purchase shown on your statement,False
+8204343,gold2,dev,Getting a credit card,Other,ambiguous,card opened without consent; collections,Getting a credit card,True
+14767048,gold2,test,Problem with a purchase shown on your statement,,clear,purchase dispute denied,Problem with a purchase shown on your statement,False
+8735993,gold2,dev,Problem when making payments,Problem with a purchase shown on your statement,ambiguous,payments drawn from someone else's account,Problem with a purchase shown on your statement,True
+12048066,gold2,test,Other,,clear,debt validation demand,Other,False
+9722207,gold2,dev,Problem with a purchase shown on your statement,,clear,declined charge posted anyway,Problem with a purchase shown on your statement,False
+10964537,gold2,dev,Problem with a purchase shown on your statement,,clear,merchant dispute denied,Problem with a purchase shown on your statement,False
+16139945,gold2,test,Other,Problem when making payments,ambiguous,late payment reported due to company error,Problem with a company's investigation into an existing problem,True
+9610220,gold2,dev,Problem when making payments,,clear,cash payment posted late,Problem when making payments,False
+12419785,gold2,test,Problem with a purchase shown on your statement,,clear,fraud dispute rebilled,Problem with a purchase shown on your statement,False
+13008325,gold2,test,Other,,clear,securitization argument against collection,Closing your account,False
+18030477,gold2,test,"Advertising and marketing, including promotional offers",,clear,bonus promotion not honoured,"Other features, terms, or problems",False
+11096862,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,cannot reject new annual fee,Fees or interest,True
+8731276,gold2,dev,Other,,clear,templated: late payments reported,Problem with a company's investigation into an existing problem,False
+9738386,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud dispute denied,Problem with a purchase shown on your statement,False
+17210463,gold2,test,Problem with a company's investigation into an existing problem,Other,ambiguous,collection reporting not fixed after disputes,Other,True
+8756057,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud investigation closed without receipt,Problem with a purchase shown on your statement,False
+10748105,gold2,dev,"Other features, terms, or problems",Closing your account,ambiguous,rewards lost after account closed,"Other features, terms, or problems",True
+8625291,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,interest above military cap,Fees or interest,True
+14382396,gold2,test,"Advertising and marketing, including promotional offers",Other,ambiguous,low limit makes advertised offers unusable,Other,True
+9384065,gold2,dev,Problem with a company's investigation into an existing problem,,clear,dispute not answered in 30 days,Problem with a company's investigation into an existing problem,False
+14986007,gold2,test,Getting a credit card,,clear,application opened without consent,Getting a credit card,False
+13522169,gold2,test,Getting a credit card,Other,ambiguous,fraudulent card still reported after disputes,Getting a credit card,True
+13155615,gold2,test,Problem with a purchase shown on your statement,Other,ambiguous,jewelry purchase scam,Problem with a purchase shown on your statement,True
+9942284,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud claim denied,Problem with a purchase shown on your statement,False
+13870993,gold2,test,Fees or interest,Problem when making payments,ambiguous,late fees despite on-time payments,Fees or interest,True
+11780477,gold2,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,merchant misstated deferred interest,Fees or interest,True
+15602340,gold2,test,Closing your account,,clear,account closed and deposit kept,Closing your account,False
+9488356,gold2,dev,Problem with a purchase shown on your statement,,clear,merchant refund not credited,Problem with a purchase shown on your statement,False
+10276810,gold2,dev,"Other features, terms, or problems",,clear,cash back rate changed without notice,"Other features, terms, or problems",False
+16054744,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized gift card charges,Problem with a purchase shown on your statement,False
+11011027,gold2,dev,Problem when making payments,,clear,autopay payments applied late,Problem when making payments,False
+10775105,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized transactions,Problem with a purchase shown on your statement,False
+12797406,gold2,test,Problem with a purchase shown on your statement,,clear,merchant dispute,Problem with a purchase shown on your statement,False
+8529946,gold2,dev,Other,"Other features, terms, or problems",ambiguous,card unlocked by someone else,"Other features, terms, or problems",True
+8579848,gold2,dev,Getting a credit card,,clear,application denied,Getting a credit card,False
+12324762,gold2,test,Getting a credit card,Closing your account,ambiguous,approved card not cancelled as requested,"Other features, terms, or problems",True
+15509095,gold2,test,Problem with a purchase shown on your statement,,clear,scam charges chargeback,Other,False
+8138562,gold2,dev,Other,Getting a credit card,ambiguous,credit limit increase rejected,Other,True
+9175489,gold2,dev,Other,,clear,templated: late payments reported,Problem with a company's investigation into an existing problem,False
+19206650,gold2,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest disclosure unclear,"Advertising and marketing, including promotional offers",True
+13026964,gold2,test,Closing your account,,clear,account suspended; credit balance not refunded,Closing your account,False
+8607794,gold2,dev,Other,Getting a credit card,ambiguous,unauthorized hard pull,Getting a credit card,True
+11556047,gold2,test,Other,,clear,collection account not mine,Problem when making payments,False
+17456456,gold2,test,Getting a credit card,Other,ambiguous,hard inquiry on a pre-approval check,Other,True
+11145371,gold2,dev,Problem with a purchase shown on your statement,,clear,double charge dispute reversed,Problem with a purchase shown on your statement,False
+11009252,gold2,dev,Getting a credit card,,clear,application without consent,Getting a credit card,False
+11266860,gold2,dev,Fees or interest,,clear,interest and late fees during hardship,Fees or interest,False
+13071229,gold2,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,welcome bonus removed,"Other features, terms, or problems",True
+13895027,gold2,test,Problem with a purchase shown on your statement,,clear,purchase dispute denied,Problem with a purchase shown on your statement,False
+8617568,gold2,dev,Closing your account,"Other features, terms, or problems",ambiguous,secured deposit not refunded after payoff,Closing your account,True
+8217895,gold2,dev,Other,Getting a credit card,ambiguous,denied because of disputed reporting,Getting a credit card,True
+18272706,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized card-present charges,Problem with a purchase shown on your statement,False
+16331640,gold2,test,Closing your account,Problem when making payments,ambiguous,account closed during payment plan,"Other features, terms, or problems",True
+11799087,gold2,test,Other,Fees or interest,ambiguous,late reported and fees while account locked,Problem when making payments,True
+11336538,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized transactions dispute denied,Problem with a purchase shown on your statement,False
+16839428,gold2,test,Problem with a company's investigation into an existing problem,Other,ambiguous,fraudulent accounts still reported after disputes,Getting a credit card,True
+10586947,gold2,dev,Closing your account,"Other features, terms, or problems",ambiguous,credit balance on closed account,Fees or interest,True
+11781782,gold2,test,Problem when making payments,,clear,refund check payment reversed,Problem when making payments,False
+13908528,gold2,test,Fees or interest,,clear,interest rate complaint,Fees or interest,False
+15710211,gold2,test,Other,Problem when making payments,ambiguous,late payment reported due to company error,Problem with a company's investigation into an existing problem,True
+11566570,gold2,test,Problem when making payments,Fees or interest,ambiguous,payment plan autopay stopped; late fees,Fees or interest,True
+8490638,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,too vague: unexplained purchases,Problem with a purchase shown on your statement,True
+9376942,gold2,dev,Problem with a purchase shown on your statement,,clear,subscription charged after cancellation,"Other features, terms, or problems",False
+11389066,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized charges provisional credit reversed,Problem with a purchase shown on your statement,False
+8926896,gold2,dev,Other,,clear,templated: late payments reported,Problem with a company's investigation into an existing problem,False
+15897353,gold2,test,Getting a credit card,,clear,fraudulent card issued despite report,Getting a credit card,False
+8402803,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,defective product,Problem with a purchase shown on your statement,True
+9866110,gold2,dev,Closing your account,,clear,credit balance refund on closed account,Closing your account,False
+9815054,gold2,dev,Problem when making payments,,clear,payment not credited,Problem when making payments,False
+8405692,gold2,dev,Other,Fees or interest,ambiguous,late payments and fee not removed,Fees or interest,True
+11074745,gold2,dev,Problem with a purchase shown on your statement,,clear,overcharged by travel agency,Problem with a purchase shown on your statement,False
+14617231,gold2,test,Problem when making payments,,clear,payment drawn from wrong account,Problem when making payments,False
+9671440,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,too vague: credits charged back,Problem with a purchase shown on your statement,True
+9325576,gold2,dev,"Other features, terms, or problems",Other,ambiguous,loan proceeds restriction,"Other features, terms, or problems",True
+17836051,gold2,test,Problem with a purchase shown on your statement,,clear,merchant refunds never issued,Problem with a purchase shown on your statement,False
+12409516,gold2,test,Getting a credit card,,clear,someone applied using consumer's identity,Getting a credit card,False
+11010713,gold2,dev,Problem with a purchase shown on your statement,,clear,scam charges on card,Problem with a purchase shown on your statement,False
+9154695,gold2,dev,Other,,clear,templated: late payments reported,Problem with a company's investigation into an existing problem,False
+11893557,gold2,test,Getting a credit card,,clear,application denied,Getting a credit card,False
+16457161,gold2,test,Problem with a company's investigation into an existing problem,,clear,furnisher failed to reinvestigate,Other,False
+9534195,gold2,dev,"Other features, terms, or problems",Fees or interest,ambiguous,signed contract and fees dispute,"Advertising and marketing, including promotional offers",True
+17333151,gold2,test,Problem with a purchase shown on your statement,,clear,purchase dispute unresolved,Fees or interest,False
+11262641,gold2,dev,Closing your account,Fees or interest,ambiguous,account not closed; annual fee charged,Closing your account,True
+14485307,gold2,test,"Other features, terms, or problems",Closing your account,ambiguous,credit balance refund refused; account restricted,"Other features, terms, or problems",True
+8212303,gold2,dev,Other,,clear,collection debt not owed,Getting a credit card,False
+11628640,gold2,test,Other,,clear,dispute letter about unknown accounts,Closing your account,False
+10012854,gold2,dev,Problem when making payments,Fees or interest,ambiguous,autopay removed; late fee,Closing your account,True
+8838464,gold2,dev,Getting a credit card,,clear,card opened without consent,Getting a credit card,False
+10692603,gold2,dev,"Other features, terms, or problems",,clear,balance transfer sent to wrong account,"Other features, terms, or problems",False
+8230319,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud chargeback reversed,Problem with a purchase shown on your statement,False
+18319573,gold2,test,Problem with a purchase shown on your statement,,clear,refund dispute,Problem with a purchase shown on your statement,False
+14178238,gold2,test,Other,Closing your account,ambiguous,purchases declined and verification calls,Other,True
+8367095,gold2,dev,Problem with a purchase shown on your statement,,clear,unrecognized charge reposted,Problem with a purchase shown on your statement,False
+13911748,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized card transactions,Problem with a purchase shown on your statement,False
+12223402,gold2,test,Closing your account,,clear,accounts closed for suspicious activity,Closing your account,False
+8508325,gold2,dev,Other,Getting a credit card,ambiguous,unauthorized accounts on report,Other,True
+12079880,gold2,test,Closing your account,"Other features, terms, or problems",ambiguous,accounts closed; points lost,Closing your account,True
+12204794,gold2,test,Problem with a purchase shown on your statement,,clear,chargeback refused,Problem with a purchase shown on your statement,False
+8473118,gold2,dev,Problem when making payments,,clear,cannot make repayments,Problem when making payments,False
+13948385,gold2,test,Other,Getting a credit card,ambiguous,identity-theft accounts block request,Getting a credit card,True
+8408494,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud claims closed,Problem with a purchase shown on your statement,False
+11199608,gold2,dev,Problem when making payments,,clear,ATM cash payment not posted,Problem when making payments,False
+9994966,gold2,dev,Closing your account,,clear,account closed after payment attempt,Closing your account,False
+12595688,gold2,test,Problem with a purchase shown on your statement,,clear,service charge dispute,Problem with a purchase shown on your statement,False
+16154435,gold2,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,card added to account by fraud,Closing your account,True
+10886543,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,stolen-card charges sent to collection,Getting a credit card,True
+9523624,gold2,dev,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,account opened at timeshare presentation,Problem with a purchase shown on your statement,True
+8167478,gold2,dev,Problem with a purchase shown on your statement,,clear,hotel charge dispute,Problem with a purchase shown on your statement,False
+13567260,gold2,test,Problem with a purchase shown on your statement,,clear,rental cancellation dispute,Problem with a purchase shown on your statement,False
+9079083,gold2,dev,Other,,clear,templated: late payments reported,Problem with a company's investigation into an existing problem,False
+8844030,gold2,dev,Other,Problem with a company's investigation into an existing problem,ambiguous,too vague,Problem with a company's investigation into an existing problem,True
+8624999,gold2,dev,Other,,clear,wrongly reported as deceased,Problem with a company's investigation into an existing problem,False
+9583492,gold2,dev,Problem with a purchase shown on your statement,,clear,merchant refund not issued,Problem with a purchase shown on your statement,False
+15528360,gold2,test,Problem with a purchase shown on your statement,,clear,won disputes never credited,Problem with a purchase shown on your statement,False
+9099862,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,SCRA interest cap denied,Fees or interest,True
+8955600,gold2,dev,Fees or interest,Problem when making payments,ambiguous,late fee during website outage,Fees or interest,True
+9115256,gold2,dev,Other,Closing your account,ambiguous,security hold; card unusable,"Other features, terms, or problems",True
+14663842,gold2,test,Other,Getting a credit card,ambiguous,fraudulent account on report,Getting a credit card,True
+9219541,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent charge,Problem with a purchase shown on your statement,False
+16303943,gold2,test,Problem with a purchase shown on your statement,,clear,purchase dispute misfiled,Problem with a purchase shown on your statement,False
+11189809,gold2,dev,"Other features, terms, or problems",,clear,credit balance refund delayed,"Other features, terms, or problems",False
+10817080,gold2,dev,"Other features, terms, or problems",Problem when making payments,ambiguous,overpayment refund not received,"Other features, terms, or problems",True
+18372633,gold2,test,Other,Getting a credit card,ambiguous,inquiry from fraudulent card remains,Getting a credit card,True
+12173057,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized recurring charges,Problem with a purchase shown on your statement,False
+12178722,gold2,test,Problem with a purchase shown on your statement,,clear,chargeback refund missing,Problem with a purchase shown on your statement,False
+17298866,gold2,test,Fees or interest,Other,ambiguous,hardship interest reduction request,Other,True
+13706430,gold2,test,Problem with a purchase shown on your statement,,clear,incorrect BNPL charge,Problem with a purchase shown on your statement,False
+14842649,gold2,test,Getting a credit card,,clear,fraudulent application stopped,Getting a credit card,False
+16584059,gold2,test,Other,,clear,templated: late payment entries,Other,False
+9397445,gold2,dev,Other,,clear,late payments reported during pandemic deferral,Closing your account,False
+9100321,gold2,dev,Other,,clear,late payment remarks,Problem with a company's investigation into an existing problem,False
+12557417,gold2,test,Problem when making payments,Other,ambiguous,collection calls although paid,Fees or interest,True
+17294965,gold2,test,Other,,clear,goodwill removal of late payments,Other,False
+12174352,gold2,test,"Other features, terms, or problems",Closing your account,ambiguous,rewards forfeited after closure,Closing your account,True
+8590510,gold2,dev,Other,,clear,templated: late payments reported,Problem with a company's investigation into an existing problem,False
+11173317,gold2,dev,Other,,clear,debt validation and 1099-C demand,"Other features, terms, or problems",False
+10921719,gold2,dev,Problem with a purchase shown on your statement,,clear,duplicate charges dispute,Problem with a purchase shown on your statement,False
+11627476,gold2,test,"Other features, terms, or problems",,clear,cashback not received,"Advertising and marketing, including promotional offers",False
+17854071,gold2,test,Getting a credit card,,clear,attempted account opening in consumer's name,Getting a credit card,False
+8492765,gold2,dev,Other,,clear,late payment remarks,Other,False
+12388579,gold2,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,nonrefundable monthly fee hidden by ad,"Advertising and marketing, including promotional offers",True
+15697474,gold2,test,Getting a credit card,,clear,application denied,Getting a credit card,False
+18289448,gold2,test,Other,Problem when making payments,ambiguous,settlement agreement not honoured,Problem when making payments,True
+9700213,gold2,dev,Fees or interest,Problem when making payments,ambiguous,interest after undelivered statement,"Other features, terms, or problems",True
+12880784,gold2,test,Getting a credit card,Other,ambiguous,unauthorized accounts opened years ago,Getting a credit card,True
+16994794,gold2,test,Closing your account,Other,ambiguous,card locked pending income verification,Closing your account,True
+17084295,gold2,test,Problem with a purchase shown on your statement,,clear,defective product dispute denied,Problem with a purchase shown on your statement,False
+8226359,gold2,dev,Getting a credit card,Other,ambiguous,securities argument after denial,Getting a credit card,True
+17053587,gold2,test,Problem with a company's investigation into an existing problem,,clear,furnisher failed to reinvestigate,Problem with a company's investigation into an existing problem,False
+10097981,gold2,dev,Problem when making payments,,clear,payment refunded; credit not restored,Problem when making payments,False
+8524753,gold2,dev,"Other features, terms, or problems",Closing your account,ambiguous,credit balance refund check not received,Fees or interest,True
+11003584,gold2,dev,Problem when making payments,Fees or interest,ambiguous,payment applied incorrectly; balance wrong,Problem with a purchase shown on your statement,True
+15484419,gold2,test,Other,,clear,templated: late payment remarks,Other,False
+9037612,gold2,dev,Getting a credit card,,clear,fraudulent business card application,Getting a credit card,False
+17845102,gold2,test,Closing your account,Other,ambiguous,account restricted pending documents,Other,True
+14600314,gold2,test,Problem with a purchase shown on your statement,,clear,refund for services not rendered,Problem with a purchase shown on your statement,False
+18206596,gold2,test,"Other features, terms, or problems",,clear,past statements not provided,"Other features, terms, or problems",False
+8347656,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud dispute denied,Problem with a purchase shown on your statement,False
+17230280,gold2,test,Problem with a purchase shown on your statement,Problem with a company's investigation into an existing problem,ambiguous,billing dispute for returned computer,Problem with a purchase shown on your statement,True
+12742555,gold2,test,Getting a credit card,,clear,unrequested cards sent,Getting a credit card,False
+8512496,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud claim denied,Problem with a purchase shown on your statement,False
+14124067,gold2,test,Other,,clear,credit limit increase and graduation refused,Other,False
+10859382,gold2,dev,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+13831377,gold2,test,Closing your account,,clear,accounts closed without notice,Closing your account,False
+14597214,gold2,test,Problem with a purchase shown on your statement,,clear,hotel charge dispute denied,Problem with a purchase shown on your statement,False
+10653705,gold2,dev,Other,Getting a credit card,ambiguous,scam calls about a card the consumer does not have,"Other features, terms, or problems",True
+9520158,gold2,dev,Problem with a purchase shown on your statement,,clear,item not received claim denied,Problem with a purchase shown on your statement,False
+16854573,gold2,test,Problem with a purchase shown on your statement,,clear,merchant refund not credited,Problem with a purchase shown on your statement,False
+8371290,gold2,dev,Getting a credit card,,clear,unrequested card and fraudulent applications,Getting a credit card,False
+9862382,gold2,dev,"Other features, terms, or problems",Problem when making payments,ambiguous,overpayment refund delayed,"Other features, terms, or problems",True
+12955965,gold2,test,Other,Problem with a company's investigation into an existing problem,ambiguous,inconsistent reporting of accounts,Problem with a company's investigation into an existing problem,True
+13508825,gold2,test,Other,,clear,authorized-user account late marks on report,Other,False
+15588088,gold2,test,Problem with a purchase shown on your statement,,clear,rental charges dispute,Problem with a purchase shown on your statement,False
+8595373,gold2,dev,Other,,clear,late payment remarks,Other,False
+16248483,gold2,test,Closing your account,,clear,account closed without explanation,Closing your account,False
+9484647,gold2,dev,Getting a credit card,Other,ambiguous,account opened by identity thief; collection,"Other features, terms, or problems",True
+14475382,gold2,test,Problem with a purchase shown on your statement,,clear,overcharge refund dispute,Problem with a purchase shown on your statement,False
+10753731,gold2,dev,Problem with a purchase shown on your statement,Problem when making payments,ambiguous,fraud charges and unauthorized payment pull,Problem with a purchase shown on your statement,True
+12735276,gold2,test,Closing your account,Other,ambiguous,account closed and reported over limit,Closing your account,True
+16126036,gold2,test,Problem with a purchase shown on your statement,Fees or interest,ambiguous,scam cash advance and fee,Problem with a purchase shown on your statement,True
+8561977,gold2,dev,Problem with a purchase shown on your statement,,clear,billing error dispute refused,Problem with a purchase shown on your statement,False
+13157758,gold2,test,Problem with a purchase shown on your statement,,clear,medical bill chargeback,Problem with a purchase shown on your statement,False
+11072391,gold2,dev,Fees or interest,Problem when making payments,ambiguous,interest after confusing payoff information,"Advertising and marketing, including promotional offers",True
+12607740,gold2,test,"Advertising and marketing, including promotional offers",,clear,sign-up bonus refused,"Other features, terms, or problems",False
+8975756,gold2,dev,Other,,clear,late payment remarks,Other,False
+8709118,gold2,dev,Other,,clear,templated: late payment remarks,Other,False
+8906255,gold2,dev,Getting a credit card,,clear,applications denied,Getting a credit card,False
+11305075,gold2,dev,Closing your account,Other,ambiguous,closed account still reported,Closing your account,True
+10068502,gold2,dev,Other,,clear,debt validation demand,Getting a credit card,False
+8269449,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,rental car insurance billing,Problem with a purchase shown on your statement,True
+8728863,gold2,dev,Other,Getting a credit card,ambiguous,unknown card on report,Getting a credit card,True
+18352706,gold2,test,Problem with a purchase shown on your statement,,clear,event postponement dispute closed,Problem with a purchase shown on your statement,False
+12843418,gold2,test,Closing your account,,clear,account closed after limit increase,"Other features, terms, or problems",False
+11239123,gold2,dev,Problem with a purchase shown on your statement,Fees or interest,ambiguous,resolved dispute not credited; late fees,Problem with a company's investigation into an existing problem,True
+12437662,gold2,test,Problem with a purchase shown on your statement,,clear,hotel partial refund dispute,Problem with a purchase shown on your statement,False
+8875107,gold2,dev,Other,,clear,templated: late reporting,Problem with a company's investigation into an existing problem,False
+8352855,gold2,dev,Problem when making payments,,clear,payment check cashed but not credited,Problem when making payments,False
+9273312,gold2,dev,Problem with a purchase shown on your statement,,clear,damaged appliances purchase dispute,Problem with a purchase shown on your statement,False
+11897316,gold2,test,Getting a credit card,"Advertising and marketing, including promotional offers",ambiguous,card opened as a rewards program sign-up,Getting a credit card,True
+8690387,gold2,dev,Problem when making payments,Other,ambiguous,payment refused; limit lowered,Problem when making payments,True
+8683038,gold2,dev,Closing your account,,clear,accounts closed without explanation,Closing your account,False
+8320139,gold2,dev,Getting a credit card,,clear,unrequested card not closed,Getting a credit card,False
+14168467,gold2,test,Fees or interest,Problem when making payments,ambiguous,paperless switch led to interest and fees,Fees or interest,True
+12440834,gold2,test,Getting a credit card,Other,ambiguous,identity-theft store card account,Getting a credit card,True
+14508363,gold2,test,Problem with a purchase shown on your statement,,clear,misrepresented goods dispute,Problem with a purchase shown on your statement,False
+10487144,gold2,dev,"Other features, terms, or problems","Advertising and marketing, including promotional offers",ambiguous,points not redeemable; misleading ad,"Other features, terms, or problems",True
+8425374,gold2,dev,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,charges on a replacement card never received,Getting a credit card,True
+10153888,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud claim declined,Problem with a purchase shown on your statement,False
+15162971,gold2,test,Problem with a purchase shown on your statement,,clear,overcharge by merchant,Problem with a purchase shown on your statement,False
+8590702,gold2,dev,"Other features, terms, or problems",Problem with a purchase shown on your statement,ambiguous,rewards travel car rental refund,Problem with a purchase shown on your statement,True
+16490243,gold2,test,Other,Problem with a company's investigation into an existing problem,ambiguous,late marks during incarceration; bureau disputes verified,Other,True
+14540851,gold2,test,Other,Getting a credit card,ambiguous,hard inquiry from failed application,Getting a credit card,True
+11284398,gold2,dev,Closing your account,,clear,account closed as business decision,Closing your account,False
+13400468,gold2,test,Fees or interest,Problem when making payments,ambiguous,interest after failed first payment,Fees or interest,True
+13298792,gold2,test,Getting a credit card,Other,ambiguous,collection for a card opened by identity theft,Problem with a purchase shown on your statement,True
+11322541,gold2,dev,Problem when making payments,Fees or interest,ambiguous,mailed payments treated as late,Fees or interest,True
+10072671,gold2,dev,Getting a credit card,,clear,cards opened without knowledge,Getting a credit card,False
+16698409,gold2,test,Problem with a purchase shown on your statement,,clear,partial refund dispute,Problem with a purchase shown on your statement,False
+10562124,gold2,dev,"Other features, terms, or problems",Fees or interest,ambiguous,payment protection add-on charged without consent,"Other features, terms, or problems",True
+10030951,gold2,dev,Other,Getting a credit card,ambiguous,unauthorized inquiries,"Other features, terms, or problems",True
+8628325,gold2,dev,Problem with a purchase shown on your statement,,clear,cancelled service charge dispute,Problem with a purchase shown on your statement,False
+12980965,gold2,test,Other,,clear,data-breach accounts on report,Getting a credit card,False
+9976914,gold2,dev,Problem with a purchase shown on your statement,,clear,vehicle purchase dispute declined,Problem with a purchase shown on your statement,False
+12408617,gold2,test,Problem with a purchase shown on your statement,,clear,medical device dispute declined,Problem with a purchase shown on your statement,False
+10578702,gold2,dev,Problem when making payments,Fees or interest,ambiguous,autopay date error; late fees,Fees or interest,True
+16351864,gold2,test,Other,,clear,templated: late payment entries,Other,False
+10421234,gold2,dev,Problem when making payments,Fees or interest,ambiguous,app incompatibility blocks payments; late fees,Problem when making payments,True
+10862246,gold2,dev,Problem with a purchase shown on your statement,Fees or interest,ambiguous,double charge after promo financing fix,Problem with a purchase shown on your statement,True
+8909966,gold2,dev,Other,,clear,templated: late reporting,Problem with a company's investigation into an existing problem,False
+14415221,gold2,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,travel promotion bonus points not awarded,"Advertising and marketing, including promotional offers",True
+16538052,gold2,test,Fees or interest,Closing your account,ambiguous,annual fee increase; rejection closes account,Fees or interest,True
+8409843,gold2,dev,Other,,clear,late payment remark,Other,False
+14476885,gold2,test,Problem with a purchase shown on your statement,,clear,purchase dispute denied,Problem with a purchase shown on your statement,False
+16280938,gold2,test,Closing your account,Other,ambiguous,accounts closed after limit cuts,Closing your account,True
+12861673,gold2,test,"Advertising and marketing, including promotional offers",,clear,promotional offer not honoured,"Advertising and marketing, including promotional offers",False
+9931960,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,promo balance expiry; poor customer service,"Advertising and marketing, including promotional offers",True
+8719938,gold2,dev,Other,Getting a credit card,ambiguous,unauthorized accounts and inquiries on report,Getting a credit card,True
+16961655,gold2,test,Problem with a purchase shown on your statement,,clear,purchase refund dispute,Problem with a purchase shown on your statement,False
+12728467,gold2,test,Other,Closing your account,ambiguous,late payments reported on closed accounts,Closing your account,True
+11140598,gold2,dev,Problem with a company's investigation into an existing problem,Other,ambiguous,no response to dispute of charge-off reporting,Problem with a company's investigation into an existing problem,True
+15347082,gold2,test,Closing your account,Fees or interest,ambiguous,card blocked over third-party payments,Fees or interest,True
+10780528,gold2,dev,Closing your account,,clear,card closed without reason,Closing your account,False
+8960485,gold2,dev,Problem when making payments,,clear,payment check cashed but not posted,Problem when making payments,False
+12094473,gold2,test,Problem with a purchase shown on your statement,,clear,cruise charge dispute,Problem with a purchase shown on your statement,False
+9276859,gold2,dev,"Other features, terms, or problems",Other,ambiguous,too vague: card switch not done,"Advertising and marketing, including promotional offers",True
+15881893,gold2,test,Problem with a purchase shown on your statement,,clear,duplicate charge claim denied,Problem with a purchase shown on your statement,False
+8571765,gold2,dev,Problem with a purchase shown on your statement,,clear,merchant refund dispute lost,Problem with a purchase shown on your statement,False
+10734847,gold2,dev,Problem when making payments,,clear,payment holds,Problem when making payments,False
+8395979,gold2,dev,Other,,clear,account not mine on report,Other,False
+16060969,gold2,test,"Other features, terms, or problems",,clear,question about settlement eligibility,"Advertising and marketing, including promotional offers",False
+10334571,gold2,dev,Getting a credit card,Other,ambiguous,applications in consumer's name denied,Getting a credit card,True
+9163489,gold2,dev,"Other features, terms, or problems",Problem when making payments,ambiguous,balance transfer promo lost after payment change,Problem when making payments,True
+17290303,gold2,test,Problem with a company's investigation into an existing problem,,clear,dispute of late payment not investigated,Other,False
+18381532,gold2,test,Problem with a purchase shown on your statement,Closing your account,ambiguous,disputes resolved without evidence; account closed,Problem with a purchase shown on your statement,True
+8926310,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent airline charge,Problem with a purchase shown on your statement,False
+10607665,gold2,dev,Other,,clear,account missing from credit reports,"Other features, terms, or problems",False
+14508153,gold2,test,Closing your account,,clear,all accounts closed,Closing your account,False
+11055058,gold2,dev,Problem when making payments,,clear,payments held; credit frozen,Problem when making payments,False
+8167042,gold2,dev,Other,,clear,late payment remark,Other,False
+16680854,gold2,test,"Other features, terms, or problems",Other,ambiguous,name on statement; card locked for verification,"Other features, terms, or problems",True
+18228822,gold2,test,Problem with a company's investigation into an existing problem,Other,ambiguous,late notations reported despite disputes,Other,True
+16350450,gold2,test,"Other features, terms, or problems",,clear,name change refused,"Other features, terms, or problems",False
+9814841,gold2,dev,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,card opened by fraud; dispute denied,Problem with a purchase shown on your statement,True
+12516819,gold2,test,Problem when making payments,Other,ambiguous,cannot pay sold debt,Problem with a company's investigation into an existing problem,True
+8567223,gold2,dev,Other,Problem with a company's investigation into an existing problem,ambiguous,old accounts kept on report; bureau disputes verified,Problem with a company's investigation into an existing problem,True
+10272378,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud claims bounced between departments,Problem with a purchase shown on your statement,False
+14415895,gold2,test,"Other features, terms, or problems",,clear,balance transfer to wrong account,"Other features, terms, or problems",False
+10056430,gold2,dev,Other,,clear,card declined,Other,False
+14066065,gold2,test,Other,Getting a credit card,ambiguous,hard inquiry on credit limit increase,Other,True
+8878999,gold2,dev,"Other features, terms, or problems",Closing your account,ambiguous,service errors and accounts closed,Closing your account,True
+12625594,gold2,test,"Other features, terms, or problems",,clear,balance transfer check misdirected,Fees or interest,False
+10147855,gold2,dev,Problem with a purchase shown on your statement,,clear,empty package chargeback refused,Problem with a purchase shown on your statement,False
+9086436,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized charges,Problem with a purchase shown on your statement,False
+9655869,gold2,dev,"Other features, terms, or problems",,clear,rewards direct deposit not received,"Other features, terms, or problems",False
+13792350,gold2,test,"Other features, terms, or problems",Fees or interest,ambiguous,payment security add-on charged without consent,Fees or interest,True
+10026629,gold2,dev,Fees or interest,Closing your account,ambiguous,annual fee on closed account,Fees or interest,True
+8848270,gold2,dev,Other,,clear,templated: late reporting,Problem with a company's investigation into an existing problem,False
+10515921,gold2,dev,Problem with a purchase shown on your statement,Closing your account,ambiguous,unauthorized transactions; accounts closed,Problem with a purchase shown on your statement,True
+15347394,gold2,test,Problem with a purchase shown on your statement,,clear,scam double charge,Problem with a purchase shown on your statement,False
+8170771,gold2,dev,Getting a credit card,Other,ambiguous,account opened by identity theft; reported late,Getting a credit card,True
+8679628,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,payment and rate confusion,"Other features, terms, or problems",True
+10024117,gold2,dev,Problem with a purchase shown on your statement,,clear,dispute refund withheld,"Other features, terms, or problems",False
+18312355,gold2,test,Other,Problem with a company's investigation into an existing problem,ambiguous,negative remarks disputed,Other,True
+13911450,gold2,test,Getting a credit card,Other,ambiguous,denial based on past fraudulent accounts,Getting a credit card,True
+10271463,gold2,dev,Fees or interest,Problem when making payments,ambiguous,late fee for mailed payment,Fees or interest,True
+17244336,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized charge,Problem with a purchase shown on your statement,False
+16354480,gold2,test,Problem with a purchase shown on your statement,,clear,recurring unauthorized debits,Problem with a purchase shown on your statement,False
+13227520,gold2,test,Fees or interest,,clear,promised interest waiver not honoured,Fees or interest,False
+8435527,gold2,dev,Other,,clear,late payment remarks,Problem with a company's investigation into an existing problem,False
+11711497,gold2,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest on medical card,Fees or interest,True
+16294316,gold2,test,Closing your account,Problem when making payments,ambiguous,accounts closed for returned payments,Closing your account,True
+13875810,gold2,test,Closing your account,,clear,account closed by credit review,Closing your account,False
+14621556,gold2,test,Problem with a purchase shown on your statement,,clear,lodging refund dispute,Problem with a purchase shown on your statement,False
+17313879,gold2,test,Other,,clear,credit limits decreased,Other,False
+8188593,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized transfers claim denied,"Other features, terms, or problems",False
+10500456,gold2,dev,Problem with a purchase shown on your statement,Closing your account,ambiguous,charges after closing; credit balance transfer,Closing your account,True
+8622640,gold2,dev,Problem with a purchase shown on your statement,,clear,item not received dispute,Problem with a purchase shown on your statement,False
+11060044,gold2,dev,Problem with a purchase shown on your statement,Fees or interest,ambiguous,fraudulent debit charge and overdraft fees,Problem with a purchase shown on your statement,True
+8862097,gold2,dev,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+8777761,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent charge investigation,Problem with a purchase shown on your statement,False
+15259684,gold2,test,Problem with a purchase shown on your statement,Other,ambiguous,charges after card destroyed; harassment,Fees or interest,True
+16359387,gold2,test,Problem with a purchase shown on your statement,,clear,warranty refund dispute refused,Problem with a purchase shown on your statement,False
+11011185,gold2,dev,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+13028540,gold2,test,Problem with a purchase shown on your statement,"Other features, terms, or problems",ambiguous,repeated fraud reports and poor service,Problem with a purchase shown on your statement,True
+9531964,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud claim denied,Problem with a purchase shown on your statement,False
+12746702,gold2,test,Problem when making payments,,clear,external payment account delinked,Problem when making payments,False
+10350441,gold2,dev,Getting a credit card,,clear,application denied for identity verification,"Other features, terms, or problems",False
+8656390,gold2,dev,Other,,clear,remove negative account,Other,False
+10220049,gold2,dev,Problem with a purchase shown on your statement,,clear,medical procedure dispute,Problem with a purchase shown on your statement,False
+12938719,gold2,test,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,fraudulent store card purchases,Problem with a purchase shown on your statement,True
+14014279,gold2,test,Other,Getting a credit card,ambiguous,fraudulent accounts on credit report,Getting a credit card,True
+11871001,gold2,test,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+12340640,gold2,test,Closing your account,,clear,secured card closed; deposit withheld,Closing your account,False
+14774923,gold2,test,Problem when making payments,"Other features, terms, or problems",ambiguous,payments allocated away from balance transfer,Fees or interest,True
+11777157,gold2,test,Closing your account,,clear,account closed after SCRA request,Closing your account,False
+13452731,gold2,test,Closing your account,Problem when making payments,ambiguous,account closed after payment processing complaints,Fees or interest,True
+8413999,gold2,dev,Other,,clear,limit lowered after payment,"Other features, terms, or problems",False
+10000943,gold2,dev,Getting a credit card,Other,ambiguous,fraudulent application and inquiry,Problem with a company's investigation into an existing problem,True
+15860302,gold2,test,Other,Problem when making payments,ambiguous,late payment reported due to company error,Problem with a company's investigation into an existing problem,True
+14599192,gold2,test,"Other features, terms, or problems",Fees or interest,ambiguous,card security add-on benefit mishandled,Other,True
+18047888,gold2,test,Getting a credit card,,clear,secured card never delivered; deposit not refunded,Getting a credit card,False
+10774561,gold2,dev,Closing your account,,clear,accounts closed after document requests,Closing your account,False
+13220568,gold2,test,Problem when making payments,,clear,erroneous autopay deduction,Problem with a purchase shown on your statement,False
+12033952,gold2,test,Problem with a purchase shown on your statement,,clear,dispute resolved for merchant,Problem with a purchase shown on your statement,False
+13928530,gold2,test,"Other features, terms, or problems",,clear,rewards credit removed,"Other features, terms, or problems",False
+11274266,gold2,dev,"Advertising and marketing, including promotional offers",,clear,sign-on bonus not given,"Other features, terms, or problems",False
+16650321,gold2,test,Problem with a purchase shown on your statement,Fees or interest,ambiguous,fraud reimbursement reversed; interest charged,Fees or interest,True
+16256908,gold2,test,Other,,clear,cannot verify identity for fraud alert,"Other features, terms, or problems",False
+11306136,gold2,dev,"Other features, terms, or problems","Advertising and marketing, including promotional offers",ambiguous,shopping portal miles not credited,"Other features, terms, or problems",True
+9293449,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent transactions not cleared,Fees or interest,False
+16527299,gold2,test,"Other features, terms, or problems","Advertising and marketing, including promotional offers",ambiguous,cash back points withheld,"Advertising and marketing, including promotional offers",True
+12248361,gold2,test,Other,,clear,too vague: financial hardship,Other,False
+15720625,gold2,test,Closing your account,Problem when making payments,ambiguous,closed account then billed,Closing your account,True
+11137685,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud claim denied,Problem with a purchase shown on your statement,False
+14532078,gold2,test,Closing your account,,clear,card closed after limit cut,Closing your account,False
+8394809,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized charge dispute partly denied,Problem with a purchase shown on your statement,False
+8988668,gold2,dev,"Other features, terms, or problems",Problem when making payments,ambiguous,cannot log in to new account,"Other features, terms, or problems",True
+8639179,gold2,dev,Other,,clear,debt validation template,Problem with a purchase shown on your statement,False
+8317917,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud liability dispute,Problem with a purchase shown on your statement,False
+12044915,gold2,test,Problem with a purchase shown on your statement,Fees or interest,ambiguous,disputes unresolved and late fee,Problem with a purchase shown on your statement,True
+9121797,gold2,dev,Other,,clear,templated: late reporting,Problem with a company's investigation into an existing problem,False
+10809371,gold2,dev,Problem when making payments,,clear,payments held,Problem when making payments,False
+18356925,gold2,test,Other,Getting a credit card,ambiguous,replacement card opened as new account; reporting,Problem with a company's investigation into an existing problem,True
+10632292,gold2,dev,"Other features, terms, or problems",,clear,rewards credit balance check not mailed,"Other features, terms, or problems",False
+15255109,gold2,test,Other,,clear,templated: late payment entries,Other,False
+11342213,gold2,test,Closing your account,,clear,account closed after due diligence review,Closing your account,False
+10198731,gold2,dev,Problem with a purchase shown on your statement,,clear,merchant charge reinstated,"Other features, terms, or problems",False
+13806049,gold2,test,"Other features, terms, or problems",,clear,mailing address changed by system,"Other features, terms, or problems",False
+8433736,gold2,dev,Other,,clear,too vague,Other,False
+10781485,gold2,dev,Fees or interest,Closing your account,ambiguous,fees keep accruing after payoff and closing,Fees or interest,True
+11066757,gold2,dev,Closing your account,Problem with a purchase shown on your statement,ambiguous,card not closed; recurring charge continued,Closing your account,True
+8784715,gold2,dev,Closing your account,,clear,all accounts closed,Closing your account,False
+9048495,gold2,dev,Fees or interest,Problem when making payments,ambiguous,autopay failed; interest and late fees,Fees or interest,True
+8480413,gold2,dev,Closing your account,,clear,inactive account closure threat,"Other features, terms, or problems",False
+8893869,gold2,dev,"Advertising and marketing, including promotional offers",Problem with a purchase shown on your statement,ambiguous,first-order discount not credited; items not received,Problem with a purchase shown on your statement,True
+13040096,gold2,test,Problem with a purchase shown on your statement,,clear,medical charge dispute; charges continue,"Other features, terms, or problems",False
+8695987,gold2,dev,Other,,clear,templated: late payment remarks,"Advertising and marketing, including promotional offers",False
+16010500,gold2,test,Problem with a purchase shown on your statement,,clear,merchant refund not credited,Problem with a purchase shown on your statement,False
+10824396,gold2,dev,Other,Getting a credit card,ambiguous,unauthorized account and inquiry on report,Other,True
+14799139,gold2,test,Other,Closing your account,ambiguous,wrongly marked deceased; accounts closed,Problem with a company's investigation into an existing problem,True
+15449837,gold2,test,Problem when making payments,Other,ambiguous,payment reporting problems,Problem when making payments,True
+10968583,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized charge dispute,Problem with a purchase shown on your statement,False
+10094653,gold2,dev,Problem with a purchase shown on your statement,,clear,product refund dispute,Problem with a purchase shown on your statement,False
+11030257,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent transactions unresolved,Problem with a purchase shown on your statement,False
+11048792,gold2,dev,Closing your account,,clear,cards closed for missing documents,Closing your account,False
+16095534,gold2,test,Problem with a purchase shown on your statement,,clear,scam charges,Problem with a purchase shown on your statement,False
+9008558,gold2,dev,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+11628523,gold2,test,"Other features, terms, or problems",,clear,prepaid card unclaimed property,Other,False
+10384022,gold2,dev,Fees or interest,,clear,interest after promo; rate reduction refused,Fees or interest,False
+16743135,gold2,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest clause,Problem with a purchase shown on your statement,True
+9367212,gold2,dev,Getting a credit card,"Advertising and marketing, including promotional offers",ambiguous,advertised instant virtual card not issued,"Advertising and marketing, including promotional offers",True
+8605734,gold2,dev,Other,,clear,late payment remark,Other,False
+10086882,gold2,dev,Getting a credit card,Other,ambiguous,accounts opened by late husband,Getting a credit card,True
+15988657,gold2,test,Other,Problem when making payments,ambiguous,late payment reported due to company error,Problem with a company's investigation into an existing problem,True
+9619147,gold2,dev,Problem with a purchase shown on your statement,,clear,undelivered stove dispute,Problem with a purchase shown on your statement,False
+9926582,gold2,dev,Fees or interest,,clear,interest refund refused after payoff,Fees or interest,False
+12020594,gold2,test,"Other features, terms, or problems",Closing your account,ambiguous,privacy notice on cancelled card,Closing your account,True
+8760311,gold2,dev,Other,,clear,missed payment on credit report,Problem with a company's investigation into an existing problem,False
+8859212,gold2,dev,Other,,clear,debt validation and promissory note demand,"Other features, terms, or problems",False
+16154173,gold2,test,Closing your account,,clear,account closed without notice,Closing your account,False
+13004901,gold2,test,Fees or interest,,clear,annual fee increase,Fees or interest,False
+12411415,gold2,test,Problem with a purchase shown on your statement,,clear,fraudulent charges unresolved,Problem with a purchase shown on your statement,False
+15310923,gold2,test,Other,Problem when making payments,ambiguous,late reported after remittance change,Problem when making payments,True
+10466830,gold2,dev,Fees or interest,,clear,interest calculation after late autopay,Fees or interest,False
+17798926,gold2,test,Closing your account,Other,ambiguous,account restricted pending identity documents,Other,True
+13125106,gold2,test,Fees or interest,Problem when making payments,ambiguous,fees and interest after autopay dropped,Fees or interest,True
+9415819,gold2,dev,Closing your account,,clear,card closed without notice,Closing your account,False
+17369705,gold2,test,Fees or interest,Closing your account,ambiguous,fees on closed account,Fees or interest,True
+13026144,gold2,test,Other,,clear,credit limit lowered,Other,False
+15659235,gold2,test,Other,,clear,templated: late payment remarks,Other,False
+9492568,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized charges claim denied,Problem with a purchase shown on your statement,False
+15496060,gold2,test,Getting a credit card,Fees or interest,ambiguous,cards never received; annual fees charged,Getting a credit card,True
+10658474,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,disputes denied; identity theft claims,Problem with a purchase shown on your statement,True
+8926404,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud filed as cancellation dispute,Problem with a purchase shown on your statement,False
+13654351,gold2,test,Other,,clear,debt validation template,Other,False
+10267524,gold2,dev,Fees or interest,,clear,high interest and late fees,Fees or interest,False
+10950040,gold2,dev,Problem with a purchase shown on your statement,,clear,undelivered purchase claim refused,Problem with a purchase shown on your statement,False
+9942303,gold2,dev,Other,Getting a credit card,ambiguous,identity-theft tradeline block,Other,True
+13228747,gold2,test,Other,,clear,charge-off not shown as paid,Other,False
+12960655,gold2,test,Problem when making payments,,clear,payment not posting; credit unavailable,Problem when making payments,False
+17128938,gold2,test,Other,,clear,templated: late payment entries,Other,False
+11731348,gold2,test,Other,Problem with a company's investigation into an existing problem,ambiguous,false negative reporting; improper investigation,Other,True
+8787463,gold2,dev,Problem when making payments,Problem with a purchase shown on your statement,ambiguous,return not credited; autopay continued,Problem with a purchase shown on your statement,True
+17149021,gold2,test,Other,,clear,templated: late payment entries,Other,False
+11970076,gold2,test,Problem when making payments,Fees or interest,ambiguous,installment double billed,Fees or interest,True
+8112674,gold2,dev,Getting a credit card,,clear,application denial reasons,Getting a credit card,False
+15563818,gold2,test,Problem with a purchase shown on your statement,,clear,defective TV return dispute denied,Problem with a purchase shown on your statement,False
+8669470,gold2,dev,Getting a credit card,,clear,card created without consent,Getting a credit card,False
+8424710,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,service charge put on old card; delinquency,Problem when making payments,True
+8314518,gold2,dev,Problem with a purchase shown on your statement,,clear,cancelled flight dispute rejected,Problem with a purchase shown on your statement,False
+14612035,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized online purchases,Problem with a purchase shown on your statement,False
+8623409,gold2,dev,"Advertising and marketing, including promotional offers",,clear,sign-up bonus refused,"Advertising and marketing, including promotional offers",False
+15778736,gold2,test,Problem with a purchase shown on your statement,,clear,item never received dispute,Problem with a purchase shown on your statement,False
+15373228,gold2,test,Problem when making payments,Fees or interest,ambiguous,failed payments shown as posted; interest,Problem with a purchase shown on your statement,True
+15371290,gold2,test,Problem when making payments,Fees or interest,ambiguous,failed autopay shown as posted; interest,"Other features, terms, or problems",True
+14194901,gold2,test,Fees or interest,,clear,penalty APR duration,Fees or interest,False
+8523501,gold2,dev,Problem when making payments,"Other features, terms, or problems",ambiguous,payments applied incorrectly; poor service,Problem when making payments,True
+14361008,gold2,test,Problem with a purchase shown on your statement,,clear,flooring deposit dispute,Problem with a purchase shown on your statement,False
+10222269,gold2,dev,Problem with a purchase shown on your statement,,clear,dispute closed,Problem with a purchase shown on your statement,False
+14784700,gold2,test,Other,Getting a credit card,ambiguous,low initial credit limit,"Advertising and marketing, including promotional offers",True
+17445833,gold2,test,Fees or interest,"Advertising and marketing, including promotional offers",ambiguous,deferred interest not disclosed,Fees or interest,True
+14667669,gold2,test,Fees or interest,Problem when making payments,ambiguous,late fee from payment cutoff time,Problem when making payments,True
+9946903,gold2,dev,Closing your account,"Other features, terms, or problems",ambiguous,overpayment refund after closing not sent,"Other features, terms, or problems",True
+8284576,gold2,dev,Getting a credit card,,clear,account created without consent,Getting a credit card,False
+8086771,gold2,dev,Getting a credit card,"Advertising and marketing, including promotional offers",ambiguous,misleading pre-approval,"Advertising and marketing, including promotional offers",True
+12966333,gold2,test,"Other features, terms, or problems",,clear,rewards travel booking error,"Other features, terms, or problems",False
+8380559,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,fraud charges and interest still reported,Problem with a purchase shown on your statement,True
+14978716,gold2,test,Problem with a purchase shown on your statement,Fees or interest,ambiguous,unexplained charges and fees,Other,True
+10155592,gold2,dev,Problem with a purchase shown on your statement,,clear,unauthorized merchant charge dispute denied,Problem with a purchase shown on your statement,False
+8395574,gold2,dev,Other,,clear,late payment remarks,Problem with a company's investigation into an existing problem,False
+16772376,gold2,test,Getting a credit card,Other,ambiguous,misleading emergency financing; remove account,"Other features, terms, or problems",True
+17899327,gold2,test,Other,Getting a credit card,ambiguous,account disputed as not opened by consumer,Other,True
+8926028,gold2,dev,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+10980188,gold2,dev,Fees or interest,Getting a credit card,ambiguous,undisclosed annual fees on new cards,Fees or interest,True
+15171819,gold2,test,Other,Getting a credit card,ambiguous,card declined; replacement never received,Other,True
+13985779,gold2,test,Other,,clear,late payment notations disputed,Problem when making payments,False
+12050145,gold2,test,Problem with a purchase shown on your statement,,clear,foreign charge dispute reinstated,Problem with a purchase shown on your statement,False
+8400689,gold2,dev,Problem with a company's investigation into an existing problem,Other,ambiguous,bureau ignored dispute of late payments,Problem with a purchase shown on your statement,True
+11468500,gold2,test,Fees or interest,Problem when making payments,ambiguous,trailing interest and slow payment posting,Fees or interest,True
+10984003,gold2,dev,Problem with a purchase shown on your statement,,clear,damaged incomplete order dispute,Problem with a purchase shown on your statement,False
+15814153,gold2,test,Closing your account,,clear,account closed after lockout,Closing your account,False
+13139541,gold2,test,Fees or interest,Problem when making payments,ambiguous,late fee for weekend payment,Fees or interest,True
+11284484,gold2,dev,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,BNPL purchases by identity thief,Problem with a company's investigation into an existing problem,True
+11727228,gold2,test,Problem with a purchase shown on your statement,,clear,fraud dispute closed against consumer,Problem with a purchase shown on your statement,False
+8879815,gold2,dev,"Other features, terms, or problems",Fees or interest,ambiguous,installment plan payoff rules,"Other features, terms, or problems",True
+9159827,gold2,dev,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,promotional gift card expired,"Other features, terms, or problems",True
+8623778,gold2,dev,Problem with a purchase shown on your statement,"Other features, terms, or problems",ambiguous,unauthorized charge; address not updated,Problem with a purchase shown on your statement,True
+15025752,gold2,test,Problem with a purchase shown on your statement,,clear,partial delivery dispute mishandled,Problem with a purchase shown on your statement,False
+13000760,gold2,test,Other,,clear,unauthorized authorized-user tradeline,Getting a credit card,False
+12383640,gold2,test,Other,,clear,forgiven late payments still reported,Problem with a company's investigation into an existing problem,False
+10205335,gold2,dev,Problem when making payments,Other,ambiguous,locked out; cannot make payments,Other,True
+9813152,gold2,dev,Closing your account,,clear,account closed without warning,Closing your account,False
+11457978,gold2,test,Other,,clear,wrong litigation record cited,Problem with a company's investigation into an existing problem,False
+16158596,gold2,test,Other,,clear,credit line reduced,"Other features, terms, or problems",False
+13372245,gold2,test,Fees or interest,,clear,foreign transaction fee,Fees or interest,False
+8937740,gold2,dev,Getting a credit card,,clear,unrequested card mailed,Closing your account,False
+8616597,gold2,dev,"Other features, terms, or problems",Problem with a purchase shown on your statement,ambiguous,rewards travel seat upgrade refund,"Advertising and marketing, including promotional offers",True
+8278691,gold2,dev,Problem when making payments,,clear,mailed checks not posted,Problem when making payments,False
+8847106,gold2,dev,Problem when making payments,Problem with a purchase shown on your statement,ambiguous,payment misapplied; extra charge added,Problem with a purchase shown on your statement,True
+11122946,gold2,dev,Problem with a purchase shown on your statement,,clear,returned item refund dispute,Problem with a purchase shown on your statement,False
+8528133,gold2,dev,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+12271725,gold2,test,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+8922558,gold2,dev,Other,,clear,late payment remark,Other,False
+8805683,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,high interest; paperless billing; website errors,Problem when making payments,True
+10310099,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent charges remain on bill,Problem with a purchase shown on your statement,False
+17322353,gold2,test,Other,Getting a credit card,ambiguous,unauthorized hard inquiries,Getting a credit card,True
+8295864,gold2,dev,Closing your account,Other,ambiguous,account closed for utilization; limits cut,Closing your account,True
+10631347,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud on lost phone wallet denied,Problem with a purchase shown on your statement,False
+8680620,gold2,dev,Other,,clear,templated: late payment remarks,Other,False
+11837725,gold2,test,Fees or interest,,clear,residual interest charged,Fees or interest,False
+13085207,gold2,test,Problem with a purchase shown on your statement,,clear,service not provided refund dispute,Problem with a purchase shown on your statement,False
+12266701,gold2,test,Problem with a purchase shown on your statement,,clear,fraud claim partly rejected,Problem with a purchase shown on your statement,False
+16016631,gold2,test,Closing your account,Other,ambiguous,account closure request and lawsuit,Problem when making payments,True
+13783215,gold2,test,Closing your account,Problem when making payments,ambiguous,accounts closed after returned payments,Closing your account,True
+8735981,gold2,dev,"Other features, terms, or problems",Problem with a purchase shown on your statement,ambiguous,wallet defaults charges to issuer card,Problem when making payments,True
+9115140,gold2,dev,Fees or interest,Problem when making payments,ambiguous,switched to paperless; late fees and interest,Fees or interest,True
+12585791,gold2,test,Problem with a purchase shown on your statement,,clear,phone scam charges,Problem with a purchase shown on your statement,False
+9285668,gold2,dev,Problem with a purchase shown on your statement,,clear,investment scam charge dispute,Problem with a purchase shown on your statement,False
+16987174,gold2,test,Closing your account,Problem when making payments,ambiguous,payment help enrollment closed account,Closing your account,True
+16644437,gold2,test,Other,,clear,1099-C request for charged-off debt,Closing your account,False
+11066300,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent terminal charge,Problem with a purchase shown on your statement,False
+10221826,gold2,dev,Problem with a purchase shown on your statement,,clear,stolen card charges dispute denied,Problem with a purchase shown on your statement,False
+16617663,gold2,test,Problem with a purchase shown on your statement,,clear,unauthorized recurring game charges,Problem with a purchase shown on your statement,False
+8333799,gold2,dev,Other,,clear,gift card declined,Other,False
+16213159,gold2,test,"Other features, terms, or problems",Closing your account,ambiguous,address update demands birth certificate,Closing your account,True
+8710740,gold2,dev,Closing your account,"Advertising and marketing, including promotional offers",ambiguous,account closed over cashier check; discounts lost,Closing your account,True
+11776218,gold2,test,Other,Getting a credit card,ambiguous,breach accounts on report,Getting a credit card,True
+18158143,gold2,test,Problem when making payments,Fees or interest,ambiguous,switched to e-statements; late fees,Problem when making payments,True
+10985109,gold2,dev,"Other features, terms, or problems",,clear,online access and rewards display problems,"Other features, terms, or problems",False
+8869771,gold2,dev,Closing your account,,clear,closed account shows balance,Getting a credit card,False
+9196374,gold2,dev,Other,Fees or interest,ambiguous,identity-theft late fees on report,Other,True
+14969848,gold2,test,"Other features, terms, or problems",Other,ambiguous,points lost after debt program closure,"Other features, terms, or problems",True
+11031332,gold2,dev,Other,,clear,templated: late payment remarks,Problem with a company's investigation into an existing problem,False
+10712010,gold2,dev,"Advertising and marketing, including promotional offers",,clear,promotion bonus not credited,"Advertising and marketing, including promotional offers",False
+12960878,gold2,test,Problem with a purchase shown on your statement,,clear,merchant dispute resolved for merchant,Problem with a purchase shown on your statement,False
+9202945,gold2,dev,Getting a credit card,,clear,fraudulent application cancelled,Getting a credit card,False
+8634814,gold2,dev,Closing your account,,clear,closed card billed again,Fees or interest,False
+8708125,gold2,dev,Problem with a purchase shown on your statement,,clear,defective products dispute,Problem with a purchase shown on your statement,False
+16736681,gold2,test,Other,,clear,credit limits reduced,Other,False
+11095373,gold2,dev,Other,Closing your account,ambiguous,card blocked for fraud review,Other,True
+13278731,gold2,test,Problem with a purchase shown on your statement,,clear,damaged delivery dispute dismissed,Problem with a purchase shown on your statement,False
+8790906,gold2,dev,"Other features, terms, or problems",Problem with a purchase shown on your statement,ambiguous,recurring charges allowed above credit limit,Problem with a purchase shown on your statement,True
+13020877,gold2,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,refused card activated; charges billed,Getting a credit card,True
+15402626,gold2,test,Fees or interest,,clear,trailing interest charged,Fees or interest,False
+8507291,gold2,dev,Problem with a purchase shown on your statement,Other,ambiguous,store purchase price complaint,"Other features, terms, or problems",True
+10295210,gold2,dev,Problem with a purchase shown on your statement,,clear,fraud dispute pending for months,Problem with a purchase shown on your statement,False
+8111851,gold2,dev,Problem with a purchase shown on your statement,,clear,debit fraud claim denied,Problem with a purchase shown on your statement,False
+14785483,gold2,test,Problem with a purchase shown on your statement,,clear,scam merchant dispute denied,Problem with a purchase shown on your statement,False
+16994565,gold2,test,Closing your account,"Other features, terms, or problems",ambiguous,accounts closed and points removed,Closing your account,True
+11538100,gold2,test,Problem with a purchase shown on your statement,,clear,deposit dispute past time limit,Problem with a purchase shown on your statement,False
+15816583,gold2,test,"Other features, terms, or problems",,clear,expired gift cards,Getting a credit card,False
+10183711,gold2,dev,Other,,clear,collection letters,Problem when making payments,False
+15304689,gold2,test,Other,Problem when making payments,ambiguous,late payment reported due to company error,Problem with a company's investigation into an existing problem,True
+12209541,gold2,test,Problem with a purchase shown on your statement,,clear,approved fraudulent purchases,Problem with a purchase shown on your statement,False
+16388084,gold2,test,Closing your account,Other,ambiguous,limit cut then account closed,Problem with a company's investigation into an existing problem,True
+8724994,gold2,dev,Other,,clear,late payment remark,Other,False
+9144454,gold2,dev,"Other features, terms, or problems",Closing your account,ambiguous,travel credit expired early; cannot transfer miles before closing,"Other features, terms, or problems",True
+9179721,gold2,dev,Problem when making payments,Fees or interest,ambiguous,online payment requires e-statements or fee; late reported,Problem when making payments,True
+14845130,gold2,test,Other,,clear,charged-off tradeline re-aging,Fees or interest,False
+10694888,gold2,dev,Problem with a purchase shown on your statement,,clear,overcharge dispute unresolved,Problem with a purchase shown on your statement,False
+15622470,gold2,test,Other,Problem when making payments,ambiguous,late payment reported due to company error,Problem with a company's investigation into an existing problem,True
+11882449,gold2,test,Other,Getting a credit card,ambiguous,breach accounts removal,Getting a credit card,True
+12570514,gold2,test,Closing your account,,clear,card cancelled after disputes,"Other features, terms, or problems",False
+9447372,gold2,dev,Other,,clear,charged-off accounts and inquiries on report,Problem with a purchase shown on your statement,False
+13114376,gold2,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,card never received but used by someone else,Problem with a purchase shown on your statement,True
+8679218,gold2,dev,Problem when making payments,Fees or interest,ambiguous,autopay stop blamed on consumer; late fees,Problem when making payments,True
+9366794,gold2,dev,Other,,clear,too vague: fraudulent debts on report,Other,False
+8408550,gold2,dev,Problem with a purchase shown on your statement,,clear,undelivered engine chargeback refused,Problem with a purchase shown on your statement,False
+9554112,gold2,dev,Problem with a purchase shown on your statement,,clear,fraudulent chip transactions reinstated,Problem with a purchase shown on your statement,False
+11232662,gold2,dev,Other,,clear,1099-C and charge-off reporting,"Other features, terms, or problems",False
+15124824,gold2,test,Closing your account,Other,ambiguous,closed unused card still reported,Other,True
+9723356,gold2,dev,Problem with a purchase shown on your statement,,clear,hotel charge dispute refused,Problem with a purchase shown on your statement,False
+17753457,gold2,test,Problem with a purchase shown on your statement,,clear,fraud claim denied,Problem with a purchase shown on your statement,False
+8983914,gold2,dev,Problem with a purchase shown on your statement,,clear,damaged sofa dispute denied,Problem with a purchase shown on your statement,False
+9289103,gold2,dev,Fees or interest,,clear,late and overdraft fees during hardship,Fees or interest,False
+10433762,gold2,dev,Getting a credit card,,clear,unrequested card in maiden name,Getting a credit card,False
+14278621,gold2,test,Fees or interest,Closing your account,ambiguous,annual fee refund after closing refused,Fees or interest,True
+15462436,gold2,test,Problem when making payments,Fees or interest,ambiguous,payment held; interest charged,Fees or interest,True
+15794922,gold2,test,Closing your account,Getting a credit card,ambiguous,new card closed over identity-theft history,Closing your account,True
+9255271,gold2,dev,Problem when making payments,,clear,scheduled payment not processed,Problem when making payments,False
+9428320,gold2,dev,Closing your account,Other,ambiguous,closed account removal from report,Other,True
+18060474,gold2,test,"Other features, terms, or problems",,clear,trip insurance claim denied,"Other features, terms, or problems",False
+11911369,gold2,test,Other,,clear,too vague: follow-up about balance,Problem with a purchase shown on your statement,False
+15525603,gold2,test,Problem with a company's investigation into an existing problem,Other,ambiguous,fraudulent accounts still reported after disputes,Getting a credit card,True
+16627522,gold2,test,Closing your account,,clear,accounts closed without request,Closing your account,False
+15992944,gold2,test,Problem with a purchase shown on your statement,,clear,merchant complains about chargeback,Problem with a purchase shown on your statement,False
+12489198,gold2,test,Problem with a purchase shown on your statement,"Other features, terms, or problems",ambiguous,refund credited to old card used for dispute,"Other features, terms, or problems",True
+10588718,gold2,dev,Problem when making payments,"Other features, terms, or problems",ambiguous,payment allocation for balance transfer,Problem when making payments,True
+14620959,gold2,test,"Other features, terms, or problems",,clear,credit balance refund method,"Other features, terms, or problems",False
+8654579,gold2,dev,Fees or interest,"Other features, terms, or problems",ambiguous,interest above Military Lending Act cap,Fees or interest,True
+12203854,gold2,test,Fees or interest,Problem when making payments,ambiguous,returned payment fee,Fees or interest,True
+13614357,gold2,test,Other,,clear,unauthorized hard inquiries,Other,False
+12007297,gold2,test,Problem when making payments,Fees or interest,ambiguous,payment not posted during outage; interest,Problem when making payments,True
+10345874,gold2,dev,Closing your account,,clear,account closed without notice,Closing your account,False
+8400091,gold2,dev,Problem with a purchase shown on your statement,,clear,return not credited dispute,Problem with a purchase shown on your statement,False
+18894256,natural,test,"Advertising and marketing, including promotional offers","Other features, terms, or problems",ambiguous,3 copies filed under 2 categories,"Other features, terms, or problems",True
+8107244,natural,test,Other,"Other features, terms, or problems",ambiguous,2 copies filed under 2 categories,Other,True
+12911787,natural,test,Closing your account,Other,ambiguous,3 copies filed under 2 categories,Closing your account,True
+16071523,natural,test,Problem when making payments,Other,ambiguous,2 copies filed under 2 categories,Problem when making payments,True
+9648970,natural,test,Other,Getting a credit card,ambiguous,2 copies filed under 2 categories,Other,True
+8739992,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+7098483,natural,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+5587007,natural,test,Problem when making payments,Getting a credit card,ambiguous,2 copies filed under 2 categories,Problem when making payments,True
+7580652,natural,test,"Other features, terms, or problems","Advertising and marketing, including promotional offers",ambiguous,2 copies filed under 2 categories,"Other features, terms, or problems",True
+16403865,natural,test,Other,Getting a credit card,ambiguous,2 copies filed under 2 categories,Other,True
+8616132,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,14 copies filed under 2 categories,Other,True
+8731495,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,14 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8842283,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,7 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8937191,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,3 copies filed under 2 categories,Other,True
+8642244,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,14 copies filed under 2 categories,Other,True
+8686670,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,7 copies filed under 2 categories,Other,True
+8598818,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,18 copies filed under 2 categories,Other,True
+9195063,natural,test,Other,Getting a credit card,ambiguous,2 copies filed under 2 categories,Other,True
+8745420,natural,test,"Advertising and marketing, including promotional offers",Other,ambiguous,3 copies filed under 2 categories,Other,True
+9131947,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,4 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8840172,natural,test,Other,Problem with a purchase shown on your statement,ambiguous,4 copies filed under 3 categories,Problem with a purchase shown on your statement,True
+4684798,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,3 copies filed under 2 categories,Other,True
+15967942,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+19054028,natural,test,Problem when making payments,Other,ambiguous,2 copies filed under 2 categories,Problem when making payments,True
+8815221,natural,test,Problem with a company's investigation into an existing problem,"Advertising and marketing, including promotional offers",ambiguous,3 copies filed under 2 categories,"Advertising and marketing, including promotional offers",True
+8574571,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,10 copies filed under 2 categories,Other,True
+20168817,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,3 copies filed under 2 categories,Other,True
+10628836,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,2 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+10697299,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+23100608,natural,test,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,2 copies filed under 2 categories,Problem with a purchase shown on your statement,True
+6689218,natural,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+11557156,natural,test,Fees or interest,Problem with a company's investigation into an existing problem,ambiguous,8 copies filed under 3 categories,Fees or interest,True
+16764856,natural,test,Other,Getting a credit card,ambiguous,5 copies filed under 3 categories,Getting a credit card,True
+11410538,natural,test,Other,Problem with a purchase shown on your statement,ambiguous,2 copies filed under 2 categories,Other,True
+11230307,natural,test,Other,"Other features, terms, or problems",ambiguous,2 copies filed under 2 categories,Other,True
+3347144,natural,test,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,5 copies filed under 2 categories,Problem with a purchase shown on your statement,True
+9883888,natural,test,Other,Getting a credit card,ambiguous,55 copies filed under 2 categories,Getting a credit card,True
+7677797,natural,test,Other,"Other features, terms, or problems",ambiguous,10 copies filed under 2 categories,"Other features, terms, or problems",True
+7689546,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,4 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+7719524,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,5 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+11167452,natural,test,Other,Getting a credit card,ambiguous,2 copies filed under 2 categories,Other,True
+10473263,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,2 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8421844,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,20 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+5868441,natural,test,Other,Getting a credit card,ambiguous,2 copies filed under 2 categories,Other,True
+7529662,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,6 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+4284103,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+4582358,natural,test,"Other features, terms, or problems",Problem with a company's investigation into an existing problem,ambiguous,4 copies filed under 2 categories,"Other features, terms, or problems",True
+2878940,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+8630673,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,19 copies filed under 2 categories,Other,True
+7756939,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,8 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+11079868,natural,test,Getting a credit card,Other,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+12053815,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,98 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8770995,natural,test,Getting a credit card,Closing your account,ambiguous,2 copies filed under 2 categories,Closing your account,True
+9804891,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+8689928,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,62 copies filed under 2 categories,Other,True
+8555708,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,59 copies filed under 2 categories,Other,True
+9766283,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,4 copies filed under 2 categories,Other,True
+7798933,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,2 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8472372,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,19 copies filed under 2 categories,Other,True
+7671611,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,18 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+7896616,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,13 copies filed under 2 categories,Other,True
+8811969,natural,test,Other,Getting a credit card,ambiguous,3 copies filed under 2 categories,Other,True
+7820446,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,5 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+10213995,natural,test,Getting a credit card,Other,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+16571784,natural,test,Closing your account,Other,ambiguous,5 copies filed under 2 categories,Closing your account,True
+10539789,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+5924576,natural,test,Closing your account,Getting a credit card,ambiguous,8 copies filed under 4 categories,Closing your account,True
+8144823,natural,test,"Other features, terms, or problems",Other,ambiguous,3 copies filed under 3 categories,"Other features, terms, or problems",True
+11475634,natural,test,Problem when making payments,Other,ambiguous,2 copies filed under 2 categories,Problem when making payments,True
+8546537,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,43 copies filed under 2 categories,Other,True
+8503461,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,16 copies filed under 2 categories,Other,True
+8555351,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,25 copies filed under 2 categories,Other,True
+8517969,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,18 copies filed under 2 categories,Other,True
+7672315,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,18 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8634204,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,7 copies filed under 2 categories,Other,True
+18795131,natural,test,Closing your account,Other,ambiguous,2 copies filed under 2 categories,Closing your account,True
+9780289,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,5 copies filed under 2 categories,Other,True
+10380759,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Other,True
+7923277,natural,test,Other,Getting a credit card,ambiguous,2 copies filed under 2 categories,Other,True
+10127811,natural,test,Other,Closing your account,ambiguous,2 copies filed under 2 categories,Other,True
+7021308,natural,test,Getting a credit card,Other,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+8507978,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,16 copies filed under 2 categories,Other,True
+6796999,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,2 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+13360508,natural,test,Getting a credit card,Other,ambiguous,6 copies filed under 2 categories,Other,True
+10947179,natural,test,Closing your account,Other,ambiguous,2 copies filed under 2 categories,Closing your account,True
+12485514,natural,test,"Other features, terms, or problems",Other,ambiguous,3 copies filed under 2 categories,"Other features, terms, or problems",True
+10277291,natural,test,Problem with a purchase shown on your statement,Problem with a company's investigation into an existing problem,ambiguous,2 copies filed under 2 categories,Problem with a purchase shown on your statement,True
+9649249,natural,test,"Other features, terms, or problems",Problem with a purchase shown on your statement,ambiguous,2 copies filed under 2 categories,"Other features, terms, or problems",True
+3849142,natural,test,Problem when making payments,Other,ambiguous,3 copies filed under 2 categories,Problem when making payments,True
+8542633,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,48 copies filed under 2 categories,Other,True
+8420279,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,4 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+8585647,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,40 copies filed under 2 categories,Other,True
+11857804,natural,test,Other,"Other features, terms, or problems",ambiguous,3 copies filed under 2 categories,"Other features, terms, or problems",True
+4078867,natural,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+9468566,natural,test,Getting a credit card,Other,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+9486568,natural,test,Getting a credit card,Other,ambiguous,3 copies filed under 2 categories,Getting a credit card,True
+10013618,natural,test,Getting a credit card,Other,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+8905814,natural,test,Other,Getting a credit card,ambiguous,2 copies filed under 2 categories,Other,True
+8012842,natural,test,Getting a credit card,Problem with a purchase shown on your statement,ambiguous,2 copies filed under 2 categories,Getting a credit card,True
+8180338,natural,test,Other,Problem with a purchase shown on your statement,ambiguous,2 copies filed under 2 categories,Other,True
+7509037,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,2 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+18460128,natural,test,Closing your account,Problem with a purchase shown on your statement,ambiguous,3 copies filed under 2 categories,Problem with a purchase shown on your statement,True
+8855181,natural,test,Other,Problem with a company's investigation into an existing problem,ambiguous,4 copies filed under 2 categories,Other,True
+8087371,natural,test,Problem with a purchase shown on your statement,Getting a credit card,ambiguous,2 copies filed under 2 categories,Problem with a purchase shown on your statement,True
+10979241,natural,test,Problem with a company's investigation into an existing problem,Other,ambiguous,3 copies filed under 2 categories,Problem with a company's investigation into an existing problem,True
+7769475,natural,test,Other,Getting a credit card,ambiguous,4 copies filed under 2 categories,Other,True

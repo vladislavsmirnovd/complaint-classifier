@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit card complaint classifier</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
+    --text-primary: #191919; --text-secondary: #666666;
+    --series-1: #257de0; --series-1-soft: #9cc4f1; --bar-rest: #d4d4d0;
+    --good: #0f7b2a; --good-bg: #e7f4ea; --warn: #8a5a00; --warn-bg: #fdf1d8;
+    --bad: #b3261e; --accent: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #121212; --surface-1: #1c1c1c; --border: #333;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --series-1: #338ced; --series-1-soft: #2a5a8f; --bar-rest: #3a3a3a;
+      --good: #5fd07a; --good-bg: #183a22; --warn: #f2c25a; --warn-bg: #3a2e12; --bad: #f28b82;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--surface-0); color: var(--text-primary); }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  .sub { color: var(--text-secondary); margin: 0 0 22px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+          padding: 20px; margin-bottom: 20px; }
+  textarea { width: 100%; min-height: 150px; padding: 10px; font: inherit; border-radius: 8px;
+             border: 1px solid var(--border); background: var(--surface-0); color: inherit; resize: vertical; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  button, .filebtn { font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+           border: 1px solid var(--border); background: var(--surface-1); color: inherit; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .muted { color: var(--text-secondary); font-size: 13px; }
+  .verdict { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px;
+             border-radius: 999px; font-weight: 600; font-size: 14px; }
+  .verdict.clear { background: var(--good-bg); color: var(--good); }
+  .verdict.amb { background: var(--warn-bg); color: var(--warn); }
+  .issues { margin: 12px 0 4px; font-size: 16px; }
+  .issues b { font-weight: 600; }
+  .bars { margin-top: 14px; display: grid; grid-template-columns: minmax(180px, 330px) 1fr 52px;
+          gap: 6px 10px; align-items: center; font-size: 13px; }
+  .track { height: 14px; background: transparent; position: relative; }
+  .fill { height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  .expected { margin-top: 12px; font-size: 14px; }
+  .ok { color: var(--good); font-weight: 600; } .no { color: var(--bad); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .stat .n { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 12px; color: var(--text-secondary); }
+  progress { width: 260px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.t { max-width: 360px; color: var(--text-secondary); }
+  .tablewrap { max-height: 520px; overflow: auto; }
+  code { background: var(--surface-0); padding: 1px 5px; border-radius: 4px; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Credit card complaint classifier</h1>
+  <p class="sub">Routes a complaint to one of 9 CFPB issue categories, and flags it as
+    <b>ambiguous</b> (two categories) when the second-best category is almost as likely as the best.
+    <span id="info" class="muted"></span></p>
+
+  <section class="card">
+    <h2>1. Try one complaint</h2>
+    <textarea id="text" placeholder="Paste a complaint narrative here…"></textarea>
+    <div class="row">
+      <button class="primary" id="go">Classify</button>
+      <button id="rand">Random labelled example</button>
+      <span class="muted" id="status1"></span>
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Check the model on a file</h2>
+    <p class="muted" style="margin-top:0">CSV with a <code>text</code> column (or <code>narrative</code>).
+      Optional <code>label</code> = the right category, and <code>label2</code> = a second acceptable
+      category for ambiguous complaints (empty for clear ones). With labels, the page computes the scores.</p>
+    <div class="row">
+      <label class="filebtn" for="file">Upload CSV…</label><input type="file" id="file" accept=".csv,text/csv">
+      <button id="demo">Use built-in demo set (120 relabelled test complaints)</button>
+      <progress id="prog" value="0" max="1" hidden></progress>
+      <span class="muted" id="status2"></span>
+    </div>
+    <div id="batch"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let demoRows = null;
+
+// ---------- CSV (quotes, escaped quotes and newlines inside quotes) ----------
+function parseCSV(src) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (q) {
+      if (c === '"') { if (src[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && src[i + 1] === "\n") i++;
+      row.push(f); rows.push(row); row = []; f = "";
+    } else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(x => x.trim() !== "")).map(r => Object.fromEntries(head.map((h, j) => [h, r[j] ?? ""])));
+}
+const toCSV = rows => {
+  const keys = Object.keys(rows[0]);
+  const esc = v => { v = String(v ?? ""); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return [keys.join(","), ...rows.map(r => keys.map(k => esc(r[k])).join(","))].join("\n");
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const pct = x => (100 * x).toFixed(1) + "%";
+
+async function api(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error((await r.text()).slice(0, 300));
+  return r.json();
+}
+
+// ---------- single complaint ----------
+function verdictHTML(res) {
+  return res.ambiguous
+    ? `<span class="verdict amb">⚠︎ Ambiguous: two categories</span>`
+    : `<span class="verdict clear">✓ Clear: one category</span>`;
+}
+function renderOne(res, expected) {
+  const probs = Object.entries(res.probabilities).sort((a, b) => b[1] - a[1]);
+  const max = probs[0][1];
+  const bars = probs.map(([l, p], i) => {
+    const color = i === 0 ? "var(--series-1)" : (i === 1 && res.ambiguous ? "var(--series-1-soft)" : "var(--bar-rest)");
+    return `<div title="${esc(l)}: ${pct(p)}">${esc(l)}</div>
+            <div class="track" title="${esc(l)}: ${pct(p)}"><div class="fill" style="width:${(100 * p / max).toFixed(1)}%;background:${color}"></div></div>
+            <div class="val">${pct(p)}</div>`;
+  }).join("");
+  let exp = "";
+  if (expected && expected.label) {
+    const truth = [expected.label, expected.label2].filter(Boolean);
+    const hit = res.issues.some(x => truth.includes(x));
+    exp = `<div class="expected">Relabelled answer: <b>${esc(truth.join("  +  "))}</b>
+           ${truth.length > 1 ? "(ambiguous)" : "(clear)"} —
+           ${res.issues[0] === expected.label ? '<span class="ok">top category matches</span>'
+             : hit ? '<span class="ok">an acceptable category is in the prediction</span>' : '<span class="no">miss</span>'}</div>`;
+  }
+  $("result").innerHTML = `<div style="margin-top:16px">${verdictHTML(res)}</div>
+    <div class="issues">${res.issues.map((x, i) => (i ? "or " : "") + "<b>" + esc(x) + "</b>").join("<br>")}</div>
+    <div class="muted">p(second) / p(first) = ${res.second_to_first_ratio.toFixed(2)}
+      (ambiguous when ≥ ${window.TAU?.toFixed(2) ?? "τ"}) · model ${esc(res.model_version)}</div>
+    <div class="bars">${bars}</div>${exp}`;
+}
+async function classifyOne(expected) {
+  const text = $("text").value.trim();
+  if (!text) { $("status1").textContent = "Paste a complaint first."; return; }
+  $("go").disabled = true; $("status1").textContent = "Classifying…";
+  try { renderOne(await api("/classify", {text: text.slice(0, 5000)}), expected); $("status1").textContent = ""; }
+  catch (e) { $("status1").textContent = "Error: " + e.message; }
+  $("go").disabled = false;
+}
+async function loadDemo() {
+  if (!demoRows) demoRows = parseCSV(await (await fetch("/examples/demo.csv")).text());
+  return demoRows;
+}
+let current = null;
+$("go").onclick = () => classifyOne(current && $("text").value === current.text ? current : null);
+$("rand").onclick = async () => {
+  const rows = await loadDemo();
+  current = rows[Math.floor(Math.random() * rows.length)];
+  $("text").value = current.text;
+  classifyOne(current);
+};
+
+// ---------- file check ----------
+async function runBatch(rows, name) {
+  const textKey = ["text", "narrative", "complaint"].find(k => k in rows[0]);
+  if (!textKey) { $("status2").textContent = "No 'text' column found."; return; }
+  const prog = $("prog"); prog.hidden = false; prog.max = rows.length; prog.value = 0;
+  $("status2").textContent = `Classifying ${rows.length} complaints from ${name}…`;
+  const out = [];
+  try {
+    for (let i = 0; i < rows.length; i += 100) {
+      const chunk = rows.slice(i, i + 100).map(r => (r[textKey] || " ").slice(0, 5000));
+      const res = await api("/classify/batch", {texts: chunk});
+      res.results.forEach((r, j) => out.push({row: rows[i + j], res: r}));
+      prog.value = out.length;
+    }
+  } catch (e) { $("status2").textContent = "Error: " + e.message; return; }
+  prog.hidden = true; $("status2").textContent = `Done: ${out.length} complaints.`;
+  renderBatch(out, textKey);
+}
+function renderBatch(out, textKey) {
+  const labelled = out.filter(o => o.row.label);
+  const hasL2 = out.length && "label2" in out[0].row;
+  const n = out.length, flagged = out.filter(o => o.res.ambiguous).length;
+  const stats = [[n, "complaints"], [pct(flagged / n), "flagged ambiguous (2 categories)"]];
+  if (labelled.length) {
+    const top = labelled.filter(o => o.res.issue === o.row.label).length / labelled.length;
+    const cover = labelled.filter(o => o.res.issues.some(x => x === o.row.label || x === o.row.label2)).length / labelled.length;
+    stats.push([pct(top), "top category = label"], [pct(cover), "prediction contains an acceptable label"]);
+    if (hasL2) {
+      const y = labelled.map(o => !!o.row.label2), p = labelled.map(o => o.res.ambiguous);
+      const tp = y.filter((v, i) => v && p[i]).length, fp = p.filter((v, i) => v && !y[i]).length;
+      const fn = y.filter((v, i) => v && !p[i]).length, tn = labelled.length - tp - fp - fn;
+      const prec = tp / Math.max(tp + fp, 1), rec = tp / Math.max(tp + fn, 1);
+      const f1 = prec + rec ? 2 * prec * rec / (prec + rec) : 0;
+      const precC = tn / Math.max(tn + fn, 1), recC = tn / Math.max(tn + fp, 1);
+      const f1C = precC + recC ? 2 * precC * recC / (precC + recC) : 0;
+      stats.push([pct((tp + tn) / labelled.length), "ambiguity flag correct"],
+                 [pct(rec), "ambiguous complaints caught (recall)"],
+                 [pct(prec), "flags that are right (precision)"],
+                 [((f1 + f1C) / 2).toFixed(3), "ambiguity macro-F1"]);
+    }
+  }
+  const mark = o => !o.row.label ? "" :
+    (o.res.issue === o.row.label ? '<span class="ok">✓</span>'
+      : o.res.issues.some(x => x === o.row.label || x === o.row.label2) ? '<span class="ok">≈</span>' : '<span class="no">✗</span>');
+  const trs = out.slice(0, 300).map((o, i) => `<tr><td>${i + 1}</td>
+      <td class="t">${esc((o.row[textKey] || "").slice(0, 160))}…</td>
+      <td>${o.row.label ? esc(o.row.label) + (o.row.label2 ? "<br><span class='muted'>+ " + esc(o.row.label2) + "</span>" : "") : ""}</td>
+      <td>${esc(o.res.issues[0])}${o.res.ambiguous ? "<br><span class='muted'>+ " + esc(o.res.issues[1]) + "</span>" : ""}</td>
+      <td>${o.res.ambiguous ? "⚠︎ ambiguous" : "clear"}</td><td>${mark(o)}</td></tr>`).join("");
+  $("batch").innerHTML = `<div class="stats">${stats.map(([v, l]) => `<div class="stat"><div class="n">${v}</div><div class="l">${l}</div></div>`).join("")}</div>
+    <div class="row" style="margin:0 0 10px"><button id="dl">Download predictions (CSV)</button>
+    <span class="muted">✓ top category right · ≈ an acceptable second category · ✗ miss${n > 300 ? " · table shows the first 300 rows" : ""}</span></div>
+    <div class="tablewrap"><table><thead><tr><th>#</th><th>Complaint</th><th>Label</th><th>Prediction</th><th>Flag</th><th></th></tr></thead>
+    <tbody>${trs}</tbody></table></div>`;
+  $("dl").onclick = () => {
+    const rows = out.map(o => ({...o.row, pred_issue: o.res.issue, pred_issue_2: o.res.ambiguous ? o.res.issues[1] : "",
+      pred_ambiguous: o.res.ambiguous, second_to_first_ratio: o.res.second_to_first_ratio,
+      confidence: Math.max(...Object.values(o.res.probabilities))}));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([toCSV(rows)], {type: "text/csv"}));
+    a.download = "predictions.csv"; a.click();
+  };
+}
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rows = parseCSV(await f.text());
+  if (!rows.length) { $("status2").textContent = "The file has no rows."; return; }
+  runBatch(rows, f.name); e.target.value = "";
+};
+$("demo").onclick = async () => runBatch(await loadDemo(), "the demo set");
+
+fetch("/info").then(r => r.json()).then(i => {
+  window.TAU = i.ambiguity_tau;
+  $("info").textContent = `Backend: ${i.backend} (${i.model_version}), ambiguity threshold τ = ${i.ambiguity_tau.toFixed(2)}.`;
+}).catch(() => {});
+</script>
+</body>
+</html>

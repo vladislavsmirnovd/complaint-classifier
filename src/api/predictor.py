@@ -1,16 +1,39 @@
 """Model backends behind one interface: predict(texts) -> list of (label, probabilities).
 
-  tfidf : joblib pipeline from `make baseline` (default, milliseconds on CPU)
-  lora  : Qwen2.5-1.5B + LoRA adapter (models/lora or a Hugging Face Hub repo id)
+  tfidf    : joblib pipeline from `make baseline` (default, milliseconds on CPU)
+  lora     : Qwen2.5-1.5B + LoRA adapter (models/lora or a Hugging Face Hub repo id)
+  ensemble : LoRA + TF-IDF blended in log space with per-class biases (best model)
+
+Every backend also has an ambiguity threshold tau (src/api/ambiguity_params.json, tuned
+on the dev set by src/ambiguity_eval.py): a complaint is flagged as ambiguous, with two
+categories, when p(second) / p(first) >= tau.
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+PARAMS = Path(__file__).with_name("ambiguity_params.json")
+DEFAULT_TAU = 0.3
+
+
+def ambiguity_tau(backend: str) -> float:
+    if "AMBIGUITY_TAU" in os.environ:
+        return float(os.environ["AMBIGUITY_TAU"])
+    if PARAMS.exists():
+        return float(json.loads(PARAMS.read_text()).get(backend, DEFAULT_TAU))
+    return DEFAULT_TAU
+
+
+def two_issues(probs: dict[str, float], tau: float) -> tuple[list[str], bool, float]:
+    """Top category, plus the second one when it is almost as likely (ratio >= tau)."""
+    (l1, p1), (l2, p2) = sorted(probs.items(), key=lambda kv: -kv[1])[:2]
+    ratio = p2 / p1 if p1 > 0 else 0.0
+    return ([l1, l2], True, ratio) if ratio >= tau else ([l1], False, ratio)
 
 
 class TfidfPredictor:
@@ -77,10 +100,35 @@ class LoraPredictor:
         return out
 
 
+class EnsemblePredictor:
+    name = "ensemble"
+
+    def __init__(self):
+        self.tfidf, self.lora = TfidfPredictor(os.environ.get("TFIDF_MODEL")), LoraPredictor()
+        prm = json.loads((ROOT / "report" / "tables" / "ensemble_params.json").read_text())
+        self.labels = self.lora.labels
+        self.w = prm["w_lora"]
+        self.b = np.array([prm["bias"][l] for l in self.labels])
+        self.model_version = f"ensemble({self.lora.model_version}+{self.tfidf.model_version})"
+
+    def predict(self, texts: list[str]) -> list[tuple[str, dict[str, float]]]:
+        pt = [[p[l] for l in self.labels] for _, p in self.tfidf.predict(texts)]
+        pl = [[p[l] for l in self.labels] for _, p in self.lora.predict(texts)]
+        s = self.w * np.log(np.array(pl) + 1e-9) + (1 - self.w) * np.log(np.array(pt) + 1e-9) + self.b
+        P = np.exp(s - s.max(1, keepdims=True))
+        P /= P.sum(1, keepdims=True)
+        return [(self.labels[int(p.argmax())], {l: float(v) for l, v in zip(self.labels, p)}) for p in P]
+
+
 def load_predictor(backend: str | None = None):
     backend = (backend or os.environ.get("MODEL_BACKEND", "tfidf")).lower()
     if backend == "tfidf":
-        return TfidfPredictor(os.environ.get("TFIDF_MODEL"))
-    if backend == "lora":
-        return LoraPredictor()
-    raise ValueError(f"unknown MODEL_BACKEND '{backend}' (expected tfidf or lora)")
+        p = TfidfPredictor(os.environ.get("TFIDF_MODEL"))
+    elif backend == "lora":
+        p = LoraPredictor()
+    elif backend == "ensemble":
+        p = EnsemblePredictor()
+    else:
+        raise ValueError(f"unknown MODEL_BACKEND '{backend}' (expected tfidf, lora or ensemble)")
+    p.tau = ambiguity_tau(backend)
+    return p

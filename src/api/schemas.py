@@ -23,9 +23,19 @@ class BatchRequest(BaseModel):
 
 
 class ClassifyResponse(BaseModel):
-    issue: str
+    issue: str = Field(description="the most likely category")
+    issues: list[str] = Field(description="1 category, or 2 when the complaint is ambiguous")
+    ambiguous: bool = Field(description="True when the second category is almost as likely")
+    second_to_first_ratio: float = Field(description="p(second) / p(first); ambiguous when >= tau")
     probabilities: dict[str, float]
     model_version: str
+
+
+class InfoResponse(BaseModel):
+    backend: str
+    model_version: str
+    labels: list[str]
+    ambiguity_tau: float
 
 
 class BatchResponse(BaseModel):

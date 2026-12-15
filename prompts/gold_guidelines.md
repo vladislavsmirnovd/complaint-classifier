@@ -39,3 +39,10 @@ These are the rules for the "gold" labels of 300 test complaints (`report/tables
 7. **Clarity flag.**
    - `clear` when one label is obviously right.
    - `ambiguous` when two labels are defensible or the text is too vague; the gold label is then the better of the two.
+
+## Second set: 600 more complaints for the ambiguity task
+`report/tables/gold2_labels.csv` (IDs in `gold2_ids.csv`) adds 300 validation and 300 test complaints, labelled blind with the same rules. Two columns are added:
+- `alt` is the second defensible label. It is filled for every `ambiguous` complaint and left empty for every `clear` one.
+- `ambiguous` is used only when a careful analyst could really pick the second label. Background details, consequences such as a lower credit score, and legal citations do not make a complaint ambiguous.
+
+The validation half tunes the ambiguity thresholds; the test half and the first 300 test complaints are used only for the final scores (`src/ambiguity_eval.py`).

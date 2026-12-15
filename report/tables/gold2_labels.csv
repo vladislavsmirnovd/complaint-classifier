@@ -1,0 +1,601 @@
+idx,gold,alt,clarity,note
+0,P,,clear,unauthorized transaction dispute closed
+1,OF,O,ambiguous,cannot change card PIN
+2,G,,clear,application in consumer's name
+3,G,,clear,account opened in consumer's name
+4,F,,clear,late fee when due date fell on a weekend
+5,O,G,ambiguous,fraudulent accounts on credit report
+6,P,,clear,transaction dispute entered wrongly and denied
+7,F,,clear,returned payment fees
+8,G,A,ambiguous,new card opened by confusing financing checkout
+9,PAY,F,ambiguous,minimum payment not adjusted; late fees
+10,O,,clear,templated: late payments reported
+11,C,G,ambiguous,cannot close card; also fraudulent card
+12,O,OF,ambiguous,locked out of online account
+13,PAY,F,ambiguous,autopay stopped by company; late fees
+14,PAY,O,ambiguous,payment posted but credit not released
+15,F,A,ambiguous,deferred interest after promo
+16,P,F,ambiguous,fraud charge never removed; interest charged
+17,P,O,ambiguous,refund check sent to fraudster debited
+18,F,,clear,interest charged after payoff
+19,F,,clear,late fee on a late fee
+20,O,,clear,unknown accounts listed
+21,F,O,ambiguous,high interest plus reporting plus harassment
+22,G,,clear,credit denied
+23,O,G,ambiguous,identity-theft accounts on report
+24,P,,clear,fraudulent charges mishandled
+25,O,,clear,credit limit reduced
+26,F,O,ambiguous,high interest; hardship program refused
+27,PAY,F,ambiguous,payments allocated to the wrong promo
+28,OF,,clear,name change not processed
+29,P,,clear,unauthorized merchant charge
+30,F,PAY,ambiguous,bill not received; interest not waived
+31,OF,,clear,rental car insurance benefit claim
+32,O,G,ambiguous,fraudulent accounts on credit report
+33,PAY,,clear,payment check not credited
+34,OF,O,ambiguous,card agreement disclosure; card refused
+35,O,G,ambiguous,fraudulent account on report
+36,G,INV,ambiguous,card opened by fraud; reports ignored
+37,OF,,clear,cannot redeem miles
+38,O,,clear,collection harassment of service member
+39,O,,clear,card blocked at purchases
+40,F,,clear,cash advance interest on purchases
+41,G,C,ambiguous,fraudulent account keeps reopening
+42,P,,clear,fraud unresolved
+43,P,,clear,airline purchase dispute
+44,P,,clear,fraud claim denied
+45,G,O,ambiguous,card opened without consent; collections
+46,P,,clear,purchase dispute denied
+47,PAY,P,ambiguous,payments drawn from someone else's account
+48,O,,clear,debt validation demand
+49,P,,clear,declined charge posted anyway
+50,P,,clear,merchant dispute denied
+51,O,PAY,ambiguous,late payment reported due to company error
+52,PAY,,clear,cash payment posted late
+53,P,,clear,fraud dispute rebilled
+54,O,,clear,securitization argument against collection
+55,A,,clear,bonus promotion not honoured
+56,F,OF,ambiguous,cannot reject new annual fee
+57,O,,clear,templated: late payments reported
+58,P,,clear,fraud dispute denied
+59,INV,O,ambiguous,collection reporting not fixed after disputes
+60,P,,clear,fraud investigation closed without receipt
+61,OF,C,ambiguous,rewards lost after account closed
+62,F,OF,ambiguous,interest above military cap
+63,A,O,ambiguous,low limit makes advertised offers unusable
+64,INV,,clear,dispute not answered in 30 days
+65,G,,clear,application opened without consent
+66,G,O,ambiguous,fraudulent card still reported after disputes
+67,P,O,ambiguous,jewelry purchase scam
+68,P,,clear,fraud claim denied
+69,F,PAY,ambiguous,late fees despite on-time payments
+70,F,A,ambiguous,merchant misstated deferred interest
+71,C,,clear,account closed and deposit kept
+72,P,,clear,merchant refund not credited
+73,OF,,clear,cash back rate changed without notice
+74,P,,clear,unauthorized gift card charges
+75,PAY,,clear,autopay payments applied late
+76,P,,clear,unauthorized transactions
+77,P,,clear,merchant dispute
+78,O,OF,ambiguous,card unlocked by someone else
+79,G,,clear,application denied
+80,G,C,ambiguous,approved card not cancelled as requested
+81,P,,clear,scam charges chargeback
+82,O,G,ambiguous,credit limit increase rejected
+83,O,,clear,templated: late payments reported
+84,F,A,ambiguous,deferred interest disclosure unclear
+85,C,,clear,account suspended; credit balance not refunded
+86,O,G,ambiguous,unauthorized hard pull
+87,O,,clear,collection account not mine
+88,G,O,ambiguous,hard inquiry on a pre-approval check
+89,P,,clear,double charge dispute reversed
+90,G,,clear,application without consent
+91,F,,clear,interest and late fees during hardship
+92,A,OF,ambiguous,welcome bonus removed
+93,P,,clear,purchase dispute denied
+94,C,OF,ambiguous,secured deposit not refunded after payoff
+95,O,G,ambiguous,denied because of disputed reporting
+96,P,,clear,unauthorized card-present charges
+97,C,PAY,ambiguous,account closed during payment plan
+98,O,F,ambiguous,late reported and fees while account locked
+99,P,,clear,unauthorized transactions dispute denied
+100,INV,O,ambiguous,fraudulent accounts still reported after disputes
+101,C,OF,ambiguous,credit balance on closed account
+102,PAY,,clear,refund check payment reversed
+103,F,,clear,interest rate complaint
+104,O,PAY,ambiguous,late payment reported due to company error
+105,PAY,F,ambiguous,payment plan autopay stopped; late fees
+106,P,O,ambiguous,too vague: unexplained purchases
+107,P,,clear,subscription charged after cancellation
+108,P,,clear,unauthorized charges provisional credit reversed
+109,O,,clear,templated: late payments reported
+110,G,,clear,fraudulent card issued despite report
+111,P,O,ambiguous,defective product
+112,C,,clear,credit balance refund on closed account
+113,PAY,,clear,payment not credited
+114,O,F,ambiguous,late payments and fee not removed
+115,P,,clear,overcharged by travel agency
+116,PAY,,clear,payment drawn from wrong account
+117,P,O,ambiguous,too vague: credits charged back
+118,OF,O,ambiguous,loan proceeds restriction
+119,P,,clear,merchant refunds never issued
+120,G,,clear,someone applied using consumer's identity
+121,P,,clear,scam charges on card
+122,O,,clear,templated: late payments reported
+123,G,,clear,application denied
+124,INV,,clear,furnisher failed to reinvestigate
+125,OF,F,ambiguous,signed contract and fees dispute
+126,P,,clear,purchase dispute unresolved
+127,C,F,ambiguous,account not closed; annual fee charged
+128,OF,C,ambiguous,credit balance refund refused; account restricted
+129,O,,clear,collection debt not owed
+130,O,,clear,dispute letter about unknown accounts
+131,PAY,F,ambiguous,autopay removed; late fee
+132,G,,clear,card opened without consent
+133,OF,,clear,balance transfer sent to wrong account
+134,P,,clear,fraud chargeback reversed
+135,P,,clear,refund dispute
+136,O,C,ambiguous,purchases declined and verification calls
+137,P,,clear,unrecognized charge reposted
+138,P,,clear,unauthorized card transactions
+139,C,,clear,accounts closed for suspicious activity
+140,O,G,ambiguous,unauthorized accounts on report
+141,C,OF,ambiguous,accounts closed; points lost
+142,P,,clear,chargeback refused
+143,PAY,,clear,cannot make repayments
+144,O,G,ambiguous,identity-theft accounts block request
+145,P,,clear,fraud claims closed
+146,PAY,,clear,ATM cash payment not posted
+147,C,,clear,account closed after payment attempt
+148,P,,clear,service charge dispute
+149,G,P,ambiguous,card added to account by fraud
+150,P,O,ambiguous,stolen-card charges sent to collection
+151,G,P,ambiguous,account opened at timeshare presentation
+152,P,,clear,hotel charge dispute
+153,P,,clear,rental cancellation dispute
+154,O,,clear,templated: late payments reported
+155,O,INV,ambiguous,too vague
+156,O,,clear,wrongly reported as deceased
+157,P,,clear,merchant refund not issued
+158,P,,clear,won disputes never credited
+159,F,OF,ambiguous,SCRA interest cap denied
+160,F,PAY,ambiguous,late fee during website outage
+161,O,C,ambiguous,security hold; card unusable
+162,O,G,ambiguous,fraudulent account on report
+163,P,,clear,fraudulent charge
+164,P,,clear,purchase dispute misfiled
+165,OF,,clear,credit balance refund delayed
+166,OF,PAY,ambiguous,overpayment refund not received
+167,O,G,ambiguous,inquiry from fraudulent card remains
+168,P,,clear,unauthorized recurring charges
+169,P,,clear,chargeback refund missing
+170,F,O,ambiguous,hardship interest reduction request
+171,P,,clear,incorrect BNPL charge
+172,G,,clear,fraudulent application stopped
+173,O,,clear,templated: late payment entries
+174,O,,clear,late payments reported during pandemic deferral
+175,O,,clear,late payment remarks
+176,PAY,O,ambiguous,collection calls although paid
+177,O,,clear,goodwill removal of late payments
+178,OF,C,ambiguous,rewards forfeited after closure
+179,O,,clear,templated: late payments reported
+180,O,,clear,debt validation and 1099-C demand
+181,P,,clear,duplicate charges dispute
+182,OF,,clear,cashback not received
+183,G,,clear,attempted account opening in consumer's name
+184,O,,clear,late payment remarks
+185,F,A,ambiguous,nonrefundable monthly fee hidden by ad
+186,G,,clear,application denied
+187,O,PAY,ambiguous,settlement agreement not honoured
+188,F,PAY,ambiguous,interest after undelivered statement
+189,G,O,ambiguous,unauthorized accounts opened years ago
+190,C,O,ambiguous,card locked pending income verification
+191,P,,clear,defective product dispute denied
+192,G,O,ambiguous,securities argument after denial
+193,INV,,clear,furnisher failed to reinvestigate
+194,PAY,,clear,payment refunded; credit not restored
+195,OF,C,ambiguous,credit balance refund check not received
+196,PAY,F,ambiguous,payment applied incorrectly; balance wrong
+197,O,,clear,templated: late payment remarks
+198,G,,clear,fraudulent business card application
+199,C,O,ambiguous,account restricted pending documents
+200,P,,clear,refund for services not rendered
+201,OF,,clear,past statements not provided
+202,P,,clear,fraud dispute denied
+203,P,INV,ambiguous,billing dispute for returned computer
+204,G,,clear,unrequested cards sent
+205,P,,clear,fraud claim denied
+206,O,,clear,credit limit increase and graduation refused
+207,O,,clear,templated: late payment remarks
+208,C,,clear,accounts closed without notice
+209,P,,clear,hotel charge dispute denied
+210,O,G,ambiguous,scam calls about a card the consumer does not have
+211,P,,clear,item not received claim denied
+212,P,,clear,merchant refund not credited
+213,G,,clear,unrequested card and fraudulent applications
+214,OF,PAY,ambiguous,overpayment refund delayed
+215,O,INV,ambiguous,inconsistent reporting of accounts
+216,O,,clear,authorized-user account late marks on report
+217,P,,clear,rental charges dispute
+218,O,,clear,late payment remarks
+219,C,,clear,account closed without explanation
+220,G,O,ambiguous,account opened by identity thief; collection
+221,P,,clear,overcharge refund dispute
+222,P,PAY,ambiguous,fraud charges and unauthorized payment pull
+223,C,O,ambiguous,account closed and reported over limit
+224,P,F,ambiguous,scam cash advance and fee
+225,P,,clear,billing error dispute refused
+226,P,,clear,medical bill chargeback
+227,F,PAY,ambiguous,interest after confusing payoff information
+228,A,,clear,sign-up bonus refused
+229,O,,clear,late payment remarks
+230,O,,clear,templated: late payment remarks
+231,G,,clear,applications denied
+232,C,O,ambiguous,closed account still reported
+233,O,,clear,debt validation demand
+234,P,O,ambiguous,rental car insurance billing
+235,O,G,ambiguous,unknown card on report
+236,P,,clear,event postponement dispute closed
+237,C,,clear,account closed after limit increase
+238,P,F,ambiguous,resolved dispute not credited; late fees
+239,P,,clear,hotel partial refund dispute
+240,O,,clear,templated: late reporting
+241,PAY,,clear,payment check cashed but not credited
+242,P,,clear,damaged appliances purchase dispute
+243,G,A,ambiguous,card opened as a rewards program sign-up
+244,PAY,O,ambiguous,payment refused; limit lowered
+245,C,,clear,accounts closed without explanation
+246,G,,clear,unrequested card not closed
+247,F,PAY,ambiguous,paperless switch led to interest and fees
+248,G,O,ambiguous,identity-theft store card account
+249,P,,clear,misrepresented goods dispute
+250,OF,A,ambiguous,points not redeemable; misleading ad
+251,P,G,ambiguous,charges on a replacement card never received
+252,P,,clear,fraud claim declined
+253,P,,clear,overcharge by merchant
+254,OF,P,ambiguous,rewards travel car rental refund
+255,O,INV,ambiguous,late marks during incarceration; bureau disputes verified
+256,O,G,ambiguous,hard inquiry from failed application
+257,C,,clear,account closed as business decision
+258,F,PAY,ambiguous,interest after failed first payment
+259,G,O,ambiguous,collection for a card opened by identity theft
+260,PAY,F,ambiguous,mailed payments treated as late
+261,G,,clear,cards opened without knowledge
+262,P,,clear,partial refund dispute
+263,OF,F,ambiguous,payment protection add-on charged without consent
+264,O,G,ambiguous,unauthorized inquiries
+265,P,,clear,cancelled service charge dispute
+266,O,,clear,data-breach accounts on report
+267,P,,clear,vehicle purchase dispute declined
+268,P,,clear,medical device dispute declined
+269,PAY,F,ambiguous,autopay date error; late fees
+270,O,,clear,templated: late payment entries
+271,PAY,F,ambiguous,app incompatibility blocks payments; late fees
+272,P,F,ambiguous,double charge after promo financing fix
+273,O,,clear,templated: late reporting
+274,A,OF,ambiguous,travel promotion bonus points not awarded
+275,F,C,ambiguous,annual fee increase; rejection closes account
+276,O,,clear,late payment remark
+277,P,,clear,purchase dispute denied
+278,C,O,ambiguous,accounts closed after limit cuts
+279,A,,clear,promotional offer not honoured
+280,F,OF,ambiguous,promo balance expiry; poor customer service
+281,O,G,ambiguous,unauthorized accounts and inquiries on report
+282,P,,clear,purchase refund dispute
+283,O,C,ambiguous,late payments reported on closed accounts
+284,INV,O,ambiguous,no response to dispute of charge-off reporting
+285,C,F,ambiguous,card blocked over third-party payments
+286,C,,clear,card closed without reason
+287,PAY,,clear,payment check cashed but not posted
+288,P,,clear,cruise charge dispute
+289,OF,O,ambiguous,too vague: card switch not done
+290,P,,clear,duplicate charge claim denied
+291,P,,clear,merchant refund dispute lost
+292,PAY,,clear,payment holds
+293,O,,clear,account not mine on report
+294,OF,,clear,question about settlement eligibility
+295,G,O,ambiguous,applications in consumer's name denied
+296,OF,PAY,ambiguous,balance transfer promo lost after payment change
+297,INV,,clear,dispute of late payment not investigated
+298,P,C,ambiguous,disputes resolved without evidence; account closed
+299,P,,clear,fraudulent airline charge
+300,O,,clear,account missing from credit reports
+301,C,,clear,all accounts closed
+302,PAY,,clear,payments held; credit frozen
+303,O,,clear,late payment remark
+304,OF,O,ambiguous,name on statement; card locked for verification
+305,INV,O,ambiguous,late notations reported despite disputes
+306,OF,,clear,name change refused
+307,G,P,ambiguous,card opened by fraud; dispute denied
+308,PAY,O,ambiguous,cannot pay sold debt
+309,O,INV,ambiguous,old accounts kept on report; bureau disputes verified
+310,P,,clear,fraud claims bounced between departments
+311,OF,,clear,balance transfer to wrong account
+312,O,,clear,card declined
+313,O,G,ambiguous,hard inquiry on credit limit increase
+314,OF,C,ambiguous,service errors and accounts closed
+315,OF,,clear,balance transfer check misdirected
+316,P,,clear,empty package chargeback refused
+317,P,,clear,unauthorized charges
+318,OF,,clear,rewards direct deposit not received
+319,OF,F,ambiguous,payment security add-on charged without consent
+320,F,C,ambiguous,annual fee on closed account
+321,O,,clear,templated: late reporting
+322,P,C,ambiguous,unauthorized transactions; accounts closed
+323,P,,clear,scam double charge
+324,G,O,ambiguous,account opened by identity theft; reported late
+325,F,OF,ambiguous,payment and rate confusion
+326,P,,clear,dispute refund withheld
+327,O,INV,ambiguous,negative remarks disputed
+328,G,O,ambiguous,denial based on past fraudulent accounts
+329,F,PAY,ambiguous,late fee for mailed payment
+330,P,,clear,unauthorized charge
+331,P,,clear,recurring unauthorized debits
+332,F,,clear,promised interest waiver not honoured
+333,O,,clear,late payment remarks
+334,F,A,ambiguous,deferred interest on medical card
+335,C,PAY,ambiguous,accounts closed for returned payments
+336,C,,clear,account closed by credit review
+337,P,,clear,lodging refund dispute
+338,O,,clear,credit limits decreased
+339,P,,clear,unauthorized transfers claim denied
+340,P,C,ambiguous,charges after closing; credit balance transfer
+341,P,,clear,item not received dispute
+342,P,F,ambiguous,fraudulent debit charge and overdraft fees
+343,O,,clear,templated: late payment remarks
+344,P,,clear,fraudulent charge investigation
+345,P,O,ambiguous,charges after card destroyed; harassment
+346,P,,clear,warranty refund dispute refused
+347,O,,clear,templated: late payment remarks
+348,P,OF,ambiguous,repeated fraud reports and poor service
+349,P,,clear,fraud claim denied
+350,PAY,,clear,external payment account delinked
+351,G,,clear,application denied for identity verification
+352,O,,clear,remove negative account
+353,P,,clear,medical procedure dispute
+354,P,G,ambiguous,fraudulent store card purchases
+355,O,G,ambiguous,fraudulent accounts on credit report
+356,O,,clear,templated: late payment remarks
+357,C,,clear,secured card closed; deposit withheld
+358,PAY,OF,ambiguous,payments allocated away from balance transfer
+359,C,,clear,account closed after SCRA request
+360,C,PAY,ambiguous,account closed after payment processing complaints
+361,O,,clear,limit lowered after payment
+362,G,O,ambiguous,fraudulent application and inquiry
+363,O,PAY,ambiguous,late payment reported due to company error
+364,OF,F,ambiguous,card security add-on benefit mishandled
+365,G,,clear,secured card never delivered; deposit not refunded
+366,C,,clear,accounts closed after document requests
+367,PAY,,clear,erroneous autopay deduction
+368,P,,clear,dispute resolved for merchant
+369,OF,,clear,rewards credit removed
+370,A,,clear,sign-on bonus not given
+371,P,F,ambiguous,fraud reimbursement reversed; interest charged
+372,O,,clear,cannot verify identity for fraud alert
+373,OF,A,ambiguous,shopping portal miles not credited
+374,P,,clear,fraudulent transactions not cleared
+375,OF,A,ambiguous,cash back points withheld
+376,O,,clear,too vague: financial hardship
+377,C,PAY,ambiguous,closed account then billed
+378,P,,clear,fraud claim denied
+379,C,,clear,card closed after limit cut
+380,P,,clear,unauthorized charge dispute partly denied
+381,OF,PAY,ambiguous,cannot log in to new account
+382,O,,clear,debt validation template
+383,P,,clear,fraud liability dispute
+384,P,F,ambiguous,disputes unresolved and late fee
+385,O,,clear,templated: late reporting
+386,PAY,,clear,payments held
+387,O,G,ambiguous,replacement card opened as new account; reporting
+388,OF,,clear,rewards credit balance check not mailed
+389,O,,clear,templated: late payment entries
+390,C,,clear,account closed after due diligence review
+391,P,,clear,merchant charge reinstated
+392,OF,,clear,mailing address changed by system
+393,O,,clear,too vague
+394,F,C,ambiguous,fees keep accruing after payoff and closing
+395,C,P,ambiguous,card not closed; recurring charge continued
+396,C,,clear,all accounts closed
+397,F,PAY,ambiguous,autopay failed; interest and late fees
+398,C,,clear,inactive account closure threat
+399,A,P,ambiguous,first-order discount not credited; items not received
+400,P,,clear,medical charge dispute; charges continue
+401,O,,clear,templated: late payment remarks
+402,P,,clear,merchant refund not credited
+403,O,G,ambiguous,unauthorized account and inquiry on report
+404,O,C,ambiguous,wrongly marked deceased; accounts closed
+405,PAY,O,ambiguous,payment reporting problems
+406,P,,clear,unauthorized charge dispute
+407,P,,clear,product refund dispute
+408,P,,clear,fraudulent transactions unresolved
+409,C,,clear,cards closed for missing documents
+410,P,,clear,scam charges
+411,O,,clear,templated: late payment remarks
+412,OF,,clear,prepaid card unclaimed property
+413,F,,clear,interest after promo; rate reduction refused
+414,F,A,ambiguous,deferred interest clause
+415,G,A,ambiguous,advertised instant virtual card not issued
+416,O,,clear,late payment remark
+417,G,O,ambiguous,accounts opened by late husband
+418,O,PAY,ambiguous,late payment reported due to company error
+419,P,,clear,undelivered stove dispute
+420,F,,clear,interest refund refused after payoff
+421,OF,C,ambiguous,privacy notice on cancelled card
+422,O,,clear,missed payment on credit report
+423,O,,clear,debt validation and promissory note demand
+424,C,,clear,account closed without notice
+425,F,,clear,annual fee increase
+426,P,,clear,fraudulent charges unresolved
+427,O,PAY,ambiguous,late reported after remittance change
+428,F,,clear,interest calculation after late autopay
+429,C,O,ambiguous,account restricted pending identity documents
+430,F,PAY,ambiguous,fees and interest after autopay dropped
+431,C,,clear,card closed without notice
+432,F,C,ambiguous,fees on closed account
+433,O,,clear,credit limit lowered
+434,O,,clear,templated: late payment remarks
+435,P,,clear,unauthorized charges claim denied
+436,G,F,ambiguous,cards never received; annual fees charged
+437,P,O,ambiguous,disputes denied; identity theft claims
+438,P,,clear,fraud filed as cancellation dispute
+439,O,,clear,debt validation template
+440,F,,clear,high interest and late fees
+441,P,,clear,undelivered purchase claim refused
+442,O,G,ambiguous,identity-theft tradeline block
+443,O,,clear,charge-off not shown as paid
+444,PAY,,clear,payment not posting; credit unavailable
+445,O,,clear,templated: late payment entries
+446,O,INV,ambiguous,false negative reporting; improper investigation
+447,PAY,P,ambiguous,return not credited; autopay continued
+448,O,,clear,templated: late payment entries
+449,PAY,F,ambiguous,installment double billed
+450,G,,clear,application denial reasons
+451,P,,clear,defective TV return dispute denied
+452,G,,clear,card created without consent
+453,F,OF,ambiguous,service charge put on old card; delinquency
+454,P,,clear,cancelled flight dispute rejected
+455,P,,clear,unauthorized online purchases
+456,A,,clear,sign-up bonus refused
+457,P,,clear,item never received dispute
+458,PAY,F,ambiguous,failed payments shown as posted; interest
+459,PAY,F,ambiguous,failed autopay shown as posted; interest
+460,F,,clear,penalty APR duration
+461,PAY,OF,ambiguous,payments applied incorrectly; poor service
+462,P,,clear,flooring deposit dispute
+463,P,,clear,dispute closed
+464,O,G,ambiguous,low initial credit limit
+465,F,A,ambiguous,deferred interest not disclosed
+466,F,PAY,ambiguous,late fee from payment cutoff time
+467,C,OF,ambiguous,overpayment refund after closing not sent
+468,G,,clear,account created without consent
+469,G,A,ambiguous,misleading pre-approval
+470,OF,,clear,rewards travel booking error
+471,P,O,ambiguous,fraud charges and interest still reported
+472,P,F,ambiguous,unexplained charges and fees
+473,P,,clear,unauthorized merchant charge dispute denied
+474,O,,clear,late payment remarks
+475,G,O,ambiguous,misleading emergency financing; remove account
+476,O,G,ambiguous,account disputed as not opened by consumer
+477,O,,clear,templated: late payment remarks
+478,F,G,ambiguous,undisclosed annual fees on new cards
+479,O,G,ambiguous,card declined; replacement never received
+480,O,,clear,late payment notations disputed
+481,P,,clear,foreign charge dispute reinstated
+482,INV,O,ambiguous,bureau ignored dispute of late payments
+483,F,PAY,ambiguous,trailing interest and slow payment posting
+484,P,,clear,damaged incomplete order dispute
+485,C,,clear,account closed after lockout
+486,F,PAY,ambiguous,late fee for weekend payment
+487,P,G,ambiguous,BNPL purchases by identity thief
+488,P,,clear,fraud dispute closed against consumer
+489,OF,F,ambiguous,installment plan payoff rules
+490,A,OF,ambiguous,promotional gift card expired
+491,P,OF,ambiguous,unauthorized charge; address not updated
+492,P,,clear,partial delivery dispute mishandled
+493,O,,clear,unauthorized authorized-user tradeline
+494,O,,clear,forgiven late payments still reported
+495,PAY,O,ambiguous,locked out; cannot make payments
+496,C,,clear,account closed without warning
+497,O,,clear,wrong litigation record cited
+498,O,,clear,credit line reduced
+499,F,,clear,foreign transaction fee
+500,G,,clear,unrequested card mailed
+501,OF,P,ambiguous,rewards travel seat upgrade refund
+502,PAY,,clear,mailed checks not posted
+503,PAY,P,ambiguous,payment misapplied; extra charge added
+504,P,,clear,returned item refund dispute
+505,O,,clear,templated: late payment remarks
+506,O,,clear,templated: late payment remarks
+507,O,,clear,late payment remark
+508,F,OF,ambiguous,high interest; paperless billing; website errors
+509,P,,clear,fraudulent charges remain on bill
+510,O,G,ambiguous,unauthorized hard inquiries
+511,C,O,ambiguous,account closed for utilization; limits cut
+512,P,,clear,fraud on lost phone wallet denied
+513,O,,clear,templated: late payment remarks
+514,F,,clear,residual interest charged
+515,P,,clear,service not provided refund dispute
+516,P,,clear,fraud claim partly rejected
+517,C,O,ambiguous,account closure request and lawsuit
+518,C,PAY,ambiguous,accounts closed after returned payments
+519,OF,P,ambiguous,wallet defaults charges to issuer card
+520,F,PAY,ambiguous,switched to paperless; late fees and interest
+521,P,,clear,phone scam charges
+522,P,,clear,investment scam charge dispute
+523,C,PAY,ambiguous,payment help enrollment closed account
+524,O,,clear,1099-C request for charged-off debt
+525,P,,clear,fraudulent terminal charge
+526,P,,clear,stolen card charges dispute denied
+527,P,,clear,unauthorized recurring game charges
+528,O,,clear,gift card declined
+529,OF,C,ambiguous,address update demands birth certificate
+530,C,A,ambiguous,account closed over cashier check; discounts lost
+531,O,G,ambiguous,breach accounts on report
+532,PAY,F,ambiguous,switched to e-statements; late fees
+533,OF,,clear,online access and rewards display problems
+534,C,,clear,closed account shows balance
+535,O,F,ambiguous,identity-theft late fees on report
+536,OF,O,ambiguous,points lost after debt program closure
+537,O,,clear,templated: late payment remarks
+538,A,,clear,promotion bonus not credited
+539,P,,clear,merchant dispute resolved for merchant
+540,G,,clear,fraudulent application cancelled
+541,C,,clear,closed card billed again
+542,P,,clear,defective products dispute
+543,O,,clear,credit limits reduced
+544,O,C,ambiguous,card blocked for fraud review
+545,P,,clear,damaged delivery dispute dismissed
+546,OF,P,ambiguous,recurring charges allowed above credit limit
+547,G,P,ambiguous,refused card activated; charges billed
+548,F,,clear,trailing interest charged
+549,P,O,ambiguous,store purchase price complaint
+550,P,,clear,fraud dispute pending for months
+551,P,,clear,debit fraud claim denied
+552,P,,clear,scam merchant dispute denied
+553,C,OF,ambiguous,accounts closed and points removed
+554,P,,clear,deposit dispute past time limit
+555,OF,,clear,expired gift cards
+556,O,,clear,collection letters
+557,O,PAY,ambiguous,late payment reported due to company error
+558,P,,clear,approved fraudulent purchases
+559,C,O,ambiguous,limit cut then account closed
+560,O,,clear,late payment remark
+561,OF,C,ambiguous,travel credit expired early; cannot transfer miles before closing
+562,PAY,F,ambiguous,online payment requires e-statements or fee; late reported
+563,O,,clear,charged-off tradeline re-aging
+564,P,,clear,overcharge dispute unresolved
+565,O,PAY,ambiguous,late payment reported due to company error
+566,O,G,ambiguous,breach accounts removal
+567,C,,clear,card cancelled after disputes
+568,O,,clear,charged-off accounts and inquiries on report
+569,G,P,ambiguous,card never received but used by someone else
+570,PAY,F,ambiguous,autopay stop blamed on consumer; late fees
+571,O,,clear,too vague: fraudulent debts on report
+572,P,,clear,undelivered engine chargeback refused
+573,P,,clear,fraudulent chip transactions reinstated
+574,O,,clear,1099-C and charge-off reporting
+575,C,O,ambiguous,closed unused card still reported
+576,P,,clear,hotel charge dispute refused
+577,P,,clear,fraud claim denied
+578,P,,clear,damaged sofa dispute denied
+579,F,,clear,late and overdraft fees during hardship
+580,G,,clear,unrequested card in maiden name
+581,F,C,ambiguous,annual fee refund after closing refused
+582,PAY,F,ambiguous,payment held; interest charged
+583,C,G,ambiguous,new card closed over identity-theft history
+584,PAY,,clear,scheduled payment not processed
+585,C,O,ambiguous,closed account removal from report
+586,OF,,clear,trip insurance claim denied
+587,O,,clear,too vague: follow-up about balance
+588,INV,O,ambiguous,fraudulent accounts still reported after disputes
+589,C,,clear,accounts closed without request
+590,P,,clear,merchant complains about chargeback
+591,P,OF,ambiguous,refund credited to old card used for dispute
+592,PAY,OF,ambiguous,payment allocation for balance transfer
+593,OF,,clear,credit balance refund method
+594,F,OF,ambiguous,interest above Military Lending Act cap
+595,F,PAY,ambiguous,returned payment fee
+596,O,,clear,unauthorized hard inquiries
+597,PAY,F,ambiguous,payment not posted during outage; interest
+598,C,,clear,account closed without notice
+599,P,,clear,return not credited dispute
