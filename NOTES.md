@@ -268,6 +268,34 @@ padding batches to a multiple of 64 tokens — Apple's MPS backend compiles and
 caches a kernel graph per tensor shape, so fully dynamic padding produced hundreds
 of shapes and ballooning memory. After the fixes: ~22 s per optimizer step.
 
+On a 16 GB laptop the run is fragile: after step 980 of 1,250 (6 h 10 min) it
+stalled for 40 minutes with the GPU busy but no progress — other applications
+(including an 8 GB Docker VM) had pushed it into swap. `make lora-status`
+(`tools/lora_status.py`) now shows a progress bar, time left, the validation
+history and a STALLED warning; the trainer also saves the latest adapter at each
+evaluation (`models/lora/last/`) so a killed run can continue with
+`--resume-step N` instead of restarting.
+
+### Results
+| Checkpoint | Validation macro-F1 | Validation accuracy |
+|---|---|---|
+| step 312 (epoch 0.5) | 0.583 | 0.650 |
+| **step 624 (epoch 1.0)** | **0.614** | **0.667** |
+| step 936 (epoch 1.5) | 0.607 | 0.652 |
+| *TF-IDF baseline* | *0.602* | — |
+
+Training loss kept falling (0.87 → 0.66) between epoch 1 and 1.5 while validation
+F1 went down: the model was starting to memorise the training set (overfitting).
+The run was stopped at step 980 (see above) and the **epoch-1 checkpoint — the
+best by validation macro-F1, as the spec prescribes — is the final adapter**.
+The remaining 22% of steps (low learning rate, validation already declining)
+were unlikely to change the choice; this is recorded as a deviation.
+
+Test (3,000 complaints, 2025): **macro-F1 0.589 [0.570, 0.608], accuracy 0.663**;
+125 s per 1,000 complaints batched on the Apple GPU, 0.12 s median for a single
+complaint. The adapter, label map and training config are in `models/lora/`
+(published as a release asset, see README).
+
 ---
 
 ## How cost per 1,000 complaints is computed
@@ -292,6 +320,83 @@ complaints and complaint-like messages a month. Costs scale linearly:
 small money; what matters more at scale is **latency and throughput** (a 1-second
 LLM call needs ~28 GPU-hours per 100k items, a TF-IDF model needs seconds on one
 CPU) and **operational simplicity** (a 140k-weight linear model vs a GPU service).
+
+---
+
+## Stage 4 — Comparison and error analysis
+
+### The table (3,000 test complaints from 2025, identical for every model)
+| Model | Macro-F1 [95% CI] | Accuracy | Median / p95 latency | Cost per 1,000 |
+|---|---|---|---|---|
+| **Qwen2.5-1.5B LoRA** | **0.589** [0.570, 0.608] | 0.663 | 0.12 s / 0.23 s | $0.018 |
+| TF-IDF + LogReg | 0.576 [0.556, 0.594] | 0.637 | 0.3 ms / 0.4 ms | $0.000004 |
+| Llama-3.1-8B few-shot | 0.466 [0.446, 0.484] | 0.493 | 1.18 s / 1.96 s | $0.18 |
+| Llama-3.1-8B zero-shot | 0.463 [0.443, 0.481] | 0.536 | 1.09 s / 1.79 s | $0.16 |
+| Qwen2.5-7B few-shot | 0.448 [0.428, 0.468] | 0.493 | 1.12 s / 1.85 s | $0.17 |
+| Qwen2.5-7B zero-shot | 0.432 [0.412, 0.448] | 0.494 | 1.31 s / 2.40 s | $0.20 |
+
+Parse failures: 0 for every model (structured output). Per-class F1:
+`report/tables/per_class_f1.csv`; confusion matrices: `report/figures/`.
+
+**What the 95% interval means.** The test set is one sample of 3,000 complaints;
+another sample would give a slightly different score. The bootstrap redraws 3,000
+complaints *with replacement* 1,000 times, recomputes macro-F1 each time and takes
+the 2.5th and 97.5th percentiles: the range the score would plausibly take on
+another sample from the same population.
+
+**Is LoRA really better than TF-IDF?** The intervals overlap, but overlap is not
+the right test because both models are scored on the *same* complaints. The
+**paired bootstrap** resamples complaints once per round and computes the
+*difference* on that same resample, which cancels out "easy" vs "hard" samples:
+LoRA − TF-IDF = **+0.013 [−0.004, +0.033], one-sided p = 0.084**. Not significant
+at 5%: on this test set we cannot claim LoRA is better overall. (Best prompted
+LLM vs TF-IDF: −0.109 [−0.131, −0.087], clearly worse.)
+
+LoRA is better on 7 of 9 classes (Fees +0.08, Closing +0.06, Getting a card +0.04)
+and worse on Advertising (−0.07) and Payments (−0.04).
+
+### Error analysis: 50 errors read by hand
+The two most confused pairs of the best model (LoRA, 1,011 errors of 3,000):
+Other ↔ Investigation (114 errors) and Other features ↔ Purchase dispute (79).
+25 random errors from each pair (seed 42) were read and classified
+(`report/tables/error_annotations.csv`, one-line reason per complaint):
+
+| Verdict | Count | Share [95% Wilson CI] |
+|---|---|---|
+| model error — the consumer label is right, the model is wrong | 26 | 52% [39%, 65%] |
+| ambiguous — both labels are defensible, or the text is too vague | 14 | 28% [18%, 42%] |
+| wrong consumer label — the model's label fits better | 10 | 20% [11%, 33%] |
+
+(Wilson interval: a confidence interval for a proportion that behaves well for
+small samples, unlike the simple ± 1.96·√(p(1−p)/n).)
+
+**The ceiling.** If these shares hold for all errors, 48% of the 33.7% error rate
+— about **16% of all test complaints — cannot be "fixed" by a better model**
+when scored against consumer labels: the achievable accuracy is ~84%, not 100%.
+Caveats: 50 errors from two pairs only (the pairs most likely to be noisy, so this
+may overstate noise elsewhere), and a single annotator.
+
+### A pattern found while reading: templated dispute letters
+16 of the 25 Other ↔ Investigation errors were near-identical letters ("late
+payment entries on my credit report ... 15 USC 1681e(b) and 1681i ..."). A
+regular expression (`TEMPLATE_RE` in `src/error_analysis.py`) measures them:
+
+| Split | Templated letters | Most common labels |
+|---|---|---|
+| train 2018–2023 | 0.4% | Other 34%, Closing 18% |
+| validation 2024 | 6.4% | Investigation 71% |
+| test 2025 | 5.8% | Other 47%, Investigation 30% |
+
+The same letter is filed under different issues, and the convention shifted
+between 2024 and 2025. No model can learn that from 2018–2023 data. Accuracy on
+these letters: LoRA 0.26, TF-IDF 0.43, Llama zero-shot 0.52; on all other
+complaints: LoRA 0.69, TF-IDF 0.65.
+
+*Exploratory* (subgroup defined after looking at test errors, so not a pre-planned
+test): on the 2,826 non-templated test complaints, LoRA − TF-IDF macro-F1 =
++0.034 [+0.014, +0.053], p = 0.001. The fine-tuned model is better on ordinary
+complaints and loses the advantage on a drifting template wave — a temporal-drift
+effect that a random split would have hidden.
 
 ---
 
@@ -324,3 +429,130 @@ Monthly complaint counts per issue, 2018-01 → 2026-06, computed three ways:
    flag if > 3. More robust to trends and seasonality; weakness: it uses the whole
    series (including the future of the flagged month), so it is a retrospective
    tool, while the z-score works in real time.
+
+### From flags to alerts
+Each detector alone flags many points: on the model series 138 of 918
+month × issue points (15%) are flagged by at least one detector — far too many
+to send to a person. An **alert** is a point flagged by *both* detectors in the
+same month: 27 alerts (2.9%). Each alert also records whether the consumer-label
+series and the all-complaints control flagged the same month.
+
+### Findings
+With 2.9% of points alerting instead of 15%, the confirmed alerts
+(`report/tables/monitoring_alerts.csv`) group into a few stories:
+
+| When | Issue(s) | Also in all-complaints control? | Reading |
+|---|---|---|---|
+| 2020-04/05 | Fees/interest, Closing, Purchase, Other | partly | COVID-19 shock: cancelled travel, hardship, account closures |
+| 2019-10/12, 2023-04 → 08 | Investigation | from 2023-06 | the wave of credit-report dispute letters (see Stage 4), peaking right before the issue was renamed in Aug 2023 |
+| 2022-06 | Payments | yes | real payment-problem spike across all complaints |
+| 2025-01 | Fees, Closing, Other features, Getting a card | yes (3 of 4) | broad jump in all credit card complaints |
+| 2025-07 → 09 | Purchase, Other, Getting a card | no | only in narrative complaints: likely publication / template effects — exactly why the control series is needed |
+
+Model-predicted counts track the consumer-label counts closely (the TF-IDF model
+agrees with the consumer label on 70% of all 199,745 complaints, 64% on unseen
+2025 test data), so alerts on the model series mostly coincide with alerts on the
+label series: 17 of 27 model alerts are also confirmed on the CFPB-label series.
+
+**Which model feeds monitoring.** The spec asks for the best model. LoRA is best
+on test but not significantly (Stage 4), and labelling ~200k narratives with it
+takes ~7 hours on the laptop GPU against seconds for TF-IDF. Monitoring works on
+monthly *counts*, where a 1-point accuracy difference is invisible, so the
+monitoring report uses TF-IDF (`monitoring.backend: tfidf`; switch to `lora` on a
+GPU to rerun). Recorded as a deviation.
+
+### How a bank would use it (operational risk / antifraud)
+1. **Input.** Every incoming complaint-like message (email, chat, call-centre
+   transcript, app review, regulator complaint) is classified on arrival — the
+   bank's own messages have no consumer-chosen category, which is why the model
+   series matters.
+2. **Daily/weekly counts per issue** (monthly is too slow in practice) feed the
+   two detectors. An alert confirmed by both opens a ticket for the owner of that
+   issue: payments ops for "Payments", the fraud team for unauthorised charges,
+   collections for "Fees/interest", product for "Getting a card".
+3. **Triage.** The analyst reads 20–30 complaints from the spike (the model gives
+   the list), looks for a common cause — one merchant, one release date, one
+   region, one product version — and checks whether it is an artefact (e.g. a
+   template letter campaign, a change in the intake form).
+4. **Examples of what it catches before losses grow:** a billing bug charging a
+   fee twice (Fees spike days after a release), a fraud wave at one merchant
+   (Purchase/unauthorised spike), a broken payment channel (Payments spike), a
+   misleading promotion (Advertising spike). Each day of earlier detection means
+   fewer refunds, chargebacks, regulator complaints and customers lost.
+5. **Feedback.** Confirmed incidents and false alarms are logged and used to tune
+   thresholds per issue; the incident log becomes the labelled data for
+   evaluating the monitor itself (precision of alerts, detection delay).
+
+**What a false alarm costs.** Analyst time (an hour or two of reading and
+checking per alert) and, more dangerously, *alert fatigue*: if most alerts are
+noise, people stop reading them and miss the real one. A missed alert costs the
+incident itself (refunds, fraud losses, fines) multiplied by every day of delay.
+That trade-off is why raw flags (15% of points) are not sent to people, only
+alerts confirmed by two detectors (2.9%), and why each alert carries the control
+series check: a spike that is not in "all complaints" is a likely artefact.
+
+---
+
+## Stage 6 — API service
+`src/api/` is a FastAPI app; the model is loaded once at start-up (lifespan).
+- `GET /health` → `{"status": "ok", "backend": "tfidf", "model_version": "tfidf-logreg-C10.0"}`
+- `POST /classify` `{"text": "..."}` → issue, probabilities for all 9 classes, model version.
+- `POST /classify/batch` `{"texts": [...]}` → up to 100 texts per call.
+- `MODEL_BACKEND=tfidf` (default, CPU, <1 ms) or `lora` (base model + adapter from
+  `LORA_ADAPTER`, a local folder or a Hub id; needs the training extras).
+- Validation by pydantic: text is stripped, must be 1–5,000 characters; batch must
+  have 1–100 texts; anything else → 422 with a message saying which field and why.
+- Docker: `python:3.11-slim`, only the API code and the TF-IDF model are copied,
+  runs as a non-root user, with a health check. Image 668 MB.
+- Tests (`pytest`, 24 tests): health, single prediction, batch, batch limit 101 →
+  422, empty / whitespace / too long / missing / wrong type → 422, LLM answer
+  parsing, metrics and bootstrap.
+
+---
+
+## Deviations from the spec (and why)
+| Spec | What was done | Why |
+|---|---|---|
+| Data: live CSV export | CFPB FOIA narratives archive (21 files) + live export for the control series | the CFPB stopped publishing narratives on 2026-08-14; the live export no longer has the text column |
+| Labels: raw Issue | one renamed Issue merged into its new name (5,625 rows) | same sub-issues, clean cut in Aug 2023; otherwise one class splits by date |
+| LoRA on Colab T4, fp16 | trained on the laptop's Apple GPU (bf16 base weights, fp32 adapter); Colab notebook still provided | the Mac was available; MPS has no fp16 loss scaling, bf16 is the stable choice |
+| LoRA: 2 epochs | stopped at step 980 of 1,250; best checkpoint (epoch 1) used | the run stalled on memory; validation was already declining after epoch 1 |
+| Monitoring with the best model | TF-IDF predictions | LoRA not significantly better; 7 h vs seconds for 200k texts; counts are insensitive to a 1-point accuracy gap |
+| Monitoring "to latest" | narratives to 2026-06, control series to 2026-11 | narrative publication share collapses in the last months before the stop |
+| Error analysis: 2 most confused pairs | done, plus a reproducible check of templated letters across all models | the reading revealed a systematic pattern worth measuring |
+| Hosted API model (optional) | not run | no API key provided |
+
+---
+
+## Interview cheat sheet
+1. **Date split, prompts on validation.** In production the model labels *future*
+   complaints; a random split would leak the future (new templates, the renamed
+   issue, 2025 events) into training and overstate quality. Choosing a prompt on
+   the test set is fitting to the test set: its score would no longer be an
+   honest estimate. Test was touched once per final model.
+2. **Macro-F1.** Classes range from 25% (Purchase) to 5% (Advertising) of
+   complaints. Accuracy rewards getting the big classes right; macro-F1 averages
+   F1 over classes, so a model that ignores Investigation or Advertising is
+   penalised. Example: Llama zero-shot has the highest LLM accuracy (0.536) but not
+   the highest macro-F1.
+3. **LoRA, r, alpha, 1.5B vs 7B.** Stage 3: W' = W + (alpha/r)·B·A, rank 16, scale 2,
+   0.28% of weights trained. The fine-tuned 1.5B model scores 0.589 vs 0.466 for
+   the best prompted 8B model, ~10× cheaper per complaint, because the labels encode
+   consumer habits that must be learned from examples.
+4. **TF-IDF hard to beat.** Stage 2 notes + learning curve: keywords carry most of
+   the signal, 20k examples are plenty for a linear model (plateau at ~0.60 on
+   validation), and the remaining errors are largely label noise. LLMs win with few
+   labels, policy-defined categories, reasoning over the text, or richer outputs —
+   and LoRA wins clearly on ordinary complaints (+0.034 macro-F1, exploratory).
+5. **Label noise and the ceiling.** Stage 4: of 50 read errors, 20% are wrong consumer
+   labels and 28% ambiguous; extrapolated, ~16% of test complaints cannot be
+   "fixed" by any model → accuracy ceiling ~84% against these labels. Plus
+   templated letters whose label convention changed between 2024 and 2025.
+6. **Cost.** Seconds per 1,000 × cloud hourly price: TF-IDF $0.000004, LoRA $0.018,
+   prompted LLMs $0.16–0.20. At 100k complaints a month all are cheap in money;
+   the differences that matter are throughput (seconds vs 3.5 vs 30+ GPU-hours) and
+   running a GPU service at all.
+7. **Monitoring → operational risk / antifraud.** Stage 5: alerts on per-issue counts
+   route to the owning team; two-detector confirmation plus a control series keeps
+   false alarms (analyst hours, alert fatigue) low; missed alerts cost refunds,
+   fraud losses and regulator attention for every day of delay.

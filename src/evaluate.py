@@ -143,15 +143,28 @@ def main() -> None:
     for r in table.itertuples():
         ax.errorbar(r.cost_per_1000_usd, r.macro_f1, yerr=[[r.macro_f1 - r.ci_low], [r.ci_high - r.macro_f1]],
                     fmt="o", color=colors[r.family], capsize=3, ms=8)
+    # Labels: points that sit far apart get a label next to them; a tight cluster (the
+    # prompted LLMs) gets its labels stacked to the left with thin leader lines.
+    ymin, ymax = table.ci_low.min(), table.ci_high.max()
+    gap = (ymax - ymin) * 0.07
+    cluster = table[table.family == "prompted LLM"].sort_values("macro_f1", ascending=False)
+    top = cluster.macro_f1.max() + gap * 1.5 if len(cluster) else 0
+    for k, r in enumerate(cluster.itertuples()):
+        ax.annotate(r.model, (r.cost_per_1000_usd, r.macro_f1),
+                    xytext=(r.cost_per_1000_usd / 40, top - k * gap), fontsize=9, va="center", ha="right",
+                    arrowprops=dict(arrowstyle="-", color="#999999", lw=0.7))
+    for r in table[table.family != "prompted LLM"].itertuples():
         ax.annotate(r.model, (r.cost_per_1000_usd, r.macro_f1), textcoords="offset points",
-                    xytext=(7, 4), fontsize=9)
+                    xytext=(8, 4), fontsize=9)
     ax.set_xscale("log")
+    lo, hi = table.cost_per_1000_usd.min(), table.cost_per_1000_usd.max()
+    ax.set_xlim(lo / 3, hi * 3)
     ax.set_xlabel("cost per 1,000 complaints, USD (log scale)")
     ax.set_ylabel("macro-F1 on test (95% bootstrap CI)")
     ax.set_title(f"Quality vs cost — {len(ref):,} test complaints (2025)")
     for fam, c in colors.items():
         ax.scatter([], [], color=c, label=fam)
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper center")
     ax.grid(alpha=0.3, which="both")
     fig.tight_layout()
     fig.savefig(figs / "f1_vs_cost.png", dpi=150)

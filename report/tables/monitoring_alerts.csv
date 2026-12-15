@@ -1,0 +1,28 @@
+month,issue_short,count,baseline,z_trailing,z_stl,also_cfpb_labels,also_all_complaints
+2019-10,Investigation,88,4.5,19.83,5.36,True,False
+2019-12,Investigation,113,14.7,3.79,6.8,True,True
+2020-04,Fees/interest,236,131.1,7.02,8.41,True,True
+2020-04,Other,179,98.6,10.31,5.85,True,False
+2020-04,Purchase dispute,392,265.5,3.91,4.16,True,False
+2020-05,Closing account,147,85.0,3.86,6.35,True,True
+2020-05,Purchase dispute,465,278.1,3.92,9.6,True,True
+2022-06,Payments,238,125.2,4.37,5.52,True,True
+2022-08,Getting a card,328,206.2,3.3,7.16,False,False
+2022-09,Getting a card,359,222.1,3.06,5.74,False,False
+2023-04,Investigation,296,50.7,4.04,10.25,True,False
+2023-05,Investigation,387,73.5,3.4,15.84,True,False
+2023-06,Investigation,697,104.5,4.67,35.89,True,True
+2023-07,Investigation,909,162.2,3.58,49.19,True,True
+2023-08,Investigation,1194,236.4,3.26,66.46,True,True
+2023-10,Purchase dispute,741,581.1,3.13,8.24,False,False
+2023-12,Closing account,200,156.1,3.01,4.57,False,False
+2024-05,Payments,289,182.3,5.18,6.9,False,False
+2024-09,Other,454,298.8,3.6,12.43,False,False
+2025-01,Closing account,291,193.6,5.29,7.7,True,True
+2025-01,Fees/interest,545,327.8,8.11,10.75,True,True
+2025-01,Getting a card,560,407.2,4.34,13.9,False,False
+2025-01,Other features,449,297.8,7.09,8.22,True,True
+2025-07,Purchase dispute,1142,810.8,3.08,11.01,False,False
+2025-08,Other,716,367.6,5.08,29.62,False,False
+2025-09,Getting a card,623,463.4,3.29,19.3,False,False
+2025-09,Other,927,398.8,4.37,51.21,True,False

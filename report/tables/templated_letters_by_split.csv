@@ -1,0 +1,4 @@
+split,n,templated,share,top_labels
+train,20000,73,0.00365,Other 34%; Closing account 18%; Purchase dispute 14%
+validation,3000,192,0.064,Investigation 71%; Advertising 13%; Other 10%
+test,3000,174,0.058,Other 47%; Investigation 30%; Purchase dispute 11%

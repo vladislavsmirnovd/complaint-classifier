@@ -4,6 +4,31 @@ All notable changes to this project. Format: newest first; one entry per working
 session or stage. Categories: **Added**, **Changed**, **Fixed**, **Removed**,
 **Decision** (a methodological choice and its reason).
 
+## [1.0.0] — 2026-12-15 — LoRA results, error analysis, monitoring alerts, README
+
+### Added
+- LoRA test predictions (`report/predictions/lora.csv`, timing) and LoRA in the comparison table.
+- Hand annotation of 50 errors of the best model (`report/tables/error_annotations.csv`) and noise shares.
+- Templated dispute-letter analysis per split and per model (`templated_letters_*.csv`).
+- Confirmed monitoring alerts (both detectors agree) with control-series check (`monitoring_alerts.csv`).
+- `make lora`, `make lora-status` and `tools/lora_status.py` (progress bar, ETA, validation history,
+  stall warning); `--resume-step` and a per-evaluation `models/lora/last/` checkpoint in `train_lora.py`.
+- README; NOTES sections for LoRA results, Stage 4, monitoring findings and bank usage, API,
+  deviations, interview cheat sheet.
+- LoRA adapter published as a GitHub release asset (v1.0).
+
+### Changed
+- F1-vs-cost chart: stacked labels for the prompted-LLM cluster, legend moved off the data.
+
+### Decision
+- **LoRA run stopped at step 980/1,250; epoch-1 checkpoint is final.** The run stalled for 40 min on
+  memory (16 GB Mac with an 8 GB Docker VM). Validation F1 was already lower at epoch 1.5 (0.607) than at
+  epoch 1 (0.614). A resume from step 624 was started and then cancelled to keep the project moving.
+- **Monitoring uses TF-IDF predictions.** LoRA is not significantly better (p = 0.084) and would need
+  ~7 h on the laptop GPU to label 200k narratives; counts are insensitive to a 1-point accuracy gap.
+- **Subgroup result reported as exploratory.** The non-templated subset was defined after reading test
+  errors, so its significant result is not a pre-registered claim.
+
 ## [0.3.0] — 2026-12-15 — Prompted LLMs, comparison, LoRA run
 
 ### Added

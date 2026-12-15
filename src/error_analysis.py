@@ -40,10 +40,45 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return c - h, c + h
 
 
+# Near-identical "credit repair" dispute letters (late payment entries, 15 USC 1666/1681e/1681i).
+TEMPLATE_RE = (r"15 U\.?S\.?C\.?\s*(?:1666|1681e|1681i)"
+               r"|late payment (?:entries|remarks|notations|records) (?:on|reported|in)")
+
+
+def templated_letters(cfg: dict, tables: Path) -> None:
+    """Share of templated letters per split, their labels, and every model's accuracy on them."""
+    rows = []
+    for name in ("train", "validation", cfg["llm"]["eval_split"]):
+        df = load_split(name)
+        m = df.narrative.str.contains(TEMPLATE_RE, case=False, regex=True)
+        top = df[m].label.map(SHORT).value_counts(normalize=True).head(3)
+        rows.append({"split": name, "n": len(df), "templated": int(m.sum()), "share": m.mean(),
+                     "top_labels": "; ".join(f"{k} {v:.0%}" for k, v in top.items())})
+    splits = pd.DataFrame(rows)
+    splits.to_csv(tables / "templated_letters_by_split.csv", index=False)
+    print("\n[templates] near-identical credit-report dispute letters:")
+    print(splits.round(3).to_string(index=False))
+
+    test = load_split(cfg["llm"]["eval_split"])
+    is_t = test.narrative.str.contains(TEMPLATE_RE, case=False, regex=True).values
+    acc = []
+    for mdl in cfg["evaluation"]["models"]:
+        f = ROOT / "report" / "predictions" / f"{mdl['file']}.csv"
+        if not f.exists():
+            continue
+        pr = test[["complaint_id", "label"]].merge(pd.read_csv(f)[["complaint_id", "y_pred"]], on="complaint_id")
+        ok = (pr.label == pr.y_pred).values
+        acc.append({"model": mdl["name"], "acc_templated": ok[is_t].mean(), "acc_rest": ok[~is_t].mean()})
+    acc = pd.DataFrame(acc)
+    acc.to_csv(tables / "templated_letters_accuracy.csv", index=False)
+    print(acc.round(3).to_string(index=False))
+
+
 def main() -> None:
     cfg = load_config()
     labels = load_labels()
     tables = path("tables_dir")
+    templated_letters(cfg, tables)
     comp = pd.read_csv(tables / "comparison.csv")
     best = comp.iloc[0]
     file = next(m["file"] for m in cfg["evaluation"]["models"] if m["name"] == best["model"])

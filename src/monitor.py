@@ -175,7 +175,31 @@ def main() -> None:
     summary = flags.groupby(["source", "method"]).size().unstack(fill_value=0)
     print(summary.to_string())
     pd.set_option("display.width", 200)
-    print(flags[["month", "issue_short", "source", "method", "count", "baseline", "z_score"]].to_string(index=False))
+
+    # Alerts = what an analyst would actually be paged for: the operational series (model
+    # predictions) flagged by BOTH detectors in the same month. Each alert says whether the
+    # consumer-label series and the all-complaints control series flagged it too.
+    piv = flags.pivot_table(index=["month", "issue", "source"], columns="method",
+                            values="z_score", aggfunc="max")
+    both = piv.dropna().reset_index()
+    alerts = both[both.source == src_model].copy()
+    keyset = lambda src: set(zip(both[both.source == src].month, both[both.source == src].issue))
+    for src, col in [("CFPB labels", "also_cfpb_labels"), ("all complaints", "also_all_complaints")]:
+        ks = keyset(src)
+        alerts[col] = [(mo, i) in ks for mo, i in zip(alerts.month, alerts.issue)]
+    zrow = flags[(flags.source == src_model) & (flags.method == "trailing z-score")].set_index(["month", "issue"])
+    alerts["count"] = [zrow.loc[(mo, i), "count"] for mo, i in zip(alerts.month, alerts.issue)]
+    alerts["baseline"] = [zrow.loc[(mo, i), "baseline"] for mo, i in zip(alerts.month, alerts.issue)]
+    alerts["issue_short"] = alerts.issue.map(SHORT)
+    alerts = alerts.rename(columns={"trailing z-score": "z_trailing", "STL residual": "z_stl"})
+    alerts = alerts[["month", "issue_short", "count", "baseline", "z_trailing", "z_stl",
+                     "also_cfpb_labels", "also_all_complaints"]]
+    alerts.to_csv(tables / "monitoring_alerts.csv", index=False)
+    n_points = s_model.size
+    print(f"\n[monitor] raw flags on the model series: "
+          f"{(flags.source == src_model).sum()} of {n_points} month×issue points; "
+          f"confirmed by both detectors: {len(alerts)}")
+    print(alerts.round(1).to_string(index=False))
 
 
 if __name__ == "__main__":

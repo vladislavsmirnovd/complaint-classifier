@@ -23,6 +23,7 @@ import json
 import math
 import sys
 import time
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +48,8 @@ def pick_device() -> tuple[torch.device, torch.dtype, bool]:
     return torch.device("cpu"), torch.float32, False
 
 
-def load_model(cfg: dict, labels: list[str], device, dtype, adapter: Path | None = None):
+def load_model(cfg: dict, labels: list[str], device, dtype, adapter: Path | None = None,
+               trainable: bool = False):
     from peft import LoraConfig, PeftModel, TaskType, get_peft_model
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -62,7 +64,11 @@ def load_model(cfg: dict, labels: list[str], device, dtype, adapter: Path | None
     model.config.pad_token_id = tok.pad_token_id  # needed to find the last real token
 
     if adapter is not None:
-        model = PeftModel.from_pretrained(model, str(adapter))
+        model = PeftModel.from_pretrained(model, str(adapter), is_trainable=trainable)
+        if trainable:
+            for p in model.parameters():
+                if p.requires_grad:
+                    p.data = p.data.float()
     else:
         peft_cfg = LoraConfig(task_type=TaskType.SEQ_CLS, r=lc["r"], lora_alpha=lc["alpha"],
                               lora_dropout=lc["dropout"], target_modules=lc["target_modules"])
@@ -128,7 +134,16 @@ def train(cfg, labels, args):
     device, dtype, use_scaler = pick_device()
     print(f"[lora] device={device} base dtype={dtype} grad_scaler={use_scaler}")
 
-    tok, model = load_model(cfg, labels, device, dtype)
+    out_dir = path("models_dir") / ADAPTER_DIR
+    start_step = args.resume_step
+    if start_step:  # continue from the saved (best) adapter at this step
+        last = out_dir / "last"
+        src_dir = last if (last / "step.txt").exists() and int((last / "step.txt").read_text()) == start_step \
+            else out_dir
+        tok, model = load_model(cfg, labels, device, dtype, adapter=src_dir, trainable=True)
+        print(f"[lora] resuming from {src_dir.name} adapter at step {start_step} (fresh AdamW state)")
+    else:
+        tok, model = load_model(cfg, labels, device, dtype)
     if device.type in ("cuda", "mps"):
         # recompute activations in the backward pass instead of storing them:
         # ~30% slower, several times less memory (needed for batch x 512 tokens)
@@ -166,14 +181,30 @@ def train(cfg, labels, args):
         else max(0.0, (total_steps - s) / max(1, total_steps - warmup)))
     scaler = torch.amp.GradScaler("cuda") if use_scaler else None
 
-    out_dir = path("models_dir") / ADAPTER_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     history, best, step, t0 = [], -1.0, 0, time.time()
+    if start_step:
+        # Same data order as the original run (seeded loader, earlier batches skipped
+        # without compute) and the same point on the LR schedule; only Adam's moment
+        # estimates start from zero again.
+        prev = pd.read_csv(out_dir / "training_log.csv")
+        history = prev[prev.step <= start_step].to_dict("records")
+        best = float(json.loads((out_dir / "training_config.json").read_text())["best_val_macro_f1"])
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for _ in range(start_step):
+                sched.step()
+        step = start_step
+        print(f"[lora] best so far {best:.4f}; lr now {sched.get_last_lr()[0]:.2e}")
+    skip_micro, seen = start_step * accum, 0
     model.train()
     running = 0.0
     done = False
     for epoch in range(lc["epochs"]):
         for i, b in enumerate(tl):
+            seen += 1
+            if seen <= skip_micro:
+                continue
             b = {k: v.to(device) for k, v in b.items()}
             with torch.autocast(device.type, dtype=dtype, enabled=dtype != torch.float32):
                 loss = model(**b).loss / accum
@@ -209,6 +240,10 @@ def train(cfg, labels, args):
                     best = s["macro_f1"]
                     model.save_pretrained(out_dir)
                     print(f"[lora] new best -> saved adapter to {out_dir}")
+                # keep the latest state too, so a stalled/killed run can be resumed from here
+                model.save_pretrained(out_dir / "last")
+                (out_dir / "last" / "step.txt").write_text(str(step))
+                pd.DataFrame(history).to_csv(out_dir / "training_log.csv", index=False)
                 model.train()
             if step >= total_steps:
                 done = True
@@ -224,6 +259,8 @@ def train(cfg, labels, args):
         "warmup_steps": warmup, "scheduler": "linear warmup 6% + linear decay",
         "optimizer": "AdamW (weight_decay 0)", "grad_clip": 1.0,
         "params": pc, "best_val_macro_f1": best,
+        "best_step": int(max(history, key=lambda r: r["macro_f1"])["step"]) if history else None,
+        "resumed_from_step": start_step or None,
         "train_minutes": round((time.time() - t0) / 60, 1)}, indent=2))
     print(f"[lora] done in {(time.time() - t0) / 60:.1f} min; best val macro-F1 {best:.4f}")
     del model
@@ -278,6 +315,8 @@ def main():
     ap.add_argument("--train-limit", type=int, default=0, help="smoke test: use N train items")
     ap.add_argument("--micro-batch", type=int, default=0, help="override per-device batch (memory)")
     ap.add_argument("--val-limit", type=int, default=0, help="smoke test: use N validation items")
+    ap.add_argument("--resume-step", type=int, default=0,
+                    help="continue from the adapter saved in models/lora at this step")
     args = ap.parse_args()
     cfg, labels = load_config(), load_labels()
     if not args.predict_only:
