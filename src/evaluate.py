@@ -130,7 +130,7 @@ def main() -> None:
         lat = (f"{r.median_latency_s * 1000:.1f} ms / {r.p95_latency_s * 1000:.1f} ms"
                if r.median_latency_s < 0.1 else f"{r.median_latency_s:.2f} s / {r.p95_latency_s:.2f} s")
         md.append(f"| {r.model} | **{r.macro_f1:.3f}** [{r.ci_low:.3f}, {r.ci_high:.3f}] | {r.accuracy:.3f} | "
-                  f"{r.parse_failure_rate:.1%} | {lat} | ${r.cost_per_1000_usd:.4f} |")
+                  f"{r.parse_failure_rate:.1%} | {lat} | ${r.cost_per_1000_usd:.2g} |")
     md += ["", "Per-class F1:", "", pc.round(3).to_markdown()]
     md += ["", f"Paired bootstrap ({ev['bootstrap_resamples']} resamples): macro-F1({pb['model_a']}) − "
                f"macro-F1({pb['model_b']}) = {pb['diff']:+.3f} [{pb['ci_low']:+.3f}, {pb['ci_high']:+.3f}], "

@@ -117,21 +117,27 @@ def predict(model, loader, order, device, dtype, labels):
 
 
 def train(cfg, labels, args):
-    lc = cfg["lora"]
+    lc = dict(cfg["lora"])
+    if args.micro_batch:  # smaller micro-batch, same effective batch via more accumulation
+        lc["per_device_batch_size"] = args.micro_batch
     seed = seed_everything()
     torch.manual_seed(seed)
     device, dtype, use_scaler = pick_device()
     print(f"[lora] device={device} base dtype={dtype} grad_scaler={use_scaler}")
 
     tok, model = load_model(cfg, labels, device, dtype)
-    if device.type == "cuda":
-        model.gradient_checkpointing_enable()
+    if device.type in ("cuda", "mps"):
+        # recompute activations in the backward pass instead of storing them:
+        # ~30% slower, several times less memory (needed for batch x 512 tokens)
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.enable_input_require_grads()
     pc = count_params(model)
     print(f"[lora] trainable params {pc['trainable']:,} of {pc['total']:,} = {pc['share']:.3%}")
 
     l2i = {l: i for i, l in enumerate(labels)}
     train_df, val_df = load_split("train"), load_split("validation")
+    if args.val_limit:
+        val_df = val_df.head(args.val_limit)
     if args.train_limit:
         train_df = train_df.sample(n=args.train_limit, random_state=seed)
     tl, _ = make_loader(tok, train_df.narrative, train_df.label.map(l2i).values,
@@ -267,6 +273,8 @@ def main():
     ap.add_argument("--predict-only", action="store_true")
     ap.add_argument("--max-steps", type=int, default=0, help="smoke test: stop after N steps")
     ap.add_argument("--train-limit", type=int, default=0, help="smoke test: use N train items")
+    ap.add_argument("--micro-batch", type=int, default=0, help="override per-device batch (memory)")
+    ap.add_argument("--val-limit", type=int, default=0, help="smoke test: use N validation items")
     args = ap.parse_args()
     cfg, labels = load_config(), load_labels()
     if not args.predict_only:

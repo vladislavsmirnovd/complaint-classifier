@@ -117,3 +117,88 @@ The investigation class is weakest: its content changed after the 2023 rename
 (a burst of credit-report-dispute complaints), so 2018–2023 training data
 describes it poorly for 2025 — a concrete example of drift that a random split
 would have hidden.
+
+### Why the baseline plateaus (diagnostic, validation only)
+Training the same model on more data barely helps:
+
+| Train size | 2.5k | 5k | 10k | **20k** | 50k | 104k (whole pool) |
+|---|---|---|---|---|---|---|
+| Validation macro-F1 | 0.554 | 0.584 | 0.575 | **0.600** | 0.598 | 0.601 |
+
+When five times more examples give nothing, the limit is not the amount of data
+but either the representation (bag of words) or the labels themselves. About half
+of all validation errors fall into six label pairs that all involve one of the two
+catch-all classes (`Other`, `Other features, terms, or problems`). The largest,
+*Investigation ↔ Other*, is mostly the same story told two ways: "I disputed an
+error on my credit report and it was not fixed" (Investigation) versus "there is
+an error on my credit report" (Incorrect information on your report → Other).
+
+---
+
+## Stage 2 — Prompted LLMs (Ollama)
+
+### How it works
+A large language model is given an instruction ("route this complaint to one of
+these 9 categories"), the 9 one-line definitions from
+`prompts/label_definitions.md`, and the complaint (first 2,000 characters). It is
+not trained on our data at all; everything it knows about the categories comes
+from the prompt.
+
+- **Models:** `qwen2.5:7b` and `llama3.1:8b`, Ollama's default 4-bit quantisation
+  (weights stored with 4 bits instead of 16, ~4.7 GB each; small quality loss,
+  4× less memory), running on the laptop GPU (Apple M5).
+- **Temperature 0:** always pick the most likely next token → deterministic answers
+  (plus a fixed seed).
+- **Structured output:** Ollama receives a JSON schema
+  `{"issue": one of the 9 labels}` and constrains decoding so that only tokens that
+  keep the output valid can be generated. Result: **0 parse failures in 12,000
+  test calls**. Any failure would still have counted as a wrong answer.
+- **Prompt order and caching:** the fixed part (instructions, definitions,
+  examples) comes first and the complaint last. Ollama keeps the computed
+  attention state (KV cache) of an identical prefix, so only the complaint's tokens
+  are processed for each call: ~1.1 s per complaint even with the 2,300-token
+  few-shot prompt.
+- **Logging:** every call (prompt, raw output, parse status, latency, tokens in/out)
+  goes to `runs/<model>__<prompt>__<split>.jsonl` (git-ignored, ~12 MB per 1,000
+  calls because the full prompt is stored).
+
+### Choosing the wording (300 validation items, then frozen)
+| Wording | Qwen2.5-7B | Llama-3.1-8B |
+|---|---|---|
+| v1 — minimal instruction | 0.388 | 0.470 |
+| **v2 — analyst role, "main problem", rules for the confusable pairs** | **0.470** | **0.483** |
+
+v2 won for both models and was frozen as `prompts/zero_shot.txt`.
+`prompts/few_shot.txt` is v2 plus one fixed training example per label
+(`prompts/few_shot_examples.csv`, the most typical training complaint of each class:
+closest to the class centroid in TF-IDF space). Few-shot was **not** tuned; on the
+dev items it did not help (Qwen 0.447, Llama 0.476).
+
+### Test results (3,000 complaints, 2025)
+| Model | Macro-F1 [95% CI] | Accuracy | Median latency |
+|---|---|---|---|
+| Llama-3.1-8B few-shot | 0.466 [0.446, 0.484] | 0.493 | 1.18 s |
+| Llama-3.1-8B zero-shot | 0.463 [0.443, 0.481] | 0.536 | 1.09 s |
+| Qwen2.5-7B few-shot | 0.448 [0.428, 0.468] | 0.493 | 1.12 s |
+| Qwen2.5-7B zero-shot | 0.432 [0.412, 0.448] | 0.494 | 1.31 s |
+| *TF-IDF baseline, for reference* | *0.576 [0.556, 0.594]* | *0.637* | *0.3 ms* |
+
+All prompted LLMs are about 0.11 macro-F1 below the baseline (paired bootstrap of
+the best LLM vs baseline: −0.109 [−0.131, −0.087], p < 0.001) while being ~4,000×
+slower. The models also have systematic biases: on the dev items Llama answered
+"Purchase dispute" for 42% of complaints (true share 25%).
+
+**Why can a TF-IDF baseline be hard to beat?** The labels are not "what the
+complaint is about" in an abstract sense; they are *which menu item consumers
+tend to click* for a given kind of story. The baseline learns exactly that
+habit from 20,000 examples (e.g. which words go with complaints people file as
+"Investigation"). A prompted LLM only has a one-line definition and its own idea
+of the meaning, which often disagrees with how consumers use the menu. Bag-of-words
+is also simply a good fit for this task: the categories are largely signalled by
+keywords (fee, interest, application, close, dispute).
+
+**When do LLMs win?** When there are few or no labelled examples (new category,
+new product), when categories are defined by policy rather than by past
+behaviour, when the task needs reasoning across the whole text (who did what,
+negation, sarcasm), or when the output is richer than a label (summary, extracted
+amounts, reason). And when they are fine-tuned on the labels — Stage 3.

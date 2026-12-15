@@ -63,6 +63,10 @@ def main() -> None:
 
     n_total = cfg["evaluation"]["n_error_samples"]
     samples_path = tables / "error_samples.csv"
+    stale = samples_path.exists() and pd.read_csv(samples_path)["model"].iloc[0] != best["model"]
+    if stale:
+        print(f"[errors] best model changed -> redrawing samples (old file kept as error_samples_prev.csv)")
+        samples_path.rename(tables / "error_samples_prev.csv")
     if not samples_path.exists():
         parts = []
         for k, p in enumerate(top2):
@@ -71,7 +75,8 @@ def main() -> None:
             parts.append(pool.sample(n=min(n, len(pool)), random_state=cfg["random_seed"]))
         s = pd.concat(parts)
         s = s.assign(pair=[f"{SHORT[a]} <-> {SHORT[b]}" for a, b in (sorted(x) for x in zip(s.label, s.y_pred))])
-        s[["complaint_id", "pair", "label", "y_pred", "sub_issue", "narrative"]].rename(
+        s.insert(0, "model", best["model"])
+        s[["model", "complaint_id", "pair", "label", "y_pred", "sub_issue", "narrative"]].rename(
             columns={"label": "consumer_label", "y_pred": "model_label"}).to_csv(samples_path, index=False)
         print(f"[errors] wrote {len(s)} samples to {samples_path} — annotate them in error_annotations.csv")
     else:

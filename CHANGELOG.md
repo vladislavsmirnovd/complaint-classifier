@@ -4,6 +4,35 @@ All notable changes to this project. Format: newest first; one entry per working
 session or stage. Categories: **Added**, **Changed**, **Fixed**, **Removed**,
 **Decision** (a methodological choice and its reason).
 
+## [0.3.0] — 2026-12-15 — Prompted LLMs, comparison, LoRA run
+
+### Added
+- Final prompted-LLM runs on the 3,000 test complaints (4 variants, 12,000 calls, 0 parse failures).
+- `src/evaluate.py`: comparison table, bootstrap CIs, paired bootstrap, F1-vs-cost chart, confusion matrices.
+- `src/error_analysis.py`: two most confused pairs, 50 fixed error samples, noise shares (Wilson CIs).
+- `src/monitor.py`: monthly counts (CFPB labels, model predictions, all-complaints control series),
+  trailing z-score and STL residual detectors, small-multiples chart, flags table.
+- FastAPI service (`src/api/`), Dockerfile (CPU, TF-IDF backend), 24 pytest tests.
+- `notebooks/train_lora_colab.ipynb`; `data/splits/split_texts.parquet` (11 MB, split texts only) so
+  Colab / Docker / tests work from a fresh clone.
+- Learning-curve diagnostic for the baseline (validation only).
+
+### Changed
+- Prompt wording frozen to v2 (better on the 300 dev items for both models).
+- `train_lora.py`: gradient checkpointing on MPS as well as CUDA; `--micro-batch` override.
+
+### Fixed
+- MPS out-of-memory in the LoRA smoke test (20 GB at micro-batch 8 without checkpointing).
+- Error samples are redrawn if the best model changes; cost column shows 2 significant digits.
+
+### Decision
+- **Monitoring window.** Narrative series end in 2026-06: the CFPB stopped publishing on 2026-08-14 and
+  July 2026 is only ~23% published (normally 40–48%). The publication share also dips to 27% in
+  2026-02, so an all-complaints control series (CFPB labels, live export) is added to tell real
+  volume spikes from publication artefacts.
+- **LoRA on the laptop.** Trained on the Apple M5 GPU (bf16 base weights) with micro-batch 4 ×
+  gradient accumulation 8 = effective batch 32 (spec value); fp16 + GradScaler is used on CUDA.
+
 ## [0.2.0] — 2026-12-15 — Data and baseline
 
 ### Added
