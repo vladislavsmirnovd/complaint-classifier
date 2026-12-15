@@ -202,3 +202,125 @@ new product), when categories are defined by policy rather than by past
 behaviour, when the task needs reasoning across the whole text (who did what,
 negation, sarcasm), or when the output is richer than a label (summary, extracted
 amounts, reason). And when they are fine-tuned on the labels — Stage 3.
+
+---
+
+## Stage 3 — LoRA fine-tuning of Qwen2.5-1.5B
+
+### From a language model to a classifier
+`AutoModelForSequenceClassification` takes the pretrained Qwen2.5-1.5B transformer
+and replaces its "next word" output layer with a small new layer (the **score
+head**: 1,536 numbers in → 9 class scores out). The transformer reads the whole
+complaint; the hidden state of the **last token** (which, through attention, has
+seen every earlier token) is passed to the head; softmax turns the 9 scores into
+probabilities; training minimises cross-entropy (−log of the probability given to
+the consumer's label).
+
+### How LoRA works
+Full fine-tuning would update all 1.5 B weights: 3 GB of weights plus gradients and
+optimizer state (~4× more) — too much for a free GPU, and a 3 GB copy per task.
+
+LoRA (Low-Rank Adaptation) freezes the original weights and learns a small
+*correction* for selected weight matrices. For a matrix **W** (d × d, e.g.
+1,536 × 1,536 in an attention projection) it learns two thin matrices **A**
+(r × d) and **B** (d × r) and uses
+
+    W' = W + (alpha / r) · B · A
+
+- **r (rank) = 16**: the correction B·A can only change W along 16 directions.
+  The bet behind LoRA is that adapting a pretrained model to a new task needs a
+  low-dimensional change. Bigger r = more capacity and more parameters.
+- **alpha = 32**: a scaling factor; the update is multiplied by alpha / r = 2. It
+  sets how strongly the adapter speaks relative to the frozen weights and lets you
+  change r without re-tuning the learning rate.
+- **B starts at zero**, so at step 0 the model is exactly the pretrained model.
+- **dropout 0.05** on the adapter input: light regularisation.
+- **target modules q, k, v, o**: the four projections of every attention layer
+  (query, key, value, output) in all 28 layers.
+- The **score head is trained fully** (it is new, it has no pretrained values).
+
+Trainable parameters: **4,371,968 of 1,548,100,096 = 0.28%**. The saved adapter is
+~17 MB instead of 3 GB.
+
+### Training set-up (spec values)
+| Setting | Value | Meaning |
+|---|---|---|
+| max length | 512 tokens | longer complaints are cut (most are shorter) |
+| epochs | 2 | each training complaint is seen twice |
+| learning rate | 2e-4, 6% linear warm-up then linear decay | LoRA tolerates a higher LR than full fine-tuning |
+| effective batch | 32 = micro-batch 4 × gradient accumulation 8 | gradients of 8 small batches are summed before one update: same maths as batch 32, a quarter of the memory |
+| precision | base weights in bf16 (Apple GPU) / fp16 + loss scaling (CUDA); adapter in fp32 | half-precision halves memory and speeds up matrix maths; trainable weights stay fp32 for stable updates |
+| gradient checkpointing | on | activations are recomputed in the backward pass instead of stored |
+| evaluation | validation macro-F1 every half epoch (4×) | the best of the 4 checkpoints is kept — chosen on validation, never on test |
+
+**Why fine-tune a 1.5B model instead of prompting a 7B one?** Because the task is
+to reproduce how consumers label complaints, and that is learned from the 20,000
+labelled examples, not from general knowledge. A small model that has seen the
+labels beats a larger model that has only read a definition. It is also cheaper
+and faster at inference (1.5 B parameters vs 7–8 B, one forward pass, no
+generation), returns calibrated probabilities for all 9 classes, and runs in
+batches.
+
+### Engineering notes (Apple GPU)
+The first run on the laptop GPU ran out of memory (20 GB) and then crawled at >1
+minute per step while swapping. Two fixes: gradient checkpointing on MPS, and
+padding batches to a multiple of 64 tokens — Apple's MPS backend compiles and
+caches a kernel graph per tensor shape, so fully dynamic padding produced hundreds
+of shapes and ballooning memory. After the fixes: ~22 s per optimizer step.
+
+---
+
+## How cost per 1,000 complaints is computed
+
+    cost per 1,000 = (seconds needed for 1,000 complaints) / 3600 × hourly price of the hardware
+
+- **Seconds**: measured, not estimated. TF-IDF: batch prediction on CPU. Prompted
+  LLMs: one call per complaint, as in production, so seconds per 1,000 = mean
+  latency × 1,000. LoRA: batched inference on the GPU.
+- **Hourly price** (`config.yaml → pricing`): an *assumption*, on-demand cloud
+  list prices — CPU instance (~4 vCPU) $0.17/h, one NVIDIA T4 GPU $0.53/h. The
+  laptop's own cost is not meaningful, so each model is priced on the cloud
+  hardware it would run on. The LLMs were measured on an Apple M5 GPU, which is
+  roughly comparable to a T4 for 4-bit 7B inference.
+- What is **not** included: engineering time, idle capacity, storage, the one-off
+  training cost of the LoRA adapter (hours of GPU, reported separately), and the
+  much lower per-item cost of batched or quantised serving at scale.
+
+**At bank scale.** A large card issuer may receive on the order of 10⁴–10⁵
+complaints and complaint-like messages a month. Costs scale linearly:
+10⁵ complaints × (cost per 1,000 / 1,000). Even for the slowest model this is
+small money; what matters more at scale is **latency and throughput** (a 1-second
+LLM call needs ~28 GPU-hours per 100k items, a TF-IDF model needs seconds on one
+CPU) and **operational simplicity** (a 140k-weight linear model vs a GPU service).
+
+---
+
+## Stage 5 — Spike monitoring
+
+### Series
+Monthly complaint counts per issue, 2018-01 → 2026-06, computed three ways:
+1. **CFPB labels** — the issue the consumer chose, for every filtered complaint
+   with a narrative (199,745 complaints).
+2. **Model predictions** — the same complaints, labelled by the model from the
+   text alone. This is what a bank would have for its own incoming messages
+   (emails, chat, call transcripts) where nobody picked a category.
+3. **All complaints (control)** — every credit card complaint, with or without a
+   published narrative, CFPB labels, from the live export (through 2026-11).
+   Needed because the share of complaints whose narrative is published varies by
+   month (40–48% normally, 27% in Feb 2026): a jump in series 1–2 can be a
+   publication artefact rather than a real change.
+
+### Detectors (upward spikes only)
+1. **Trailing z-score.** For month t, take the previous 12 months, compute their
+   mean μ and standard deviation σ, and z = (count − μ) / σ. Flag if z > 3: under
+   stable conditions a month that high is very unusual. Simple and explainable;
+   weakness: after a structural increase (trend), many months look high until
+   the window catches up.
+2. **STL residuals.** STL (Seasonal-Trend decomposition using LOESS) splits a series
+   into a smooth **trend**, a 12-month **seasonal** pattern and a **residual**
+   (what is left). A spike is a large residual: the month is far above what trend
+   and season predict. Residuals are standardised robustly (median and 1.4826 ×
+   median absolute deviation, so the spikes themselves do not inflate the scale);
+   flag if > 3. More robust to trends and seasonality; weakness: it uses the whole
+   series (including the future of the flagged month), so it is a retrospective
+   tool, while the z-score works in real time.

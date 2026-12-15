@@ -90,8 +90,11 @@ def make_loader(tok, texts, y, max_len, batch, shuffle, seed):
         items = [items[i] for i in order]
 
     def collate(b):
+        # pad to a multiple of 64: only 8 distinct shapes up to 512 tokens. Apple MPS
+        # builds and caches a kernel graph per tensor shape; fully dynamic shapes made
+        # memory balloon into swap and training ~10x slower.
         out = tok.pad([{k: x[k] for k in ("input_ids", "attention_mask")} for x in b],
-                      return_tensors="pt")
+                      return_tensors="pt", pad_to_multiple_of=64)
         out["labels"] = torch.tensor([x["labels"] for x in b])
         return out
 
@@ -189,7 +192,7 @@ def train(cfg, labels, args):
             sched.step()
             opt.zero_grad(set_to_none=True)
             step += 1
-            if step % 20 == 0:
+            if step % 20 == 0 or step <= 3:
                 print(f"  step {step}/{total_steps} loss {running / 20:.4f} lr {sched.get_last_lr()[0]:.2e} "
                       f"{(time.time() - t0) / 60:.1f} min", flush=True)
                 running = 0.0
